@@ -1,0 +1,650 @@
+terme,equivalent,type,sens,source,confiance,commentaire,verdict,version_regle
+pth,prothese totale hanche,abreviation,bidirectionnel,formulations,4,"","",v1
+rvm,remplacement valve mitrale,abreviation,bidirectionnel,formulations,4,"","",v1
+pac,pontage aorto coronaire,abreviation,bidirectionnel,formulations,4,"","",v1
+pac,pontage aorto coronarien,abreviation,bidirectionnel,formulations,4,"","",v1
+pac,pontages aorto coronaires,abreviation,bidirectionnel,formulations,4,"","",v1
+pac,pontages aorto coronariens,abreviation,bidirectionnel,formulations,4,"","",v1
+ph,prothese hanche,abreviation,vers_equivalent,formulations,4,"","",v1
+ptg,prothese totale genou,abreviation,bidirectionnel,formulations,4,"","",v1
+ptg,protheses totales genoux,abreviation,bidirectionnel,formulations,4,"","",v1
+civ,communication inter ventriculaire,abreviation,bidirectionnel,formulations,3,"","",v1
+rvm,remplacement valvulaire mitral,abreviation,bidirectionnel,formulations,3,"","",v1
+rvm,remplacement valvulaire mitrale,abreviation,bidirectionnel,formulations,3,"","",v1
+rvm,remplacement valvule mitrale,abreviation,bidirectionnel,formulations,3,"","",v1
+rvt,remplacement valve tricuspide,abreviation,bidirectionnel,formulations,3,"","",v1
+rvt,remplacement valvulaire tricuspide,abreviation,bidirectionnel,formulations,3,"","",v1
+rvt,remplacement valvulaire tricuspidien,abreviation,bidirectionnel,formulations,3,"","",v1
+cia,communication inter auriculaire,abreviation,bidirectionnel,formulations,3,"","",v1
+hsd,hematome sous dural,abreviation,bidirectionnel,formulations,3,"","",v1
+hsd,hemorragie sous durale,abreviation,bidirectionnel,formulations,3,"","",v1
+hsda,hematome sous dural aigu,abreviation,bidirectionnel,formulations,3,"","",v1
+hsda,hemorragie sous durale aigue,abreviation,bidirectionnel,formulations,3,"","",v1
+plt,pharyngo laryngectomie totale,abreviation,bidirectionnel,formulations,3,"","",v1
+gpe,gastrostomie per endoscopique,abreviation,bidirectionnel,formulations,3,"","",v1
+dpc,duodeno pancreatectomie caudale,abreviation,bidirectionnel,formulations,3,"","",v1
+dpc,duodeno pancreatectomie cephalique,abreviation,bidirectionnel,formulations,3,"","",v1
+pih,prothese intermediaire hanche,abreviation,bidirectionnel,formulations,3,"","",v1
+tbc,tuberculose bilaterale caverneuse,abreviation,bidirectionnel,formulations,2,"","",v1
+mi,monopontage iva,abreviation,vers_equivalent,formulations,2,"","",v1
+sdra,syndrome detresse respiratoire aigue,abreviation,bidirectionnel,formulations,2,"","",v1
+og,otorragie g,abreviation,vers_equivalent,formulations,2,"","",v1
+avk,anti vitamine k,abreviation,bidirectionnel,formulations,2,"","",v1
+hbpm,heparine bas poids moleculaire,abreviation,bidirectionnel,formulations,2,"","",v1
+acr,arret cardio respiratoire,abreviation,bidirectionnel,formulations,2,"","",v1
+hic,hematome intra cerebral,abreviation,bidirectionnel,formulations,2,"","",v1
+hic,hemorragie intra cerebrale,abreviation,bidirectionnel,formulations,2,"","",v1
+hic,hemorragie intraparenchymateuse cerebrale,abreviation,bidirectionnel,formulations,2,"","",v1
+rvm,remplacement valvulaire mecanique,abreviation,bidirectionnel,formulations,2,"","",v1
+rvm,rupture valve mitrale,abreviation,bidirectionnel,formulations,2,"","",v1
+tsv,tachycardie supra ventriculaire,abreviation,bidirectionnel,formulations,2,"","",v1
+tr,trouble rythme,abreviation,vers_equivalent,formulations,2,"","",v1
+tr,troubles rythme,abreviation,vers_equivalent,formulations,2,"","",v1
+hsd,hematomes sous duraux,abreviation,bidirectionnel,formulations,2,"","",v1
+hsda,hematome sous dural anterieur,abreviation,bidirectionnel,formulations,2,"","",v1
+hsda,hematomes sous duraux aigus,abreviation,bidirectionnel,formulations,2,"","",v1
+hed,hematome extra dural,abreviation,bidirectionnel,formulations,2,"","",v1
+hed,hematomes extra duraux,abreviation,bidirectionnel,formulations,2,"","",v1
+hed,hemorragie extra durale,abreviation,bidirectionnel,formulations,2,"","",v1
+tvs,thrombose veine surale,abreviation,bidirectionnel,formulations,2,"","",v1
+ag,anesthesie generale,abreviation,vers_equivalent,formulations,2,"","",v1
+rgo,reflux gastro oesophagien,abreviation,bidirectionnel,formulations,2,"","",v1
+lead,lupus erythemateux aigu dissemine,abreviation,bidirectionnel,formulations,2,"","",v1
+ph,prothese humerale,abreviation,vers_equivalent,formulations,2,"","",v1
+ph,protheses hanches,abreviation,vers_equivalent,formulations,2,"","",v1
+miu,mort in utero,abreviation,bidirectionnel,formulations,2,"","",v1
+fcs,fausse couche spontanee,abreviation,bidirectionnel,formulations,2,"","",v1
+rpm,rupture precoce membranes,abreviation,bidirectionnel,formulations,2,"","",v1
+rpm,rupture prematuree membranes,abreviation,bidirectionnel,formulations,2,"","",v1
+hrp,hematome retro placentaire,abreviation,bidirectionnel,formulations,2,"","",v1
+hrp,hemorragie retro placentaire,abreviation,bidirectionnel,formulations,2,"","",v1
+dppni,decollement premature placenta normalement insere,abreviation,bidirectionnel,formulations,2,"","",v1
+map,menace accouchement premature,abreviation,bidirectionnel,formulations,2,"","",v1
+msn,mort subite naturelle,abreviation,bidirectionnel,formulations,2,"","",v1
+msn,mort subite nourrisson,abreviation,bidirectionnel,formulations,2,"","",v1
+ce,corps etranger,abreviation,vers_equivalent,formulations,2,"","",v1
+pbh,ponction biopsie hepatique,abreviation,bidirectionnel,formulations,2,"","",v1
+pbr,ponction biopsie renale,abreviation,bidirectionnel,formulations,2,"","",v1
+vvc,voie veineuse centrale,abreviation,bidirectionnel,formulations,2,"","",v1
+naco,nouveaux anti coagulants oraux,abreviation,bidirectionnel,formulations,2,"","",v1
+aap,anti agregant plaquettaire,abreviation,bidirectionnel,formulations,2,"","",v1
+fogd,fibroscopie oeso gastro duodenale,abreviation,bidirectionnel,formulations,2,"","",v1
+gea,gastro enterite aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+sarm,staphylocoque aureus resistant methicilline,abreviation,bidirectionnel,formulations,1,"","",v1
+bgn,bacteriemie gram negatif,abreviation,bidirectionnel,formulations,1,"","",v1
+baar,bacille alcoolo acido resistant,abreviation,bidirectionnel,formulations,1,"","",v1
+ms,metastase sacrum,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastase sacree,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastase sphenoide,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastase squelette,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastase sternale,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastase sternum,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastases sacrees,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastases sphenoides,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastases squelette,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastases squelettiques,abreviation,vers_equivalent,formulations,1,"","",v1
+ms,metastases sternales,abreviation,vers_equivalent,formulations,1,"","",v1
+msd,metastase sous diaphagmatique,abreviation,bidirectionnel,formulations,1,"","",v1
+msd,metastase sous diaphragmatique,abreviation,bidirectionnel,formulations,1,"","",v1
+msd,metastase sous digastrique,abreviation,bidirectionnel,formulations,1,"","",v1
+msd,metastase sus diaphragmatique,abreviation,bidirectionnel,formulations,1,"","",v1
+msd,metastases sous diaphragmatiques,abreviation,bidirectionnel,formulations,1,"","",v1
+msd,metastases sous digastriques,abreviation,bidirectionnel,formulations,1,"","",v1
+msd,metastases sus diaphragmatiques,abreviation,bidirectionnel,formulations,1,"","",v1
+mi,metastase ischion,abreviation,vers_equivalent,formulations,1,"","",v1
+mi,metastases iliaques,abreviation,vers_equivalent,formulations,1,"","",v1
+mi,maladie ischemique,abreviation,vers_equivalent,formulations,1,"","",v1
+mi,marche instable,abreviation,vers_equivalent,formulations,1,"","",v1
+mi,moignon infecte,abreviation,vers_equivalent,formulations,1,"","",v1
+vrs,virus respiratoire syncytial,abreviation,bidirectionnel,formulations,1,"","",v1
+hb,hepatite b,abreviation,vers_equivalent,formulations,1,"","",v1
+hb,hepatopathie b,abreviation,vers_equivalent,formulations,1,"","",v1
+sdra,syndrome detresse respiratoire adulte,abreviation,bidirectionnel,formulations,1,"","",v1
+sdra,syndrome de detresse respiratoire aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+snc,syndrome neurologique central,abreviation,bidirectionnel,formulations,1,"","",v1
+snc,syndrome neurologique cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+snc,syndrome neurodegeneratif cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+bpco,bronchite pulmonaire chronique obstructive,abreviation,bidirectionnel,formulations,1,"","",v1
+bpco,broncho pneumopathie chronique obliterante,abreviation,bidirectionnel,formulations,1,"","",v1
+bpco,broncho pneumopathie chronique obstructive,abreviation,bidirectionnel,formulations,1,"","",v1
+irc,insuffisance renale chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+irc,insuffisant renal chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+irc,insuffisance respiratoire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+irc,insuffisant respiratoire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+irc,insuffisante respiratoire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+tp,tbc pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+tp,tuberculose pleurale,abreviation,vers_equivalent,formulations,1,"","",v1
+tp,tuberculose poumon,abreviation,vers_equivalent,formulations,1,"","",v1
+tp,tuberculose pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+paa,poliomyelite anterieure aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+chc,cancer hepato cellulaire,abreviation,bidirectionnel,formulations,1,"","",v1
+chc,carcinome hepato cellulaire,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer bronches petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer bronchique non petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer bronchique petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer broncho pulmonaire cylindrique,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer bronchogenique non petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer bronchopulmonaire non petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,cancer bronchopulmonaire petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,carcinome bronchique non petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,carcinome bronchique petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cbpc,carcinome broncho pulmonaire controlateral,abreviation,bidirectionnel,formulations,1,"","",v1
+pc,perte connaissance,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,perte conscience,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,pathologie cancereuse,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,pathologie carcinologique,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,polype cancereux,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,polype carcinomateux,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,processus cancereux,abreviation,vers_equivalent,formulations,1,"","",v1
+pc,processus carcinomateux,abreviation,vers_equivalent,formulations,1,"","",v1
+cpc,cardiopathie pulmonaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+cpc,coeur pulmonaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+cnpc,carcinome neuroendocrine non petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+cnpc,carcinome neuroendocrine petites cellules,abreviation,bidirectionnel,formulations,1,"","",v1
+npc,neoplasie pulmonaire controlaterale,abreviation,bidirectionnel,formulations,1,"","",v1
+ivb,insuffisance vertebro basilaire,abreviation,bidirectionnel,formulations,1,"","",v1
+ivb,ischemie vertebro basilaire,abreviation,bidirectionnel,formulations,1,"","",v1
+dt,demence ta,abreviation,vers_equivalent,formulations,1,"","",v1
+ic,ivd congestive,abreviation,vers_equivalent,formulations,1,"","",v1
+nem,neoplasie endocrinienne multiple,abreviation,bidirectionnel,formulations,1,"","",v1
+nem,neoplasie endocrine multiple,abreviation,bidirectionnel,formulations,1,"","",v1
+nem,neoplasie endocrinienne multifocale,abreviation,bidirectionnel,formulations,1,"","",v1
+fid,fistule ileo digestive,abreviation,bidirectionnel,formulations,1,"","",v1
+fid,fibrose idiopathique diffuse,abreviation,bidirectionnel,formulations,1,"","",v1
+fid,fibrose interstitielle diffuse,abreviation,bidirectionnel,formulations,1,"","",v1
+lal,leucemie aigue lymphoblastique,abreviation,bidirectionnel,formulations,1,"","",v1
+lal,leucemie aigue lymphoblastique a,abreviation,bidirectionnel,formulations,1,"","",v1
+lal,leucemie aigue lymphocytaire,abreviation,bidirectionnel,formulations,1,"","",v1
+lal,leucemie aigue lymphoide,abreviation,bidirectionnel,formulations,1,"","",v1
+lai,lmnh angio immunoblastique,abreviation,bidirectionnel,formulations,1,"","",v1
+lai,lymphome angio immunoblastique,abreviation,bidirectionnel,formulations,1,"","",v1
+lgl,leucemie grands lymphocytes,abreviation,bidirectionnel,formulations,1,"","",v1
+lgl,leucemie gros lymphocytes,abreviation,bidirectionnel,formulations,1,"","",v1
+llc,leucemie lymphoide chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+llc,leucemie lymphatique chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+llc,leucemie lymphoblastique chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+llc,leucemie lymphocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+areb,anemie refractaire avec envahissement blastique,abreviation,bidirectionnel,formulations,1,"","",v1
+areb,anemie refractaire avec exces blastes,abreviation,bidirectionnel,formulations,1,"","",v1
+areb,anemie refractaire exces blastes,abreviation,bidirectionnel,formulations,1,"","",v1
+areb,anemie regenerative exces blastes,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue m4,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue myelomonoblastique,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemique aigue myelomonocytaire,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucose aigue myeloblastes,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue m1,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue m2,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue myelocytaire,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue myelodysplasique,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue myeloproliferative,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue monocytaire,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue m5,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue monoblastique,abreviation,bidirectionnel,formulations,1,"","",v1
+lam,leucemie aigue m3,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie monomyelocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie myeloblastique chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie metamyelocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie monoblastique chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie myelomonoblastique chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie myelomonocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmc,leucemie myelocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmmc,leucemie myelo monocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+lmmc,leucemie myeloide monocytaire chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+la,leucose aigue,abreviation,vers_equivalent,formulations,1,"","",v1
+la,leucemie aigue,abreviation,vers_equivalent,formulations,1,"","",v1
+la,leucemisation aigue,abreviation,vers_equivalent,formulations,1,"","",v1
+la,leucemie acutisee,abreviation,vers_equivalent,formulations,1,"","",v1
+vpb,vertige paroxystique benin,abreviation,bidirectionnel,formulations,1,"","",v1
+vpb,vertiges paroxystiques benins,abreviation,bidirectionnel,formulations,1,"","",v1
+tc,tumeur cerveau,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,tumeur cerebrale,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,tumeurs cerebrales,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,teratome cerebral,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,trauma cranien,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,traumatisme cerveau,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,traumatisme crane,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,traumatisme cranien,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,traumatisme cephalique,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,traumatisme cerebral,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,traumatismes craniens,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,terrain coronarien,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,tritronculaire coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+tc,troubles coronariens,abreviation,vers_equivalent,formulations,1,"","",v1
+asia,absence septum inter auriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+vd,vg dilate,abreviation,vers_equivalent,formulations,1,"","",v1
+vd,ventricule dilate,abreviation,vers_equivalent,formulations,1,"","",v1
+od,og dilatee,abreviation,vers_equivalent,formulations,1,"","",v1
+od,oreillette dilatee,abreviation,vers_equivalent,formulations,1,"","",v1
+as,angor stable,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,anticorps circulant,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,anastomose chirurgicale,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arret cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arret cardiocirculatoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arret cardiogenique,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arret cardiologique,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arret cardiovasculaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arret coeur,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arrets cardiaques,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arythmie cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arythmie chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arythmie complexe,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arythmie complete,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherosclerose coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,affection coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,angioplastie circonflexe,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,angiosclerose coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,antecedent coronarien,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,antecedent coronarite,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,antecedent coronaropathie,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,antecedents coronariens,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arteriopathie cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arteriopathie coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arteriopathie coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arteriosclerose cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arteriosclerose coeur,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arterite coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,arterite coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atheromatose cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atheromatose coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atheromatose coronaires,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atheromatose coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherome cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherome coeur,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherome coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherome coronarien,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherosclerose cardiaque,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherosclerose coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atherosclerose coronaires,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atteinte coronaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ac,atteinte coronarienne,abreviation,vers_equivalent,formulations,1,"","",v1
+shu,syndrome hemolytique et uremique,abreviation,bidirectionnel,formulations,1,"","",v1
+shu,syndrome hemolytique uremique,abreviation,bidirectionnel,formulations,1,"","",v1
+ahai,anemie hemolytique auto immune,abreviation,bidirectionnel,formulations,1,"","",v1
+ahai,anemie hemolytique auto immunitaire,abreviation,bidirectionnel,formulations,1,"","",v1
+iec,inhibiteur enzyme conversion,abreviation,bidirectionnel,formulations,1,"","",v1
+civ,coagulation intra vasculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+civd,coagulation intra vasculaire disseminee,abreviation,bidirectionnel,formulations,1,"","",v1
+civd,coagulation intra vasculaire diffuse,abreviation,bidirectionnel,formulations,1,"","",v1
+civd,coagulopathie intra vasculaire disseminee,abreviation,bidirectionnel,formulations,1,"","",v1
+tih,thrombopenie induite heparine,abreviation,bidirectionnel,formulations,1,"","",v1
+pti,purpura thrombocytopenique idiopathique,abreviation,bidirectionnel,formulations,1,"","",v1
+pti,purpura thrombopenique idiopathique,abreviation,bidirectionnel,formulations,1,"","",v1
+sam,syndrome activation macrophages,abreviation,bidirectionnel,formulations,1,"","",v1
+sam,syndrome activation macrophagique,abreviation,bidirectionnel,formulations,1,"","",v1
+sam,syndrome activite macrophagique,abreviation,bidirectionnel,formulations,1,"","",v1
+dics,deficit immunitaire combine severe,abreviation,bidirectionnel,formulations,1,"","",v1
+dics,deficit immunitaire commun severe,abreviation,bidirectionnel,formulations,1,"","",v1
+did,diabete insuline degenere,abreviation,bidirectionnel,formulations,1,"","",v1
+did,diabete insulino dependant,abreviation,bidirectionnel,formulations,1,"","",v1
+did,diabetique insulino dependante,abreviation,bidirectionnel,formulations,1,"","",v1
+pp,pneumonie polymicrobienne,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumonie poumon,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie plurifocale,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie plurifocales,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie polymicrobienne,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie posterieure,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie poumon,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+pp,pneumopathie sans precision,abreviation,vers_equivalent,formulations,1,"","",v1
+dpe,denutrition protido energetique,abreviation,bidirectionnel,formulations,1,"","",v1
+dpe,denutrition proteino energetique,abreviation,bidirectionnel,formulations,1,"","",v1
+cln,ceroide lipofuscinose neurale,abreviation,bidirectionnel,formulations,1,"","",v1
+aa,amylose al,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,autres amyloses,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,amylose abdominale,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,amylose articulaire,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,angiomatose amyloide,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,angiopathie amyloide,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,angeite amyloide,abreviation,vers_equivalent,formulations,1,"","",v1
+aa,arthropathie amyloide,abreviation,vers_equivalent,formulations,1,"","",v1
+al,amylose lacrymale,abreviation,vers_equivalent,formulations,1,"","",v1
+al,amylose laryngee,abreviation,vers_equivalent,formulations,1,"","",v1
+al,amylose linguale,abreviation,vers_equivalent,formulations,1,"","",v1
+ira,insuffisance renale aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+ira,insuffisance respiratoire aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+ira,insuffisance respiratoire acutisee,abreviation,bidirectionnel,formulations,1,"","",v1
+ds,demence subaigue,abreviation,vers_equivalent,formulations,1,"","",v1
+ds,demence senile,abreviation,vers_equivalent,formulations,1,"","",v1
+ds,demence severe,abreviation,vers_equivalent,formulations,1,"","",v1
+ds,depression senile,abreviation,vers_equivalent,formulations,1,"","",v1
+ds,desorientation senile,abreviation,vers_equivalent,formulations,1,"","",v1
+dts,desorientation temporo spatiale,abreviation,bidirectionnel,formulations,1,"","",v1
+pmd,pathologie maniaco depressive,abreviation,bidirectionnel,formulations,1,"","",v1
+pmd,psychopathie maniaco depressive,abreviation,bidirectionnel,formulations,1,"","",v1
+ts,tentative suicide,abreviation,vers_equivalent,formulations,1,"","",v1
+ts,ta strychnine,abreviation,vers_equivalent,formulations,1,"","",v1
+ami,arterite m inf,abreviation,bidirectionnel,formulations,1,"","",v1
+ami,arterite membre inferieur,abreviation,bidirectionnel,formulations,1,"","",v1
+ami,arterite membres inferieurs,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,incapable moteur cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,incapacite motrice cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,infirme moteur cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,infirme motrice cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,infirmite motrice congenitale,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,infirmite motrice cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,insuffisance moteur cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,insuffisance motrice cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+imc,insuffisant moteur cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+ta,tachycardie arythmique,abreviation,vers_equivalent,formulations,1,"","",v1
+ta,tachyarythmie aigue,abreviation,vers_equivalent,formulations,1,"","",v1
+ta,tentative autolyse,abreviation,vers_equivalent,formulations,1,"","",v1
+ta,ts asphyxie,abreviation,vers_equivalent,formulations,1,"","",v1
+ta,ts aldactone,abreviation,vers_equivalent,formulations,1,"","",v1
+ait,avc ischemique transitoire,abreviation,bidirectionnel,formulations,1,"","",v1
+ait,avc ischemiques transitoires,abreviation,bidirectionnel,formulations,1,"","",v1
+ait,accident ischemique transitoire,abreviation,bidirectionnel,formulations,1,"","",v1
+ait,accidents ischemiques transitoires,abreviation,bidirectionnel,formulations,1,"","",v1
+ait,attaque ischemique transitoire,abreviation,bidirectionnel,formulations,1,"","",v1
+avc,alteration vasculaire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+avc,aphasie vasculaire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+avc,antecedent vasculaire cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+avc,antecedents vasculaires cerebraux,abreviation,bidirectionnel,formulations,1,"","",v1
+saos,syndrome apnee obstructive sommeil,abreviation,bidirectionnel,formulations,1,"","",v1
+hpn,hydrocephalie pression normale,abreviation,bidirectionnel,formulations,1,"","",v1
+hpn,hydrocephalie a pression normale,abreviation,bidirectionnel,formulations,1,"","",v1
+dve,derivation ventriculaire externe,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,accident cardio respiratoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,affection cardio respiratoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,alteration cardio respiratoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,anoxie cardio respiratoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,antecedent cardio respiratoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,antecedents cardio respiratoires,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret centres respiratoires,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret circulo respiratoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret cardiaque rattrape,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret cardiaque ressuscite,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret cardiaque reanime,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret cardiaque recupere,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret cardiocirculatoire recupere,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arret circulatoire recupere,abreviation,bidirectionnel,formulations,1,"","",v1
+acr,arrets cardiaques recuperes,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematome intra capsulaire,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematome intra cranien,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematome intra cerebelleux,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematome intracerebral capsulothalamique,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematome intraparenchymateux cerebelleux,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematome intraparenchymateux cerebral,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematomes intra craniens,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematomes intra cerebraux,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hematomes intraparenchymateux cerebraux,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hemorragie interne cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hemorragie intra cranienne,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hemorragie intra cerebelleuse,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hemorragie intraventriculaire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hemorragies intra cerebrales,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hyperpression intra cranienne,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hypertension intra cranienne,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hypertension intra cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hypertension intracranienne chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+hic,hemorragie intraparenchymateuse cerebelleuse,abreviation,bidirectionnel,formulations,1,"","",v1
+raa,rupture aorte abdominale,abreviation,bidirectionnel,formulations,1,"","",v1
+raa,rhumatisme articulaire aigu,abreviation,bidirectionnel,formulations,1,"","",v1
+rm,retrecissement mitral,abreviation,vers_equivalent,formulations,1,"","",v1
+im,impregnation medicamenteuse,abreviation,vers_equivalent,formulations,1,"","",v1
+im,ingestion medicamenteuse,abreviation,vers_equivalent,formulations,1,"","",v1
+im,ingestion medicaments,abreviation,vers_equivalent,formulations,1,"","",v1
+im,insuffisance mitrale,abreviation,vers_equivalent,formulations,1,"","",v1
+im,infarctus multiples,abreviation,vers_equivalent,formulations,1,"","",v1
+ra,retrecissement aortique,abreviation,vers_equivalent,formulations,1,"","",v1
+oap,oedeme aigu poumon,abreviation,bidirectionnel,formulations,1,"","",v1
+oap,oedeme aigu pulmonaire,abreviation,bidirectionnel,formulations,1,"","",v1
+oap,oedeme alveolo pulmonaire,abreviation,bidirectionnel,formulations,1,"","",v1
+sca,syndrome coronaire aigu,abreviation,bidirectionnel,formulations,1,"","",v1
+sca,syndrome coronarien aigu,abreviation,bidirectionnel,formulations,1,"","",v1
+sca,souffrance coronarienne aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atheromatose coronaire tritronculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atherome coronaire tritronculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atherome coronarien tritronculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atherome coronarien tronc,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atherosclerose coronarienne tritronculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atteinte coronaire tritronculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+act,atteinte coronarienne tritronculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+iva,implantation valve aortique,abreviation,bidirectionnel,formulations,1,"","",v1
+pac,pontage aorto coeliaque,abreviation,bidirectionnel,formulations,1,"","",v1
+pac,pontage aorto cephalique,abreviation,bidirectionnel,formulations,1,"","",v1
+pac,pontage artere carotide,abreviation,bidirectionnel,formulations,1,"","",v1
+pac,pontage axillo crural,abreviation,bidirectionnel,formulations,1,"","",v1
+pac,prothese aortique calcifiee,abreviation,bidirectionnel,formulations,1,"","",v1
+ep,embol pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ep,embolie pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ep,embolies pulmonaires,abreviation,vers_equivalent,formulations,1,"","",v1
+ep,embolisation poumon,abreviation,vers_equivalent,formulations,1,"","",v1
+ep,endarteriectomie pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ap,ablation pth,abreviation,vers_equivalent,formulations,1,"","",v1
+ap,angiomatose pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ap,angeite pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ap,arteriopathie pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ap,arterite pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+ap,atherome pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+pcc,pathologie constrictive cardiaque,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite calcifiee constrictive,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite chronique calcifiante,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite chronique calcifiee,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite chronique constrictive,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite constrictive calcifiante,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite constrictive calcifiee,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pericardite constrictive chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pancreatite chronique calcifiante,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pancreatite chronique calcifiee,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pancreatite chronique constrictive,abreviation,bidirectionnel,formulations,1,"","",v1
+pcc,pancreatopathie chronique calcifiante,abreviation,bidirectionnel,formulations,1,"","",v1
+ei,endocardite infectee,abreviation,vers_equivalent,formulations,1,"","",v1
+ei,endocardites infectieuses,abreviation,vers_equivalent,formulations,1,"","",v1
+rac,retrecissement aortique calcifie,abreviation,bidirectionnel,formulations,1,"","",v1
+rao,retrecissement aortique orificiel,abreviation,bidirectionnel,formulations,1,"","",v1
+ia,insuffisance aortique,abreviation,vers_equivalent,formulations,1,"","",v1
+bav,bloc atrio ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+bav,bloc auriculo ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+bav,bradycardie auriculo ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+bbg,bloc branche gauche,abreviation,bidirectionnel,formulations,1,"","",v1
+bbd,bloc branche droit,abreviation,bidirectionnel,formulations,1,"","",v1
+acc,arret cardio circulatoire,abreviation,bidirectionnel,formulations,1,"","",v1
+acc,arret circulatoire cardiogenique,abreviation,bidirectionnel,formulations,1,"","",v1
+tsa,tachycardie sino auriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+tsa,tachycardie supra auriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+tsv,tachyarythmie supra ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+tsv,tachysystolie supra ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+tv,tachycardie ventriculaire,abreviation,vers_equivalent,formulations,1,"","",v1
+tap,tachycardie aigue paroxystique,abreviation,bidirectionnel,formulations,1,"","",v1
+acfa,arythmie cardiaque fibrillation auriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+acfa,arythmie complete fibrillation auriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+fa,fibrillation atriale,abreviation,vers_equivalent,formulations,1,"","",v1
+fa,fibrillation auriculaire,abreviation,vers_equivalent,formulations,1,"","",v1
+fa,flutter atrial,abreviation,vers_equivalent,formulations,1,"","",v1
+fa,flutter auriculaire,abreviation,vers_equivalent,formulations,1,"","",v1
+fv,fibrillation ventriculaire,abreviation,vers_equivalent,formulations,1,"","",v1
+fv,flutter ventriculaire,abreviation,vers_equivalent,formulations,1,"","",v1
+esv,extra systoles ventriculaires,abreviation,bidirectionnel,formulations,1,"","",v1
+tac,tachy arythmie cardiaque,abreviation,bidirectionnel,formulations,1,"","",v1
+dai,defibrillateur automatique implantable,abreviation,bidirectionnel,formulations,1,"","",v1
+tr,trouble rythmique,abreviation,vers_equivalent,formulations,1,"","",v1
+tr,troubles rythmiques,abreviation,vers_equivalent,formulations,1,"","",v1
+ivd,incompetence ventriculaire droite,abreviation,bidirectionnel,formulations,1,"","",v1
+ivd,incompetence ventricule droit,abreviation,bidirectionnel,formulations,1,"","",v1
+ivd,inefficacite ventriculaire droite,abreviation,bidirectionnel,formulations,1,"","",v1
+ivd,insuffisance ventriculaire droite,abreviation,bidirectionnel,formulations,1,"","",v1
+ivd,insuffisance ventricule droite,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,insuffisance cardiaque congestive,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,inefficacite circulatoire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,insuffisance circulatoire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,insuffisance cerebrale chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,involution circulatoire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,ischemie circulatoire cerebrale,abreviation,bidirectionnel,formulations,1,"","",v1
+icc,ischemie corps calleux,abreviation,bidirectionnel,formulations,1,"","",v1
+fop,foramen ovale permeable,abreviation,bidirectionnel,formulations,1,"","",v1
+aaa,anevrisme aorte abdominale,abreviation,bidirectionnel,formulations,1,"","",v1
+aaa,anevrisme aortique abdominal,abreviation,bidirectionnel,formulations,1,"","",v1
+aaa,anevrisme arteriel abdominal,abreviation,bidirectionnel,formulations,1,"","",v1
+fav,fistule arterio veineuse,abreviation,bidirectionnel,formulations,1,"","",v1
+fav,fistules arterio veineuses,abreviation,bidirectionnel,formulations,1,"","",v1
+tvs,thrombophlebite veines soleaires,abreviation,bidirectionnel,formulations,1,"","",v1
+tvs,thrombose veine soleaire,abreviation,bidirectionnel,formulations,1,"","",v1
+tvs,thrombose veineuse soleaire,abreviation,bidirectionnel,formulations,1,"","",v1
+tvs,thrombophlebite veine superficielle,abreviation,bidirectionnel,formulations,1,"","",v1
+tvs,thrombose veine saphene,abreviation,bidirectionnel,formulations,1,"","",v1
+tvs,thrombose veineuse superficielle,abreviation,bidirectionnel,formulations,1,"","",v1
+tvp,thrombophlebite veineuse profonde,abreviation,bidirectionnel,formulations,1,"","",v1
+tvp,thrombose veine profonde,abreviation,bidirectionnel,formulations,1,"","",v1
+tvp,thrombose veineuse profonde,abreviation,bidirectionnel,formulations,1,"","",v1
+tvp,thrombose veineuse peroniere,abreviation,bidirectionnel,formulations,1,"","",v1
+tvp,thromboses veineuses profondes,abreviation,bidirectionnel,formulations,1,"","",v1
+tvp,thrombus veineux profond,abreviation,bidirectionnel,formulations,1,"","",v1
+vo,varice oesophagienne,abreviation,vers_equivalent,formulations,1,"","",v1
+vo,varices oesophage,abreviation,vers_equivalent,formulations,1,"","",v1
+vo,varices oesophagiennes,abreviation,vers_equivalent,formulations,1,"","",v1
+cec,circulation extra corporelle,abreviation,bidirectionnel,formulations,1,"","",v1
+pfla,pneumonie franche lobaire aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+pfla,pneumopathie franche lobaire aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+bp,bronchopneumopathie pseudomonas,abreviation,vers_equivalent,formulations,1,"","",v1
+bp,bilobectomie pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+bp,bronchopneumonie plurimicrobienne,abreviation,vers_equivalent,formulations,1,"","",v1
+bp,bronchopneumopathie polymicrobienne,abreviation,vers_equivalent,formulations,1,"","",v1
+bp,bronchopneumopathie pulmonaire,abreviation,vers_equivalent,formulations,1,"","",v1
+bp,bronchopneumopathie sans precision,abreviation,vers_equivalent,formulations,1,"","",v1
+pte,prothese totale epaule,abreviation,bidirectionnel,formulations,1,"","",v1
+bc,bronchiolite chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+bc,bronchite chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+bc,bronchiteuse chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+bc,bronchiteux chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+bc,bronchitique chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+bc,bronchopathie chronique,abreviation,vers_equivalent,formulations,1,"","",v1
+bc,bronchopathies chroniques,abreviation,vers_equivalent,formulations,1,"","",v1
+irco,insuffisance respiratoire chronique obstructive,abreviation,bidirectionnel,formulations,1,"","",v1
+bco,bronchite chronique obstructive,abreviation,bidirectionnel,formulations,1,"","",v1
+bco,bronchopathie chronique obstructive,abreviation,bidirectionnel,formulations,1,"","",v1
+bpc,broncho pneumopathie chronique,abreviation,bidirectionnel,formulations,1,"","",v1
+oph,oedeme pulmonaire hemodynamique,abreviation,bidirectionnel,formulations,1,"","",v1
+oph,oedeme pulmonaire hemorragique,abreviation,bidirectionnel,formulations,1,"","",v1
+gpe,gastrostomie percutanee endoscopique,abreviation,bidirectionnel,formulations,1,"","",v1
+ir,insuffisance renale,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,insuffisant renal,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,insuffisant respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,insuffisante respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,incapacite respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,incompetence respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,inefficacite respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,instabilite respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,insuffisance respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ir,invalidite respiratoire,abreviation,vers_equivalent,formulations,1,"","",v1
+ugd,ulcus gastro duodenal,abreviation,bidirectionnel,formulations,1,"","",v1
+ugd,ulcere gastro duodenal,abreviation,bidirectionnel,formulations,1,"","",v1
+ugd,ulceres gastro duodenaux,abreviation,bidirectionnel,formulations,1,"","",v1
+ugd,ulceration gastro duodenale,abreviation,bidirectionnel,formulations,1,"","",v1
+rch,recto colite hemorragique,abreviation,bidirectionnel,formulations,1,"","",v1
+oia,occlusion intestinale aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+pr,psoriasis rhumatismal,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,psoriasis rhumatoide,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,pleuropneumopathie rhumatoide,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,pneumopathie rhumatoide,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,poumon rhumatoide,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,polyarthrite rhumatismale,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,polyarthrite rhumatologique,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,polyarthrite rhumatoide,abreviation,vers_equivalent,formulations,1,"","",v1
+pr,periarthrite rhumatoide,abreviation,vers_equivalent,formulations,1,"","",v1
+pcr,polyarthrite chronique rhumatismale,abreviation,bidirectionnel,formulations,1,"","",v1
+pcr,polyarthrite chronique rhumatoide,abreviation,bidirectionnel,formulations,1,"","",v1
+par,pseudo arthrite rhumatoide,abreviation,bidirectionnel,formulations,1,"","",v1
+cca,crise chondrocalcinose aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+ph,pathologie hanche,abreviation,vers_equivalent,formulations,1,"","",v1
+pih,prothese intra hepatique,abreviation,bidirectionnel,formulations,1,"","",v1
+pthd,prothese totale hanche descellee,abreviation,bidirectionnel,formulations,1,"","",v1
+ths,traitement hormonal substitutif,abreviation,bidirectionnel,formulations,1,"","",v1
+gn,glomerulonephrite necrosante,abreviation,vers_equivalent,formulations,1,"","",v1
+avh,adenomectomie voie haute,abreviation,bidirectionnel,formulations,1,"","",v1
+geu,grossesse extra uterine,abreviation,bidirectionnel,formulations,1,"","",v1
+mfiu,mort foetale in utero,abreviation,bidirectionnel,formulations,1,"","",v1
+rpm,rupture prolongee membranes,abreviation,bidirectionnel,formulations,1,"","",v1
+sfa,souffrance foetale antenatale,abreviation,bidirectionnel,formulations,1,"","",v1
+sfa,souffrance foetale aigue,abreviation,bidirectionnel,formulations,1,"","",v1
+sfa,souffrance foetale anoxique,abreviation,bidirectionnel,formulations,1,"","",v1
+avp,accident voie publique,abreviation,bidirectionnel,formulations,1,"","",v1
+avp,accident voiture passager,abreviation,bidirectionnel,formulations,1,"","",v1
+fiv,fecondation in vitro,abreviation,bidirectionnel,formulations,1,"","",v1
+rciu,retard croissance in utero,abreviation,bidirectionnel,formulations,1,"","",v1
+rciu,retard croissance intra uterin,abreviation,bidirectionnel,formulations,1,"","",v1
+rciu,retard croissance intra uterine,abreviation,bidirectionnel,formulations,1,"","",v1
+mmh,maladie membranes hyalines,abreviation,bidirectionnel,formulations,1,"","",v1
+hiv,hematome intra ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+hiv,hemorragie intra ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+hiv,hemorragie intracerebrale ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+dmv,decompensation multi viscerale,abreviation,bidirectionnel,formulations,1,"","",v1
+dmv,defaillance multi viscerale,abreviation,bidirectionnel,formulations,1,"","",v1
+dmv,deficit multi visceral,abreviation,bidirectionnel,formulations,1,"","",v1
+ema,etat mort apparente,abreviation,bidirectionnel,formulations,1,"","",v1
+vddi,ventricule droit double issue,abreviation,bidirectionnel,formulations,1,"","",v1
+vddi,ventricule droit a double issue,abreviation,bidirectionnel,formulations,1,"","",v1
+cav,canal atrio ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+cav,canal auriculo ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+cav,communication atrio ventriculaire,abreviation,bidirectionnel,formulations,1,"","",v1
+ca,canal arteriel,abreviation,vers_equivalent,formulations,1,"","",v1
+ca,crp augmente,abreviation,vers_equivalent,formulations,1,"","",v1
+pca,persistance canal arteriel,abreviation,bidirectionnel,formulations,1,"","",v1
+pca,petit canal arteriel,abreviation,bidirectionnel,formulations,1,"","",v1
+pca,permeabilite du canal arteriel,abreviation,bidirectionnel,formulations,1,"","",v1
+mav,malformation arterio veineuse,abreviation,bidirectionnel,formulations,1,"","",v1
+pa,prise anabolisants,abreviation,vers_equivalent,formulations,1,"","",v1
+omi,oedeme maxillaire inferieur,abreviation,bidirectionnel,formulations,1,"","",v1
+omi,oedeme membre inferieur,abreviation,bidirectionnel,formulations,1,"","",v1
+omi,oedeme membres inferieurs,abreviation,bidirectionnel,formulations,1,"","",v1
+omi,oedemes membres inferieurs,abreviation,bidirectionnel,formulations,1,"","",v1
+hsa,hematome sous arachnoidien,abreviation,bidirectionnel,formulations,1,"","",v1
+hsa,hemorragie sous arachnoidienne,abreviation,bidirectionnel,formulations,1,"","",v1
+hsa,hemorragie sub arachnoidienne,abreviation,bidirectionnel,formulations,1,"","",v1
+tce,traumatisme cranio encephalique,abreviation,bidirectionnel,formulations,1,"","",v1
+alr,anesthesie loco regionale,abreviation,bidirectionnel,formulations,1,"","",v1
+chip,chimio hyperthermie intra peritoneale,abreviation,bidirectionnel,formulations,1,"","",v1
+sng,sonde naso gastrique,abreviation,bidirectionnel,formulations,1,"","",v1
+at,accident toxique,abreviation,vers_equivalent,formulations,1,"","",v1
+at,accident tractopelle,abreviation,vers_equivalent,formulations,1,"","",v1
+at,accident travail,abreviation,vers_equivalent,formulations,1,"","",v1
+ado,anti diabetique oral,abreviation,bidirectionnel,formulations,1,"","",v1
+ado,anti diabetique oraux,abreviation,bidirectionnel,formulations,1,"","",v1
+imv,ingestion medicamenteuse volontaire,abreviation,bidirectionnel,formulations,1,"","",v1
+imv,intoxication medicamenteuse volontaire,abreviation,bidirectionnel,formulations,1,"","",v1
+iot,intubation oro tracheale,abreviation,bidirectionnel,formulations,1,"","",v1
+rt,radiotherapie thoracique,abreviation,vers_equivalent,formulations,1,"","",v1
+old,oxygenotherapie longue duree,abreviation,bidirectionnel,formulations,1,"","",v1
+vm,ventilation mecanique,abreviation,vers_equivalent,formulations,1,"","",v1
+ng,nutrition par gastrostomie,abreviation,vers_equivalent,formulations,1,"","",v1
+rein,renal,variante_savante,bidirectionnel,manuel,,"","",v1
+coeur,cardiaque,variante_savante,bidirectionnel,manuel,,"","",v1
+foie,hepatique,variante_savante,bidirectionnel,manuel,,"","",v1
+poumon,pulmonaire,variante_savante,bidirectionnel,manuel,,"","",v1
+estomac,gastrique,variante_savante,bidirectionnel,manuel,,"","",v1
+intestin,intestinal,variante_savante,bidirectionnel,manuel,,"","",v1
+colon,colique,variante_savante,bidirectionnel,manuel,,« colique » est aussi la douleur — ambiguïté à trancher,"",v1
+vessie,vesical,variante_savante,bidirectionnel,manuel,,"","",v1
+peau,cutane,variante_savante,bidirectionnel,manuel,,"","",v1
+os,osseux,variante_savante,vers_equivalent,manuel,,« os » 2 lettres : sens vers_equivalent proposé,"",v1
+sang,sanguin,variante_savante,bidirectionnel,manuel,,"","",v1
+cerveau,cerebral,variante_savante,bidirectionnel,manuel,,"","",v1
+moelle,medullaire,variante_savante,bidirectionnel,manuel,,"","",v1
+nerf,nerveux,variante_savante,bidirectionnel,manuel,,"","",v1
+oeil,oculaire,variante_savante,bidirectionnel,manuel,,"","",v1
+oreille,auriculaire,variante_savante,bidirectionnel,manuel,,« auriculaire » est aussi cardiaque (oreillette) — à trancher,"",v1
+bouche,buccal,variante_savante,bidirectionnel,manuel,,"","",v1
+dent,dentaire,variante_savante,bidirectionnel,manuel,,"","",v1
+larynx,larynge,variante_savante,bidirectionnel,manuel,,"","",v1
+pharynx,pharynge,variante_savante,bidirectionnel,manuel,,"","",v1
+sein,mammaire,variante_savante,bidirectionnel,manuel,,"","",v1
+uterus,uterin,variante_savante,bidirectionnel,manuel,,"","",v1
+ovaire,ovarien,variante_savante,bidirectionnel,manuel,,"","",v1
+prostate,prostatique,variante_savante,bidirectionnel,manuel,,"","",v1
+testicule,testiculaire,variante_savante,bidirectionnel,manuel,,"","",v1
+pancreas,pancreatique,variante_savante,bidirectionnel,manuel,,"","",v1
+rate,splenique,variante_savante,bidirectionnel,manuel,,"","",v1
+thyroide,thyroidien,variante_savante,bidirectionnel,manuel,,"","",v1
+articulation,articulaire,variante_savante,bidirectionnel,manuel,,"","",v1
+muscle,musculaire,variante_savante,bidirectionnel,manuel,,"","",v1
+veine,veineux,variante_savante,bidirectionnel,manuel,,"","",v1
+artere,arteriel,variante_savante,bidirectionnel,manuel,,"","",v1
+bronche,bronchique,variante_savante,bidirectionnel,manuel,,"","",v1
+plevre,pleural,variante_savante,bidirectionnel,manuel,,"","",v1
+peritoine,peritoneal,variante_savante,bidirectionnel,manuel,,"","",v1
+meninge,meninge,variante_savante,bidirectionnel,manuel,,formes pliées identiques — à reformuler (méningé),"",v1
+tumeur,tumoral,variante_savante,bidirectionnel,manuel,,"","",v1
+tumeur,neoplasique,variante_savante,bidirectionnel,manuel,,plutôt synonyme que variante — type à trancher,"",v1
+cancer,cancereux,variante_savante,bidirectionnel,manuel,,"","",v1
+infection,infectieux,variante_savante,bidirectionnel,manuel,,"","",v1
+inflammation,inflammatoire,variante_savante,bidirectionnel,manuel,,"","",v1
+vesicule biliaire,biliaire,variante_savante,bidirectionnel,manuel,,"expression → adjectif, sens vers_equivalent proposé","",v1

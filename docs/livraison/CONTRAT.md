@@ -113,6 +113,42 @@ le noyau garanti d'`index.csv` est inchangé :
   nœud absent du fichier n'a AUCUN descendant codable au kit (cas
   M142 : les M14.2x sont inconnus du kit 2025).
 
+## `equivalences.csv` — dictionnaire d'équivalences entre mots (2026-10-22)
+
+Correspondances entre mots ou expressions, INDÉPENDANTES des codes,
+pour élargir la recherche (« hta » OU « hypertension arterielle »).
+Colonnes : `terme`, `equivalent`, `type` (abreviation |
+variante_morphologique | variante_savante | synonyme), `sens`
+(`bidirectionnel`, ou `vers_equivalent` : « fa » déclenche
+« fibrillation auriculaire », jamais l'inverse), `version_livraison`.
+**Seules les équivalences RELUES sont livrées** (source de vérité :
+`referentials/curation/equivalences_termes.csv`, relecture ligne à
+ligne) ; les consommateurs n'appliquent QUE les équivalences livrées
+et enregistrent la version du dictionnaire avec chaque usage (régime
+strict — jamais deux dictionnaires qui divergent).
+
+**Règle de pliage** (les deux colonnes sont stockées PLIÉES ; le
+consommateur plie la saisie de l'utilisateur À L'IDENTIQUE —
+`recode_icd.equivalences.plie_terme`) :
+
+1. ligatures expansées : « œ » → « oe », « æ » → « ae » ;
+2. accents retirés (décomposition NFKD, marques combinantes ôtées) ;
+3. minuscules ;
+4. toute ponctuation interne remplacée par un espace — traits d'union,
+   apostrophes droites `'` ou typographiques `’`, points, virgules,
+   barres, parenthèses (« aorto-coronaire » → « aorto coronaire »,
+   « l'os » → « l os ») ;
+5. blancs consécutifs réduits à un seul espace, extrémités rognées.
+
+**Remontée des candidats** : les consommateurs proposent, recode-icd
+reste la seule source. Format d'import du fichier de fréquences de
+`codeur` (CSV, sans aucun texte de document) :
+`abreviation,occurrences_parhaf,occurrences_crh_synthetiques` — il
+déclenche la passe LLM d'amorce (200 abréviations les plus fréquentes
+en CRH), toujours relue. Les associations « texte tapé → code choisi »
+des journaux s'exportent de même comme candidats, jamais comme
+équivalences actives.
+
 Colonnes informatives ajoutées à `index.csv` (generation/contrôle, sans
 incrément de `format_version`) : `has_definition`,
 `has_description_clinique`, `has_notes_cim` — avec les `has_*`

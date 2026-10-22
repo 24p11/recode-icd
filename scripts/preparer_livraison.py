@@ -35,6 +35,13 @@ import yaml
 
 from recode_icd.cards import _eager, charge_politique
 from recode_icd.couverture import charge_contexte
+from recode_icd.equivalences import (
+    DEFAULT_CURATED_PATH as EQUIVALENCES_CURATED,
+)
+from recode_icd.equivalences import (
+    construit_equivalences_csv,
+    load_equivalences,
+)
 from recode_icd.livraison import (
     construit_codes_csv,
     construit_descendants_codables,
@@ -80,6 +87,11 @@ def main() -> None:
     outils = charge_politique(_eager(ctx.merged))
     codes_csv = construit_codes_csv(atih, sha)
     descendants_csv = construit_descendants_codables(charge_contexte(), atih, sha)
+    equivalences_csv = None
+    if EQUIVALENCES_CURATED.is_file():
+        equivalences_csv = construit_equivalences_csv(load_equivalences(), sha)
+        if equivalences_csv.is_empty():
+            equivalences_csv = None  # rien de relu : pas de fichier vide livré
     formulations_csv, n_hors_kit = construit_formulations_csv(_eager(ctx.flat), atih, outils, sha)
     preambule = redige_preambule_extensions(atih)
     n_total = index.height
@@ -105,6 +117,7 @@ def main() -> None:
 | `codes.csv` | TOUS les codes du kit ATIH ({codes_csv.height}) : `code_atih` (sans point, extension collée — la clé des consommateurs), forme pointée, libellé, `codable_mco`, `statut_mco` — la seule source de la liste des codes |
 | `formulations.csv` | {formulations_csv.height} formulations rendues (après R1/R3/registre archaïque, SANS plafond R2) pour la recherche par mots-clés |
 | `descendants_codables.csv` | {descendants_csv.height} couples (nœud du kit, descendant codable avec fiche) pour la boucle de correction/affinage — même logique que le résolveur |
+{f"| `equivalences.csv` | {equivalences_csv.height} équivalences entre mots relues (dictionnaire de recherche, règle de pliage au CONTRAT) |" if equivalences_csv is not None else ""}
 | `extensions_preambule.md` | les extensions PMSI expliquées, généré du kit |
 | `guide_usage_fiches.md` | structure des fiches, usage de l'index, les quatre « à ne pas faire » |
 | `resolveur_mode_emploi.md` | `recode-icd resoudre` : toute écriture d'un code → fiche ou raison motivée |
@@ -154,6 +167,8 @@ Retours et codes non résolus : joindre le journal du résolveur
         _ajoute_texte("LIVRAISON.md", livraison_md)
         _ajoute_texte("codes.csv", codes_csv.write_csv())
         _ajoute_texte("descendants_codables.csv", descendants_csv.write_csv())
+        if equivalences_csv is not None:
+            _ajoute_texte("equivalences.csv", equivalences_csv.write_csv())
         _ajoute_texte("formulations.csv", formulations_csv.write_csv())
         _ajoute_texte("extensions_preambule.md", preambule)
         if n_hors_kit:
