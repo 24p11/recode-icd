@@ -1,0 +1,101 @@
+code,libelle_officiel,chapitre,source,forme_source,forme_restituee,accents_restitues,mots_laisses_tels_quels,fiche_cible,retenue_dans_la_fiche,verdict,commentaire,version_regle,graine
+A31.8,Autres infections à Mycobacterium,I,SYN2026 aac,mycobacteriose disseminee,mycobactériose disséminée,oui,"",I/A31.8.md,oui,"","",v1,4242
+B37.8,Autres localisations de candidose,I,SYN2026 aac,candidose hepato-splenique,candidose hépato-splénique,oui,"",I/B37.8.md,oui,"","",v1,4242
+B48.7,Mycoses opportunistes,I,SYN2026 cepidc,scedosporiose,scedosporiose,non,"",I/B48.7.md,oui,"","",v1,4242
+B00.2,Gingivostomatite et pharyngoamygdalite due au virus de l'herpès,I,SYN2026 mistral,gingivite herpétique,gingivite herpétique,non,"",I/B00.2.md,oui,"","",v1,4242
+B45.9,"Cryptococcose, sans précision",I,SYN2026 mistral,cryptococcose systémique,cryptococcose systémique,non,"",I/B45.9.md,oui,"","",v1,4242
+A18.3,"Tuberculose de l'intestin, du péritoine et des ganglions mésentériques",I,SYN2026 thesam,tuberculose digestive,tuberculose digestive,non,"",I/A18.3.md,oui,"","",v1,4242
+C18.3,Tumeur maligne de l'angle droit du côlon,II,SYN2026 aac,cancer angle droit,cancer angle droit,non,"",II/C18.3.md,oui,"","",v1,4242
+C77.2,Tumeur maligne secondaire et non précisée des ganglions lymphatiques intraabdominaux,II,SYN2026 aac,adenopathies abdominales,adénopathies abdominales,oui,"",II/C77.2.md,non,"","",v1,4242
+C78.6,Tumeur maligne secondaire du rétropéritoine et du péritoine,II,SYN2026 aac,carcinose peritoneale micronodulaire,carcinose péritonéale micronodulaire,oui,"",II/C78.6.md,non,"","",v1,4242
+C78.7,Tumeur maligne secondaire du foie et des voies biliaires intrahépatiques,II,SYN2026 aac,foie multimetastatique,foie multimétastatique,oui,"",II/C78.7.md,non,"","",v1,4242
+D32.0,Tumeur bénigne des méninges cérébrales,II,SYN2026 aac,meningiome clinoidien,méningiome clinoïdien,oui,"",II/D32.0.md,non,"","",v1,4242
+C31.1,Tumeur maligne du sinus ethmoïdal,II,SYN2026 cepidc,carcinome ethmoïdal,carcinome ethmoïdal,non,"",II/C31.1.md,oui,"","",v1,4242
+C32.2,Tumeur maligne de l'étage sousglottique,II,SYN2026 mistral,tumeur sous-glottique,tumeur sous-glottique,non,"",II/C32.2.md,oui,"","",v1,4242
+D29.2,Tumeur bénigne du testicule,II,SYN2026 mistral,tumeur sertolienne,tumeur sertolienne,non,"",II/D29.2.md,oui,"","",v1,4242
+C78.5,Tumeur maligne secondaire du gros intestin et du rectum,II,SYN2026 thesam,metastase colique,métastase colique,oui,"",II/C78.5.md,oui,"","",v1,4242
+D64.9,"Anémie, sans précision",III,SYN2026 aac,anemie normocytaire non ferriprive,anémie normocytaire non ferriprive,oui,"",III/D64.9.md,non,"","",v1,4242
+D66,Carence héréditaire en facteur VIII,III,SYN2026 cepidc,hémophilie congénitale,hémophilie congénitale,non,"",III/D66.md,oui,"","",v1,4242
+D61.1,Aplasie médullaire médicamenteuse,III,SYN2026 mistral,aplasie toxique médicamenteuse,aplasie toxique médicamenteuse,non,"",III/D61.1.md,oui,"","",v1,4242
+D86.8,Sarcoïdose de localisations autres et associées,III,SYN2026 thesam,maladie de perthes-jungling,maladie de perthes-jüngling,oui,"",III/D86.8.md,non,"","",v1,4242
+E24.9,"Syndrome de Cushing, sans précision",IV,SYN2026 aac,syndrome cushing,syndrome cushing,non,"",IV/E24.9.md,oui,"","",v1,4242
+E85.4,Amylose limitée à un ou plusieurs organes,IV,SYN2026 aac,amylose colique,amylose colique,non,"",IV/E85.4.md,non,"","",v1,4242
+E70.2,Anomalies du métabolisme de la tyrosine,IV,SYN2026 cepidc,tyrosinémie type I,tyrosinémie type I,non,"",IV/E70.2.md,oui,"","",v1,4242
+E11.98,"Diabète sucré de type 2 - ""Sans complication"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",IV,SYN2026 mistral,Diabète sucré non insulinodépendant,Diabète sucré non insulinodépendant,non,"",IV/E11.98.md,oui,"","",v1,4242
+E66.99,"Obésité sans précision, de l'adulte, indice de masse corporelle [IMC] non précisé",IV,SYN2026 mistral,obésité ancienne,obésité ancienne,non,"",IV/E66.99.md,oui,"","",v1,4242
+E23.0,Hypopituitarisme,IV,SYN2026 thesam,hypopituitarisme anterieur,hypopituitarisme antérieur,oui,"",IV/E23.0.md,oui,"","",v1,4242
+F32.9,"Épisode dépressif, sans précision",V,SYN2026 aac,personnalite depressive,personnalité dépressive,oui,"",V/F32.9.md,non,"","",v1,4242
+F14.9,"Troubles mentaux et du comportement liés à l'utilisation de cocaïne - "" Trouble mental ou du comportement, sans précision """,V,SYN2026 cepidc,cocaïne,cocaïne,non,"",V/F14.9.md,oui,"","",v1,4242
+F19.05,"Troubles mentaux et du comportement liés à l'utilisation de drogues multiples et troubles liés à l'utilisation d'autres substances psychoactives - ""Intoxication aigüe"" - ""avec coma""",V,SYN2026 mistral,coma toxique,coma toxique,non,"",V/F19.05.md,oui,"","",v1,4242
+F44.9,"Trouble dissociatif [de conversion], sans précision",V,SYN2026 mistral,dissociation psychique,dissociation psychique,non,"",V/F44.9.md,oui,"","",v1,4242
+F22.0,Trouble délirant,V,SYN2026 thesam,delire de possession,délire de possession,oui,"",V/F22.0.md,non,"","",v1,4242
+G30.9,"Maladie d'Alzheimer, sans précision",VI,SYN2026 aac,demence vasculaire type alzheimer,démence vasculaire type alzheimer,oui,"",VI/G30.9.md,non,"","",v1,4242
+G30.9,"Maladie d'Alzheimer, sans précision",VI,SYN2026 aac,demence type alzheimer debutante,démence type alzheimer débutante,oui,"",VI/G30.9.md,non,"","",v1,4242
+G21.4,Syndrome parkinsonien vasculaire,VI,SYN2026 cepidc,syndrome parkinsonien vasculaire,syndrome parkinsonien vasculaire,non,"",VI/G21.4.md,oui,"","",v1,4242
+G06.1,Abcès et granulome intrarachidiens,VI,SYN2026 mistral,abcès épidural thoracique,abcès épidural thoracique,non,"",VI/G06.1.md,oui,"","",v1,4242
+G95.8,Autres affections précisées de la moelle épinière,VI,SYN2026 mistral,vessie neurogène médullaire,vessie neurogène médullaire,non,"",VI/G95.8.md,oui,"","",v1,4242
+G08,Phlébite et thrombophlébite intracrâniennes et intrarachidiennes,VI,SYN2026 thesam,thrombophlebite du sinus caverneux,thrombophlébite du sinus caverneux,oui,"",VI/G08.md,oui,"","",v1,4242
+H54.2,"Déficience visuelle modérée, binoculaire",VII,SYN2026 aac,handicap visuel,handicap visuel,non,"",VII/H54.2.md,oui,"","",v1,4242
+H54.9,Déficience visuelle non précisée (binoculaire),VII,SYN2026 cepidc,mauvaise vue,mauvaise vue,non,"",VII/H54.9.md,oui,"","",v1,4242
+H57.8,Autres affections précisées de l'œil et de ses annexes,VII,SYN2026 mistral,conjonctivite folliculaire,conjonctivite folliculaire,non,"",VII/H57.8.md,oui,"","",v1,4242
+H35.0,Autres rétinopathies et altérations vasculaires rétiniennes,VII,SYN2026 thesam,retinopathie leucemique,rétinopathie leucémique,oui,"",VII/H35.0.md,oui,"","",v1,4242
+H92.1,Otorrhée,VIII,SYN2026 aac,otorrhee purulente,otorrhée purulente,oui,"",VIII/H92.1.md,oui,"","",v1,4242
+H71,Cholestéatome de l'oreille moyenne,VIII,SYN2026 cepidc,cholestéatome bilatéral,cholestéatome bilatéral,non,"",VIII/H71.md,oui,"","",v1,4242
+H62.2,Otite externe au cours de mycoses,VIII,SYN2026 mistral,otomycose,otomycose,non,"",VIII/H62.2.md,oui,"","",v1,4242
+H65.9,"Otite moyenne non suppurée, sans précision",VIII,SYN2026 thesam,otite sereuse,otite séreuse,oui,"",VIII/H65.9.md,oui,"","",v1,4242
+I08.3,"Atteintes des valvules mitrale, aortique et tricuspide",IX,SYN2026 aac,"atteintes des valvules mitrale, aortique et tricuspide","atteintes des valvules mitrale, aortique et tricuspide",non,"",IX/I08.3.md,oui,"","",v1,4242
+I65.2,Occlusion et sténose de l'artère carotide,IX,SYN2026 aac,retrecissement carotidien bilateral,rétrécissement carotidien bilatéral,oui,"",IX/I65.2.md,non,"","",v1,4242
+I80.2,Phlébite et thrombophlébite d'autres vaisseaux profonds des membres inférieurs,IX,SYN2026 aac,thrombose veineuse profonde distale,thrombose veineuse profonde distale,non,"",IX/I80.2.md,non,"","",v1,4242
+I10,Hypertension essentielle (primitive),IX,SYN2026 cepidc,HTA ancienne,HTA ancienne,non,"",IX/I10.md,non,"","",v1,4242
+I34.9,"Atteinte non rhumatismale de la valvule mitrale, sans précision",IX,SYN2026 mistral,dystrophie valvulaire mitrale,dystrophie valvulaire mitrale,non,"",IX/I34.9.md,oui,"","",v1,4242
+I48.2,Fibrillation auriculaire chronique [permanente],IX,SYN2026 mistral,ACFA permanente,ACFA permanente,non,"",IX/I48.2.md,oui,"","",v1,4242
+I71.4,"Anévrisme aortique abdominal, sans mention de rupture",IX,SYN2026 thesam,anevrysme aorto-iliaque,anévrysme aorto-iliaque,oui,"",IX/I71.4.md,non,"","",v1,4242
+J15.1,Pneumopathie due à Pseudomonas,X,SYN2026 aac,infection pulmonaire pseudomonas,infection pulmonaire pseudomonas,non,"",X/J15.1.md,non,"","",v1,4242
+J18.1,"Pneumopathie lobaire, sans précision",X,SYN2026 aac,pleuropneumopathie lobaire inferieure gauche,pleuropneumopathie lobaire inférieure gauche,oui,"",X/J18.1.md,non,"","",v1,4242
+J96.01,"Insuffisance respiratoire aigüe - "" Type II [hypercapnique] """,X,SYN2026 cepidc,insuffisance respiratoire aigüe type 2,insuffisance respiratoire aigüe type 2,non,"",X/J96.01.md,oui,"","",v1,4242
+J44.8,Autres maladies pulmonaires obstructives chroniques précisées,X,SYN2026 mistral,BPCO avec composante asthmatique,BPCO avec composante asthmatique,non,"",X/J44.8.md,oui,"","",v1,4242
+J47,Bronchectasie,X,SYN2026 mistral,DDB sur séquelles tuberculeuses,DDB sur séquelles tuberculeuses,non,"",X/J47.md,oui,"","",v1,4242
+J90,"Épanchement pleural, non classé ailleurs",X,SYN2026 thesam,epanchement pleural sero-fibrineux,épanchement pleural séro-fibrineux,oui,"",X/J90.md,oui,"","",v1,4242
+K52.0,Gastroentérite et colite dues à une irradiation,XI,SYN2026 aac,colite radique,colite radique,non,"",XI/K52.0.md,non,"","",v1,4242
+K55.1,Troubles vasculaires chroniques de l'intestin,XI,SYN2026 aac,insuffisance arterielle digestive,insuffisance artérielle digestive,oui,"",XI/K55.1.md,non,"","",v1,4242
+K82.3,Fistule de la vésicule biliaire,XI,SYN2026 aac,fistule vesiculo-duodenale,fistule vésiculo-duodénale,oui,"",XI/K82.3.md,non,"","",v1,4242
+K52.8,Autres gastroentérites et colites non infectieuses précisées,XI,SYN2026 cepidc,colite érythémateuse,colite érythémateuse,non,"",XI/K52.8.md,oui,"","",v1,4242
+K70.3,Cirrhose alcoolique du foie,XI,SYN2026 mistral,foie cirrhotique d'origine alcoolique,foie cirrhotique d'origine alcoolique,non,"",XI/K70.3.md,oui,"","",v1,4242
+K71.2,Maladie toxique du foie avec hépatite aigüe,XI,SYN2026 mistral,hépatite fulminante médicamenteuse,hépatite fulminante médicamenteuse,non,"",XI/K71.2.md,oui,"","",v1,4242
+K40.2,"Hernie inguinale bilatérale, sans occlusion ni gangrène",XI,SYN2026 thesam,hernie inguinoscrotale bilaterale,hernie inguinoscrotale bilatérale,oui,inguinoscrotale (inconnu),XI/K40.2.md,oui,"","",v1,4242
+L03.3,Phlegmon du tronc,XII,SYN2026 aac,cellulite parietale,cellulite pariétale,oui,"",XII/L03.3.md,oui,"","",v1,4242
+L89.1,Ulcère de décubitus de stade II,XII,SYN2026 cepidc,escarre talons stade II,escarre talons stade II,non,"",XII/L89.1.md,oui,"","",v1,4242
+L40.4,Psoriasis en goutte,XII,SYN2026 mistral,psoriasis en gouttes,psoriasis en gouttes,non,"",XII/L40.4.md,oui,"","",v1,4242
+L02.3,"Abcès cutané, furoncle et anthrax de la fesse",XII,SYN2026 thesam,furoncle de la fesse,furoncle de la fesse,non,"",XII/L02.3.md,oui,"","",v1,4242
+M24.4,Luxation et subluxation articulaires récidivantes,XIII,SYN2026 aac,luxation recidivante epaule,luxation récidivante épaule,oui,"",XIII/M24.4.md,oui,"","",v1,4242
+M60.8,Autres myosites,XIII,SYN2026 aac,myosite inclusions,myosite inclusions,non,"",XIII/M60.8.md,oui,"","",v1,4242
+M33.1,Autres dermatomyosites,XIII,SYN2026 cepidc,dermatomyosite amiopathique,dermatomyosite amiopathique,non,"",XIII/M33.1.md,oui,"","",v1,4242
+M40.44,"Autres lordoses - "" Région dorsale """,XIII,SYN2026 mistral,hyperlordose dorsale,hyperlordose dorsale,non,"",XIII/M40.44.md,oui,"","",v1,4242
+M86.12,"Autres ostéomyélites aigües - "" Bras """,XIII,SYN2026 mistral,ostéomyélite aiguë humérus,ostéomyélite aiguë humérus,non,"",XIII/M86.12.md,oui,"","",v1,4242
+M54.19,"Radiculopathie - "" Localisation non précisée """,XIII,SYN2026 thesam,radiculalgie,radiculalgie,non,"",XIII/M54.19.md,oui,"","",v1,4242
+N18.9,"Maladie rénale chronique, sans précision",XIV,SYN2026 aac,dialyses iteratives,dialyses itératives,oui,"",XIV/N18.9.md,non,"","",v1,4242
+N18.9,"Maladie rénale chronique, sans précision",XIV,SYN2026 cepidc,dialyse péritonéale,dialyse péritonéale,non,"",XIV/N18.9.md,non,"","",v1,4242
+N08.5,Glomérulopathie au cours d'affections disséminées du tissu conjonctif,XIV,SYN2026 mistral,Néphropathie lupique,Néphropathie lupique,non,"",XIV/N08.5.md,oui,"","",v1,4242
+N75.9,"Affection de la glande de Bartholin, sans précision",XIV,SYN2026 mistral,kyste vulvaire,kyste vulvaire,non,"",XIV/N75.9.md,oui,"","",v1,4242
+N02.9,"Hématurie récidivante et persistante - "" Sans précision """,XIV,SYN2026 thesam,hematurie macroscopique recidivante,hématurie macroscopique récidivante,oui,"",XIV/N02.9.md,oui,"","",v1,4242
+O34.3,Soins maternels pour béance du col,XV,SYN2026 aac,beance col,béance col,oui,"",XV/O34.3.md,oui,"","",v1,4242
+O45.0,Décollement prématuré du placenta avec anomalie de la coagulation,XV,SYN2026 cepidc,HRP,HRP,non,"",XV/O45.0.md,oui,"","",v1,4242
+O43.1,Malformation du placenta,XV,SYN2026 mistral,placenta bipartita,placenta bipartita,non,"",XV/O43.1.md,oui,"","",v1,4242
+O90.2,Hématome d'une plaie obstétricale,XV,SYN2026 thesam,hematome post-cesarienne,hématome post-césarienne,oui,"",XV/O90.2.md,oui,"","",v1,4242
+P91.6,Encéphalopathie anoxo-ischémique [hypoxique ischémique] du nouveau-né,XVI,SYN2026 aac,encephalopathie anoxo-ischemique perinatale,encéphalopathie anoxo-ischémique périnatale,oui,"",XVI/P91.6.md,oui,"","",v1,4242
+P27.1,Dysplasie bronchopulmonaire survenant pendant la période périnatale,XVI,SYN2026 cepidc,dysplasie alvéolaire,dysplasie alvéolaire,non,"",XVI/P27.1.md,oui,"","",v1,4242
+P59.9,"Ictère du nouveau-né, sans précision",XVI,SYN2026 mistral,hyperbilirubinémie néonatale,hyperbilirubinémie néonatale,non,"",XVI/P59.9.md,oui,"","",v1,4242
+P01.3,Fœtus et nouveau-né affectés par un hydramnios,XVI,SYN2026 thesam,exces de liquide amniotique,excès de liquide amniotique,oui,"",XVI/P01.3.md,oui,"","",v1,4242
+Q78.0,Ostéogénèse imparfaite,XVII,SYN2026 aac,osteogenese imparfaite type 2,ostéogenèse imparfaite type 2,oui,"",XVII/Q78.0.md,oui,"","",v1,4242
+Q87.2,Syndromes congénitaux malformatifs impliquant principalement les membres,XVII,SYN2026 aac,syndrome rubinstein-taybi,syndrome rubinstein-taybi,non,"",XVII/Q87.2.md,oui,"","",v1,4242
+Q28.2,Malformation artérioveineuse des vaisseaux cérébraux,XVII,SYN2026 cepidc,malformation artérioveineuse péricalleuse,malformation artérioveineuse péricalleuse,non,"",XVII/Q28.2.md,oui,"","",v1,4242
+Q61.5,Kyste médullaire du rein,XVII,SYN2026 mistral,ectasie canaliculaire précalicielle,ectasie canaliculaire précalicielle,non,"",XVII/Q61.5.md,oui,"","",v1,4242
+Q75.1,Dysostose craniofaciale,XVII,SYN2026 mistral,craniosténose familiale,craniosténose familiale,non,"",XVII/Q75.1.md,oui,"","",v1,4242
+Q79.8,Autres malformations congénitales du système ostéoarticulaire et des muscles,XVII,SYN2026 thesam,agenesie musculaire,agénésie musculaire,oui,"",XVII/Q79.8.md,oui,"","",v1,4242
+R52.9,"Douleur, sans précision",XVIII,SYN2026 aac,douleurs intenses,douleurs intenses,non,"",XVIII/R52.9.md,non,"","",v1,4242
+R56.8,"Convulsions, autres et non précisées",XVIII,SYN2026 aac,crises convulsives frequentes,crises convulsives fréquentes,oui,"",XVIII/R56.8.md,non,"","",v1,4242
+R31,"Hématurie, sans précision",XVIII,SYN2026 cepidc,hématurie macroscopique chronique,hématurie macroscopique chronique,non,"",XVIII/R31.md,oui,"","",v1,4242
+R44.2,Autres hallucinations,XVIII,SYN2026 thesam,hallucinations sensorielles,hallucinations sensorielles,non,"",XVIII/R44.2.md,oui,"","",v1,4242
+U07.11,"COVID-19, forme respiratoire, virus non identifié",XXII,SYN2026 aac,"covid-19, forme respiratoire, virus non identifie","covid-19, forme respiratoire, virus non identifie",non,covid (inconnu) | identifie (ambigu),XXII/U07.11.md,oui,"","",v1,4242
+U84.3,Résistance aux médicaments antituberculeux,XXII,SYN2026 cepidc,résistance rifampicine,résistance rifampicine,non,"",XXII/U84.3.md,oui,"","",v1,4242
+U07.12,Porteur de SARS-CoV-2 asymptomatique,XXII,SYN2026 mistral,Test COVID positif asymptomatique,Test COVID positif asymptomatique,non,"",XXII/U07.12.md,oui,"","",v1,4242

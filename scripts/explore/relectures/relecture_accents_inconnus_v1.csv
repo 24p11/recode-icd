@@ -1,0 +1,649 @@
+mot,occurrences_aac_thesam,exemples
+pth,58,fracture femorale sur pth | fracture femorale sur pth droite | fracture femur droit sur pth
+hsd,51,hsd | hsd aigu | hsd aigu droit
+iva,46,angioplastie iva | angioplastie iva proximale | atherome iva
+bpco,38,bpco exacerbation infectieuse | bpco infectee | bpco infectieuse
+lnh,33,lnh folliculaire | lnh folliculaire refractaire | lnh b petites cellules
+lam,31,lam | lam 1 | lam 1 hyperleucocytaire
+lid,27,adenocarcinome bronchique lid | adenocarcinome broncho-pulmonaire lid | cancer bronchique epidermoide lid
+htap,25,htap aigue | htap familiale | htap idiopathique
+cmt,24,ar-cmt2 | cmt | cmt1
+avk,18,avk | avk long cours | hematome sous avk
+ptg,18,fracture sur ptg | luxation ptg | luxation ptg droite
+llc,15,acutisation llc | llc | llc acutisation
+pac,15,double pac | mono pac | occlusion pac
+civ,14,civ apicale | civ post-idm | civ post-infarctus
+hed,14,hed parietal droit | hed parietal gauche | hed
+irc,14,decompensation irc | exacerbation irc | irc decompensee
+lal,14,lal type burkitt | lal | lal b
+oh,14,encephalopathie oh | polynevrite oh | cardiomyopathie oh
+areb,13,transformation areb | acutisation areb | areb
+lmnh,13,lmnh folliculaire | lmnh lymphoplasmocytaire | lmnh zone marginale
+hiv,12,hiv bilaterale | hiv grade 4 | hiv grade ii
+vhc,12,cirrhose hepatique vhc | cirrhose post vhc | cirrhose post-vhc child c
+hta,11,hta intracranienne | cardiopathie hta | cardiopathie post-hta
+spg,11,spg10 | spg11 | spg15
+vhb,11,infection aigue vhb | cirrhose hepatique vhb | cirrhose post vhb
+msd,10,monoparesie msd | monoplegie msd | paralysie msd
+msg,10,monoparesie msg | monoplegie msg | paralysie msg
+pno,10,pno | pno bilateral | pno compressif
+vbp,9,cholangiocarcinome vbp | calcul vbp | lithiase vbp
+bbs,8,bbs | bbs pulmonaire | bbs
+chc,8,chc | chc bifocal | chc hepatique
+cdg,7,alg6-cdg | cdg syndrome type 1 | dpm1-cdg
+gpe,7,infection gpe | alimentation enterale gpe | alimentation gpe
+lai,7,lmnh t type lai | lnh type lai | lymphome lai
+aaa,6,aaa fissure | aaa rompu | fissuration aaa
+cia,6,cia | cia ancienne | cia congenitale
+covid,6,"covid-19, forme respiratoire, virus identifie | covid-19, forme respiratoire, virus non identifie | autres examens et mises en observation en lien avec l'epidemie covid -19"
+ep,6,antecedent ep | atcd ep | ep bilaterale
+esv,6,esv | esv multiples polymorphes | esv nombreuses
+hic,6,hic | hic aigue | hic cerebelleuse
+hsda,6,hsda | hsda hemispherique droit | hsda hemispherique gauche
+lcr,6,derivation lcr | breche lcr | ecoulement lcr
+ms,6,monoplegie ms | ischemie aigue ms | thrombose veineuse profonde ms
+sarm,6,bacteriemie sarm | pneumopathie sarm | colonisation urinaire sarm
+vcs,6,envahissement vcs | thrombose vcs | thrombus flottant vcs
+bgn,5,bacteriemie bgn | choc septique bgn | sepsis bgn
+bmr,5,septicemie bmr | pneumopathie bmr | bmr urinaire
+cig,5,endarteriectomie cig | occlusion cig | stenose cig
+cmd,5,cmd1a | cmd ischemique | cmd alcoolique
+cpap,5,cpap | cpap | cpap
+dyt,5,dyt1 | dyt11 | dyt12
+hcv,5,cirrhose hcv | cirrhose post hcv | hcv +
+htic,5,htic | htic chronique | htic maligne
+inr,5,desequilibre inr | inr desequilibre | inr eleve
+nash,5,nash | hepatopathie type nash | nash
+pr,5,pr ancienne | pr evoluee | pr evolutive
+tc,5,stenose tc | tc serre | tc grave
+tv,5,salves tv | tv iteratives | tv polymorphe
+vb,5,cholangiocarcinome vb | neoplasie vb | lithiase vb
+vg,5,anevrisme vg | dysfonction systolique vg | thrombus apical vg
+vzv,5,pneumopathie vzv | encephalite vzv | meningo-encephalite vzv
+adp,4,adp sus-claviculaire droite | adp metastatiques | adp sus-claviculaire droite
+cbnpc,4,cbnpc lsd | cbnpc lsg | cbnpc
+cbpc,4,cbpc lsd | cbpc lsg | cbpc
+cid,4,endarteriectomie cid | occlusion cid | stenose cid
+compressives,4,adenopathies mediastinales compressives | adenopathies compressives | metastases hepatiques compressives
+dmla,4,dmla | dmla bilaterale | dmla oeil droit
+hpn,4,hpn | hpn | hpn derivee
+hsa,4,hsa | hsa diffuse | hsa temporo-parietale droite
+hsv,4,meningo-encephalite hsv | meningo-encephalite hsv1 | pneumopathie hsv
+kt,4,infection kt | infection kt central | kt central
+lmc,4,lmc | lmc acutisee | lmc philadelphie
+lmmc,4,acutisation lmmc | lmmc | lmmc acutisee
+oap,4,oap hypertensif | oap ischemique | oap post-transfusionnel
+omi,4,omi bilateral | omi droit | omi gauche
+psp,4,psp | psp-cbs | psp-p
+qt,4,qt long congenital | syndrome du qt long | syndrome qt long
+rm,4,rm calcifie | rm calcifie serre | rm serre
+vci,4,thrombectomie vci | thrombose vci | thrombus vci
+anca,3,micropolyangeite anca | polyangeite anca | vascularite anca
+bbg,3,bbg | bbg complet | bbg incomplet
+boop,3,boop | boop post-radique | boop
+ca,3,ca large | ca persistant | persistance ca
+cav,3,cav | cav complet | cav partielle
+civd,3,civd maternelle | civd per-operatoire | civd post-operatoire
+cpc,3,cpc decompense | cpc post embolique | dilatation cpc bilaterales
+dhs,3,dhs septique | dhs droite | dhs femur droit
+fav,3,dysfonction fav | rupture fav | thrombose fav
+fid,3,fistule fid | abces fid | pelviperitonite fid
+gep,3,pose gep | gep | pose gep
+geu,3,geu | geu rompue | rupture geu
+hbpm,3,hbpm | sous hbpm | traitement hbpm
+hbv,3,hbv+ | hepatite hbv | infection hbv
+hellp,3,hellp syndrome | hellp syndrome | hellp syndrome maternel
+hemophilus,3,sepsis a hemophilus | meningite a hemophilus influenzae | pneumopathie a hemophilus influenzae
+inguinoscrotale,3,hernie inguinoscrotale bilaterale | hernie inguinoscrotale droite | hernie inguinoscrotale gauche
+ivd,3,ivd | ivd aigue | poussee ivd
+lgmd,3,lgmd | lgmd1g | lgmd2l
+massives,3,embolies pulmonaires massives | embolies pulmonaires massives bilaterales | rectorragies massives
+melas,3,cytopathie mitochondriale type melas | melas | melas syndrome
+oi,3,oi type 1 | oi type 3 | oi type 5
+old,3,old | old domicile | sous old
+pmd,3,pmd bipolaire | pmd | pmd ancienne
+pthg,3,luxation pthg | reprise pthg | pthg
+rvao,3,rvao | rvao biologique | rvao biologique
+rvm,3,rvm | rvm | rvm
+sas,3,sas | sas appareille | sas central
+sca,3,sca 7 | sca38 | sca troponine positive
+sdra,3,sdra post-intubation | sdra post-lobectomie | sdra post-operatoire
+vni,3,sous vni | vni | vni domicile
+vvc,3,infection vvc | pose vvc | vvc
+aap,2,aap | sous aap
+acousie,2,presby-acousie | hypo-acousie
+adductus,2,quintus varus supra adductus | pouce flexus adductus
+ahai,2,ahai | ahai agglutinines froides
+all,2,all | b-all
+aml,2,aml | aml m0
+aptl,2,aptl | aptl
+asi,2,asi | asi type 1
+bbd,2,bbd complet | bbd
+blse,2,escherichia coli avec blse | proteus vulgaris blse
+botriomycome,2,botriomycome de la levre | botriomycome
+bsa,2,bsa complet | bsa paroxystique
+cabg,2,cabg | cabg
+cach,2,cach syndrome | leucodystrophie type cach
+cae,2,carcinome epidermoide cae | carcinome epidermoide cae droit
+cpre,2,cpre | perforation duodenale post-cpre
+dai,2,dai biventriculaire | dai-crt
+dft,2,dft | dft
+dsta,2,dsta | dsta debutante
+dve,2,dve | dve
+endometriome,2,endometriome uterin | endometriome
+fig,2,abces fig | douleur fig
+fiv,2,fiv | fiv don ovocyte
+fpld,2,fpld | fpld4
+fv,2,fv petites mailles | fv rapide
+gea,2,gea infectieuse | gea
+gmhn,2,gmhn | gmhn toxique
+hrp,2,hrp | hrp
+hvb,2,cirrhose post hvb | hvb chronique
+ivp,2,pontage ivp | pontage ivp
+jpu,2,syndrome jpu | jpu
+lgl,2,leucemie lgl | lymphoproliferation lgl-t
+lmd,2,pneumopathie lmd | atelectasie lmd
+merrf,2,merrf | merrf
+mmh,2,mmh | mmh severe
+myh,2,myh9-rd | syndrome myh9
+ncb,2,ncb | ncb droite
+neurotique,2,oedeme angio-neurotique | oedeme angio-neurotique familial
+nk,2,lymphome nk | lymphome t/nk type nasal
+od,2,thrombose od | thrombus od
+ofd,2,ofd | ofd1
+og,2,thrombose og | thrombus og
+paresiante,2,nevralgie cervico-brachiale paresiante | sciatique paresiante
+peno,2,hypospadias peno-scrotal | palmure peno-scrotale
+pfic,2,pfic | pfic3
+pih,2,pih | pih
+pkan,2,pkan | syndrome pkan
+prl,2,adenome hypophysaire a prl | adenome hypophysaire a prl
+pti,2,pti | pti auto-immun
+quintus,2,quintus varus | quintus varus supra adductus
+rch,2,rch | rch digestive
+rciu,2,rciu | rciu severe
+rgo,2,rgo | rgo chronique
+rva,2,rva | rva
+rvt,2,rvt biologique | rvt biologique
+sad,2,infection urinaire sur sad | sad
+sam,2,sam1 | sam2
+saos,2,saos | saos appareille
+scid,2,scid-ada | scid
+scotomes,2,scotomes | scotomes centraux
+siadh,2,siadh | siadh paraneoplasique
+sirs,2,sirs | sirs post-operatoire
+snc,2,metastase snc | maladie inflammatoire snc
+spieghel,2,hernie spieghel | hernie de spieghel
+stt,2,stt | stt
+synpolydactylie,2,synpolydactylie | synpolydactylie
+ta,2,petite ta | ta basse
+tea,2,tea carotide | tea carotide gauche
+tgv,2,tgv | tgv
+tipmp,2,tipmp degenere | tipmp
+vo,2,rupture vo | vo rompues
+wpw,2,syndrome wpw | wpw
+xantho,2,xantho-astrocytome | pyelonephrite xantho-granulomateuse
+abpa,1,abpa
+accoutumance,1,accoutumance a la morphine
+acetonemiques,1,vomissements acetonemiques
+acfa,1,acfa appareillee
+acidobasiques,1,troubles acidobasiques
+act,1,act iva
+actifs,1,diminution des mouvements actifs du foetus
+ad,1,ad-hies
+aec,1,syndrome aec
+ailt,1,ailt
+aimah,1,aimah
+alata,1,scapula alata
+alcapa,1,alcapa
+alcl,1,alcl
+alg,1,alg6-cdg
+aman,1,aman
+amsan,1,amsan
+anorganique,1,souffle systolique anorganique
+aoa,1,aoa2
+aoc,1,aoc2
+aosd,1,aosd
+apbd,1,apbd
+apga,1,apga
+aphaquie,1,aphaquie
+apl,1,syndrome apl
+app,1,app logopenique
+aprt,1,deficit en aprt
+apso,1,apso
+ar,1,ar-cmt2
+arcf,1,arcf
+arhr,1,arhr
+arsacs,1,arsacs
+arsia,1,arsia
+arvc,1,arvc
+asd,1,asd
+asia,1,asia
+atc,1,atc
+atlcd,1,atlcd
+atll,1,atll
+atm,1,luxation atm
+atrt,1,atrt
+autochtone,1,paludisme autochtone
+autophonie,1,autophonie
+av,1,dissociation av
+avm,1,cm-avm
+bavc,1,bavc
+bbgc,1,bbgc
+bcpo,1,bcpo
+bda,1,bda
+bdp,1,bdp
+beec,1,beec
+bg,1,septicemie bg -
+bicipital,1,abolition du reflexe bicipital
+bilharziome,1,bilharziome vesical
+bipap,1,bipap
+blakfan,1,anemie de blakfan-diamond
+bloquees,1,ondes p bloquees
+bmah,1,bmah
+bor,1,syndrome bor
+bpan,1,bpan
+bpc,1,bpc
+brachiofaciale,1,hemiplegie brachiofaciale
+bric,1,bric type 2
+brooks,1,syndrome de brooks
+bsep,1,deficit en bsep
+burnetti,1,infection a coxiella burnetti
+bws,1,bws
+cah,1,cah
+cais,1,cais
+cams,1,cams1
+capitellum,1,fracture du capitellum
+carasil,1,carasil
+cardiographique,1,controle echo-cardiographique
+cauchemar,1,cauchemar
+cavc,1,cavc
+cayor,1,ver de cayor
+cbp,1,cbp
+cbpnpc,1,cbpnpc
+cbs,1,psp-cbs
+ccfdn,1,ccfdn
+cchs,1,cchs
+ccv,1,ccv
+cdpx,1,cdpx2
+celluleux,1,phlegmon des espaces celluleux de la main
+cephalie,1,plagio-cephalie
+cetolyse,1,trouble de la cetolyse
+chip,1,chip
+cholecytite,1,cholecytite aigue
+cholesteatomateuse,1,otite cholesteatomateuse
+cholinesterase,1,deficit en cholinesterase
+cicatrise,1,ulcere gastrique cicatrise
+cinca,1,syndrome cinca
+cip,1,pose cip
+cipap,1,cipap
+cj,1,encephalopathie type cj
+cln,1,cln
+cloaquale,1,malformation cloaquale
+cmi,1,cmi
+cmtx,1,cmtx
+collageneuse,1,colite collageneuse
+compressifs,1,kystes pancreatiques compressifs
+copd,1,copd
+cpb,1,cpb
+cpbia,1,cpbia
+cpfe,1,cpfe
+creatorrhee,1,creatorrhee
+crmo,1,crmo
+crt,1,dai-crt
+cryopyrine,1,syndrome periodique associe a la cryopyrine
+cryptique,1,amygdalite cryptique
+cupulolithiase,1,cupulolithiase
+cv,1,arret cv
+dcl,1,dcl
+dcp,1,dcp
+decapitee,1,meningite decapitee
+defiles,1,syndrome des defiles
+dfna,1,surdite neurosensorielle non syndromique autosomique dominante type dfna
+dicv,1,dicv
+diphallia,1,diphallia
+diu,1,grossesse sur diu
+dlbcl,1,dlbcl
+dm,1,dm1
+dmd,1,dmd
+dmed,1,dmed
+dmop,1,dmop
+dpc,1,dpc
+dpca,1,dpca
+dpm,1,dpm1-cdg
+dra,1,dra
+drpla,1,drpla
+dsrct,1,dsrct
+dta,1,dta moderee
+dysorique,1,retinopathie dysorique
+eabc,1,eabc
+eaj,1,eaj
+eatl,1,eatl
+ebdr,1,ebdr inversee
+ebs,1,ebs
+ecmo,1,sous ecmo veino-veineuse
+ecstasy,1,intoxication ecstasy
+eczematisation,1,eczematisation secondaire
+edme,1,edme
+eer,1,eer
+ees,1,sonde ees
+egid,1,egid
+ehpad,1,ehpad
+emas,1,emas
+eminence,1,plaie de l' eminence thenar
+entrainee,1,insuffisance cardiaque electro-entrainee
+epct,1,epct
+equinisme,1,equinisme
+erv,1,portage erv
+esa,1,salves esa
+esthesie,1,hypo esthesie
+evc,1,evc
+exostosectomie,1,exostosectomie
+fa,1,fa reduite
+fhhnc,1,fhhnc
+fibiger,1,syndrome de debre-fibiger
+fibosante,1,pneumopathie interstitielle fibosante
+fipa,1,fipa
+flexus,1,pouce flexus adductus
+fmf,1,fmf
+fop,1,fop
+fortuitome,1,fortuitome surrenalien
+fourreau,1,kyste du fourreau de la verge
+froment,1,signe de froment
+fungique,1,peritonite fungique
+fungizone,1,prescription de fungizone
+gbm,1,gbm
+gefs,1,gefs+
+gerard,1,fracture de gerard marchant
+gir,1,gir 6
+gmsi,1,gmsi
+go,1,reflux go
+goyrand,1,fracture de goyrand
+gpa,1,gpa
+gsd,1,gsd
+gustatives,1,hallucinations gustatives
+haa,1,haa
+had,1,soins palliatifs en had
+ham,1,ham/tsp
+hbag,1,hbag
+hbpg,1,hbpg
+hcdd,1,hcdd
+hcpn,1,hcpn
+hdl,1,hdl bas
+hdv,1,hdv
+he,1,troubles he
+heiner,1,syndrome de heiner
+hemianesthesie,1,hemianesthesie
+hemianopsique,1,scotome hemianopsique
+hemiparkinson,1,hemiparkinson
+heterotopique,1,grossesse heterotopique
+hht,1,hht
+hhv,1,encephalite hhv6
+hiaa,1,augmentation des 5 hiaa
+hies,1,ad-hies
+hig,1,hig
+hii,1,hii
+hla,1,deficit hla classe ii
+hlh,1,hlh
+hlhs,1,hlhs
+hnp,1,hnp
+hnpp,1,hnpp
+hnr,1,hnr
+hpop,1,hpop
+hpt,1,hpt-jt
+hsan,1,hsan
+htapp,1,htapp
+htappn,1,htappn
+htp,1,htp
+hydrocalice,1,hydrocalice
+hydropique,1,cholecystite aigue hydropique
+hyperalbuminorachie,1,hyperalbuminorachie
+hypergonadotrophique,1,hypogonadisme hypergonadotrophique
+hyperhemolyse,1,hyperhemolyse
+hypermineralocorticisme,1,hypermineralocorticisme
+hypnagogiques,1,paralysies hypnagogiques
+hypophosphatasemie,1,hypophosphatasemie
+ica,1,ica
+icc,1,icc
+icd,1,icd
+icf,1,icf syndrome
+idio,1,rythme idio-ventriculaire
+igak,1,myelome multiple igak
+ikzf,1,pancytopenie par mutations de ikzf1
+imd,1,imd
+imoc,1,imoc
+impatiences,1,impatiences des membres inferieurs
+impuberisme,1,impuberisme
+indiques,1,medicaments contre-indiques dans la myasthenie
+inhibe,1,enfant inhibe
+intrafamiliale,1,maltraitance intrafamiliale
+intriquee,1,connectivite intriquee
+irco,1,irco
+ircr,1,ircr
+irct,1,irct
+isofixant,1,nodule thyroidien isofixant
+isrs,1,traitement isrs
+ivg,1,ivg ischemique
+ivmi,1,ivmi
+jt,1,hpt-jt
+kbg,1,syndrome kbg
+kbp,1,kbp
+kinking,1,kinking de l' aorte
+klebsielles,1,infection a klebsielles
+koenen,1,tumeur de koenen des ongles
+ktc,1,infection ktc
+lacomme,1,syndrome de lacomme
+lasegue,1,signe de lasegue
+lcad,1,lcad
+lcdd,1,lcdd
+lchad,1,deficit en lchad
+ldl,1,hypercholesterolemie ldl
+lead,1,lead
+led,1,led
+lemniscal,1,syndrome lemniscal
+lepreuse,1,osteite lepreuse
+lmnc,1,lmnc
+lmpv,1,lmpv
+lombofessalgie,1,lombofessalgie
+lombosacralgie,1,lombosacralgie
+loupe,1,loupe du cuir chevelu
+mag,1,neuropathie anti-mag
+maic,1,maic
+maisonneuve,1,fracture de maisonneuve
+makp,1,makp
+mallet,1,mallet finger
+mav,1,mav cervicale
+mcad,1,deficit en mcad
+mcap,1,mcap
+mcl,1,mcl
+mdma,1,intoxication mdma
+mdr,1,mutation mdr3
+meb,1,syndrome meb
+melna,1,melna
+men,1,men2
+metrose,1,metrose
+mfiu,1,antecedent mfiu
+mfs,1,mfs1
+mgus,1,mgus
+mici,1,mici
+microspherocytose,1,microspherocytose
+migree,1,hernie discale migree
+mmihs,1,mmihs
+morbilliforme,1,eruption morbilliforme
+moschowitz,1,syndrome de moschowitz
+mpan,1,mpan
+mpi,1,mpi-cdg
+mps,1,mps1h
+mpsiii,1,mpsiii
+mthfr,1,deficit mthfr
+mycostatine,1,prescription de mycostatine
+myelocytose,1,myelocytose
+myomes,1,myomes uterins multiples
+myope,1,esotropie du myope
+nags,1,deficit en nags
+nbia,1,nbia
+negation,1,delire de negation
+nem,1,nem 1
+neurapraxie,1,neurapraxie
+nf,1,nf2
+nfpa,1,nfpa
+ng,1,sonde ng
+nhb,1,lymphome nhb
+nn,1,hypoxie nn
+normocalcemique,1,hyperparathyroidie normocalcemique
+nouures,1,nouures cutanees
+nse,1,nse
+nsip,1,nsip
+ntos,1,ntos
+oct,1,deficit en oct
+oeis,1,complexe oeis
+oia,1,oia
+oligoanurique,1,insuffisance renale aigue oligoanurique
+oligoclonale,1,gammapathie oligoclonale
+omo,1,os omo-vertebral
+optocinetique,1,nystagmus optocinetique
+otitique,1,zona otitique
+oxalemie,1,oxalemie
+oxycarbone,1,coma oxycarbone
+oxytaca,1,sepsis a klebsiella oxytaca
+paf,1,paf attenuee
+pagf,1,psp-pagf
+panh,1,panh
+paracousie,1,paracousie
+parcellaire,1,fracture parcellaire du grand trochanter
+pavm,1,pavm
+pbve,1,pbve
+pcc,1,pcc
+pe,1,rs3pe
+pec,1,pec
+pericolite,1,pericolite
+peripartum,1,cardiomyopathie du peripartum
+pfapa,1,syndrome pfapa
+phace,1,syndrome phace
+phosphocalcique,1,pathologie du metabolisme phosphocalcique
+piegee,1,syndrome de l' artere poplitee piegee
+pins,1,pins fibrosante
+pitresso,1,diabete insipide pitresso-sensible
+pkh,1,pkh
+pkr,1,pkr
+plagio,1,plagio-cephalie
+pmk,1,pmk
+pmm,1,pmm2-cdg
+pn,1,hydrocephalie pn
+pnet,1,pnet
+pneumobilie,1,pneumobilie
+pneumocephale,1,pneumocephale
+pnt,1,pnt
+poic,1,poic
+polycarie,1,polycarie
+polymenorrhees,1,polymenorrhees
+por,1,deficit en por
+ppc,1,sous ppc
+ppnad,1,ppnad
+ppr,1,ppr
+prepectoral,1,lipome prepectoral
+prn,1,prn chronique
+promaxillie,1,promaxillie
+promm,1,promm
+ptai,1,ptai
+pthd,1,pthd
+pxe,1,pxe
+quadrianopsie,1,quadrianopsie bitemporale
+rcuh,1,rcuh
+rd,1,myh9-rd
+recidivee,1,hernie inguinale recidivee
+recidivees,1,varices recidivees
+restenose,1,restenose de la carotide
+retromaxillie,1,retromaxillie
+rhinolithiase,1,rhinolithiase
+rpca,1,rpca
+rpde,1,rpde
+rpdm,1,rpdm
+rpm,1,rpm
+rppe,1,rppe
+rs,1,rs3pe
+rtu,1,rtu vessie
+rvo,1,rvo
+rvpa,1,rvpa
+sahos,1,sahos
+salpinx,1,pyo-salpinx
+sapl,1,sapl
+saps,1,saps
+sars,1,"porteur de sars-cov-2, asymptomatique"
+scalenes,1,syndrome des scalenes
+schatzki,1,anneau de schatzki
+scombrotoxisme,1,scombrotoxisme
+sdf,1,sdf
+sdms,1,mediastinite sdms
+sdrpl,1,sdrpl
+sees,1,sees
+sgb,1,sgb
+shu,1,shu
+shv,1,shv
+sla,1,sla
+slvl,1,slvl
+sng,1,alimentation sng
+spe,1,paralysie spe
+squatting,1,squatting
+sras,1,pneumonie sras
+sris,1,sris
+ssm,1,melanome ssm
+stb,1,stb
+suad,1,suad
+sustentaculum,1,fracture du sustentaculum tali
+tabacologie,1,avis tabacologie
+tali,1,fracture du sustentaculum tali
+tar,1,syndrome tar
+tarsomegalie,1,tarsomegalie
+tcutane,1,lymphome tcutane
+tdr,1,tdr cardiaque
+telesystolique,1,insuffisance mitrale telesystolique
+thenar,1,plaie de l' eminence thenar
+thrlbcl,1,thrlbcl
+thrombine,1,deficit en anti-thrombine 3
+thurner,1,syndrome de may-thurner
+tih,1,tih
+timp,1,timp pancreas
+tips,1,tips
+tmem,1,tmem165-cdg
+toc,1,toc
+toxiinfection,1,toxiinfection alimentaire
+tp,1,tp effondre
+tracheobronchomalacie,1,tracheobronchomalacie
+trali,1,trali
+trochin,1,fracture du trochin
+trsv,1,trsv
+ts,1,menace ts
+tsp,1,ham/tsp
+tsv,1,tsv
+turp,1,turp syndrome
+tvs,1,tvs mi
+ucnt,1,ucnt cavum
+uip,1,fibrose pulmonaire type uip
+unco,1,unco- discarthrose cervicale
+unct,1,unct
+ups,1,ups
+uratique,1,arthropathie uratique
+urineuse,1,ascite urineuse
+vacter,1,syndrome vacter
+vacterl,1,syndrome de vacterl
+vad,1,vad
+vbih,1,dilatation vbih
+vddi,1,vddi
+vesicosphincterienne,1,dyssynergie vesicosphincterienne
+vgdi,1,vgdi
+vhd,1,infection vhd
+vhe,1,infection vhe
+vitaminoresistant,1,rachitisme vitaminoresistant hypophosphatemique
+vlcad,1,deficit en vlcad
+vm,1,sous vm
+vp,1,derivation vp
+vpb,1,vpb
+wiscott,1,syndrome de wiscott-aldrich
+wohlfart,1,syndrome de wohlfart-kugelberg-welander
+xipho,1,xipho-pubienne
+xiphodynie,1,xiphodynie
+xpa,1,xpa
+xpc,1,xpc
+xxxy,1,"syndrome 48,xxxy"
+zoopsie,1,zoopsie
