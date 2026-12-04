@@ -87,11 +87,11 @@ familles_llm: [LLM]
 #   - vague 2 (complément)  : le pipeline historique, inchangé (Index
 #     normalisé R3, AP-HP, CepiDc 2015).
 #
-# Chaque vague applique R1, le registre des formulations, R3, la dédup
-# tolérante et le plafond R2 par famille. Une vague de rang ≥ 2 n'est
-# APPELÉE que si les précédentes laissent la fiche sous le plafond
-# (10 feuilles / 20 catégories), et ne fait que COMPLÉTER jusqu'à ce
-# plafond. Dédup inter-vagues tolérante (accents, casse, ponctuation) :
+# Chaque vague applique R1, le registre des formulations, R3 et la dédup
+# tolérante. Le plafond R2 (10 feuilles / 20 catégories) borne la FICHE
+# ENTIÈRE : une vague n'est APPELÉE que si la fiche est encore sous le
+# plafond, et ne fournit que ce qui manque pour l'atteindre — la
+# première comprise (tirage reproductible sur l'ensemble de la vague). Dédup inter-vagues tolérante (accents, casse, ponctuation) :
 # la vague la plus prioritaire gagne, sa provenance est celle affichée.
 #
 # L'ordre des familles DANS une vague fixe la priorité de dédup (la
@@ -106,8 +106,19 @@ vagues_formulations:
   - [INDEX, APHP, CEPIDC]
 
 # ---------------------------------------------------------------------
-# R2 — plafonnement par famille
+# R2 — plafonnement de la fiche
 # ---------------------------------------------------------------------
+# Sémantique depuis le 2026-12-04 (verdict RF, chantier synonymes
+# vérifiés) : dès que `vagues_formulations` est déclaré, le plafond est
+# le TOTAL de la fiche — 10 sur une feuille, 20 sur une catégorie — et
+# les vagues de priorité décident qui l'occupe. L'ancien plafond « par
+# famille » servait à équilibrer des sources sans hiérarchie ; la
+# priorité le remplace. Les clés gardent leur nom (`plafond_famille_*`)
+# pour ne pas rompre les politiques existantes ; sans vagues déclarées
+# elles restent un plafond par famille. `plafond_global_categories`
+# n'est plus atteignable avec des vagues (20 < 50) : il ne mord que
+# dans le régime sans vagues.
+#
 # Deux valeurs distinctes, et c'est délibéré : une fiche feuille tire
 # d'un SEUL code, une fiche catégorie AGRÈGE toutes ses feuilles — 3 007
 # formulations pour C79 contre quelques dizaines pour un code isolé. Le

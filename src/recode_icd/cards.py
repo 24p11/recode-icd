@@ -846,22 +846,27 @@ def _compose_vagues(
     plafond: int,
     rng: random.Random,
 ) -> list[_Candidate]:
-    """Compose la section : vague 1 plafonnée, compléments si besoin.
+    """Compose la section : `plafond` est le total de la fiche.
 
-    La première vague applique R2 tel quel (au plus `plafond` par
-    famille). Une vague suivante n'est appelée que si la fiche est
-    encore **sous** `plafond`, et ne fournit que le complément jusqu'à ce
-    plafond — R2 par famille d'abord, tirage reproductible ensuite.
+    Sémantique de R2 depuis le 2026-12-04 (verdict RF) : le plafond
+    borne la **fiche entière**, les vagues de priorité décidant qui
+    l'occupe. Une vague n'est appelée que si la fiche est encore
+    **sous** `plafond`, et ne fournit que ce qui manque pour l'atteindre
+    — la première vague comprise. Dans une vague, R2 par famille
+    d'abord (aucune famille ne dépasse `plafond`), tirage reproductible
+    sur l'ensemble de la vague ensuite : ses familles sont de même rang.
+    Sans vagues déclarées (`plafond_total_fiche` faux), R2 reste le
+    plafond par famille d'avant le chantier.
     """
     retenues: list[_Candidate] = []
-    for rang, (familles, candidates) in enumerate(zip(outils.policy.vagues, vivier, strict=True)):
-        if rang > 0 and len(retenues) >= plafond:
+    total = outils.policy.plafond_total_fiche
+    for familles, candidates in zip(outils.policy.vagues, vivier, strict=True):
+        reste = plafond - len(retenues)
+        if total and reste <= 0:
             break
         lot = _plafonne_par_famille(candidates, plafond, rng, familles)
-        if rang > 0:
-            reste = plafond - len(retenues)
-            if len(lot) > reste:
-                lot = rng.sample(lot, reste)
+        if total and len(lot) > reste:
+            lot = rng.sample(lot, reste)
         retenues.extend(lot)
     return retenues
 

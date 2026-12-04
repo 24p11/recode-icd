@@ -260,3 +260,18 @@ def test_categorie_complement_jusqu_au_plafond_des_categories(tmp_path: Path) ->
     )
     assert len(retenues) == 4
     assert sum(c.famille == "VERIFIE" for c in retenues) == 2
+
+
+def test_le_plafond_borne_la_fiche_entiere_des_la_vague_1(tmp_path: Path) -> None:
+    """Verdict RF 2026-12-04 : 10 / 20 au TOTAL de la fiche, plus par
+    famille — deux familles pleines en vague 1 ne dépassent pas le plafond."""
+    outils = _outils(tmp_path)
+    plafond = outils.policy.plafond_famille_feuilles
+    sub = _sub(
+        [("SYN2026 aac", f"releve {i}") for i in range(5)]
+        + [("SYN2026 mistral", f"genere {i}") for i in range(5)]
+        + [("CepiDc 2015", f"cepidc {i}") for i in range(5)]
+    )
+    retenues = _compose(outils, sub)
+    assert len(retenues) == plafond
+    assert {c.famille for c in retenues} <= {"VERIFIE", "LLM"}, "la vague 2 n'est pas appelée"

@@ -138,6 +138,10 @@ class ChapterPolicy:
     #: prioritaire au complément ; chaque vague est la liste ordonnée de
     #: ses familles. Sans déclaration : une vague unique (historique).
     vagues: tuple[tuple[str, ...], ...] = ()
+    #: R2 borne-t-il la fiche entière ? Vrai dès que des vagues sont
+    #: déclarées (verdict RF 2026-12-04 : la priorité remplace
+    #: l'équilibrage par famille) ; faux sinon — comportement d'avant.
+    plafond_total_fiche: bool = False
 
     # -- profils (D4) ---------------------------------------------------
     def profil(self, nom: str) -> Profil:
@@ -302,6 +306,7 @@ def load_policy(path: Path | None = None) -> ChapterPolicy:
         chapitres={k: _regle(v) for k, v in (brut.get("chapitres") or {}).items()},
         blocs={k: _regle(v) for k, v in (brut.get("blocs") or {}).items()},
         vagues=vagues,
+        plafond_total_fiche=brut.get("vagues_formulations") is not None,
         familles_hors_lexiques=frozenset(brut.get("familles_hors_lexiques", [])),
         normalisation_index=NormalisationIndex(
             active=bool(ni.get("active", True)),
