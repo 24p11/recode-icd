@@ -641,10 +641,11 @@ La section se compose vague après vague :
   historique, inchangé.
 
 Chaque vague applique R1, le registre, les transformations de rendu
-(accents, R3), la dédup tolérante et le plafond R2 par famille. **Une
-vague de complément n'est appelée que si la fiche est sous le plafond
-(10 feuilles / 20 catégories), et ne fait que compléter jusqu'à ce
-plafond.** Dédup inter-vagues tolérante (accents, casse, ponctuation) :
+(accents, R3) et la dédup tolérante. **Le plafond R2 (10 feuilles /
+20 catégories) est le total de la fiche : une vague n'est appelée que
+si la fiche est sous le plafond, et ne fournit que ce qui manque pour
+l'atteindre** — la vague 1 comprise, par tirage reproductible sur
+l'ensemble de la vague (verdict RF du 2026-12-04). Dédup inter-vagues tolérante (accents, casse, ponctuation) :
 la vague 1 gagne et donne sa provenance. Toute famille de
 `familles_formulations` figure dans exactement une vague — vérifié au
 chargement. Sans vagues déclarées (politiques de test), une vague
@@ -701,6 +702,17 @@ et cepidc — 98,70 % et 96,76 % d'identité.
    (`export_relecture_synonymes_verifies.py`) et soumettre les lignes à
    verdict — sonde ≠ verdict, rien ne s'écarte sans relecture.
 
+### Verdicts RF et backlogs ouverts (2026-12-04)
+
+Échantillon de 100 lignes validé ; 85 déclarations d'accents validées,
+ambigus et inconnus laissés désaccentués (« jamais deviné » : un mot
+sans accent est un défaut cosmétique, un accent faux une erreur) ;
+vague 2 large confirmée ; vacuité de E00.0 / E00.2 acceptée. Verdicts
+archivés : `docs/sessions/2026-12-04_verdicts_rf_stop_synonymes_verifies.md`.
+Backlogs : `assouplissement_r1_famille_verifiee_xix_xxi.md` (VERIFIE
+seule, jamais mistral — décision RF sur échantillon de 30 lignes) et
+`rebuild_lexiques_r3.md` (commit séparé, rapport d'effet propre).
+
 ### Commandes
 
 ```bash
@@ -755,19 +767,26 @@ Justification métier et calibration chiffrée dans
   toutes les sources externes ; chapitre XVIII (symptômes) conserve les
   sources réelles mais interdit la génération LLM. Les deux flags
   `sources_externes` et `generation_llm` sont **indépendants**.
-- **R2 — plafonnement par famille.** 10 sur les fiches feuilles, 20 sur
-  les fiches catégories, plus un plafond global de 50 sur les
-  catégories. Deux valeurs distinctes et c'est délibéré : une feuille
-  tire d'un seul code, une catégorie agrège toutes ses feuilles.
+- **R2 — plafonnement de la fiche.** 10 sur les fiches feuilles, 20 sur
+  les fiches catégories. Deux valeurs distinctes et c'est délibéré : une
+  feuille tire d'un seul code, une catégorie agrège toutes ses feuilles.
+  **Évolution de sémantique du 2026-12-04 (verdict RF)** : le plafond
+  est le **total de la fiche**, les vagues de priorité décidant qui
+  l'occupe — ce n'est plus un plafond « par famille ». L'ancien plafond
+  par famille servait à équilibrer des sources sans hiérarchie ; la
+  priorité le remplace. Les clés YAML gardent leur nom
+  (`plafond_famille_*`) ; sans vagues déclarées (politiques de test)
+  elles restent un plafond par famille, et le plafond global de 50 des
+  catégories ne mord plus que dans ce régime.
 - **R3 — normalisation des entrées de l'Index vol3.** Transformation de
   **rendu** (`normalize_index.py`), appliquée à l'assemblage. Sur
   36 627 entrées : 11 638 retenues, 24 989 écartées.
 
 Depuis le 2026-12-04 ces règles s'appliquent **vague par vague**
-(`vagues_formulations`, cf. « Synonymes vérifiés (SYN2026) ») : R2 reste
-un plafond par famille, et une vague de complément s'arrête au plafond
-de la fiche — une fiche feuille ne dépasse plus 10 formulations de
-complément, là où trois familles pouvaient en empiler 30.
+(`vagues_formulations`, cf. « Synonymes vérifiés (SYN2026) ») : une
+vague n'est appelée que si la fiche est sous le plafond et ne fournit
+que ce qui manque — la première comprise. Aucune fiche feuille ne
+dépasse plus 10 formulations (1 334 en portaient de 11 à plus de 20).
 
 R1/R2/R3 gouvernent la **seule** section Formulations. La section
 « Consignes de codage » des fiches (cf. « Rendu dans les fiches »,

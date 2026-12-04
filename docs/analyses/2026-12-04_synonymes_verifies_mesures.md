@@ -182,29 +182,29 @@ lexiques R3, même registre. « Après » : composition par vagues.
 
 | Chapitre | Fiches | Vides avant → après | Moyenne avant → après | Médiane avant → après | Fiches avec vague 1 | Part vague 1 |
 |---|---:|---:|---:|---:|---:|---:|
-| I | 795 | 129 → 87 | 4,61 → 5,44 | 3 → 4 | 443 | 50,5 % |
-| II | 784 | 114 → 74 | 6,90 → 7,52 | 10 → 10 | 530 | 59,6 % |
-| III | 165 | 21 → 8 | 7,44 → 7,81 | 5 → 9 | 136 | 71,7 % |
-| IV | 396 | 108 → 47 | 5,73 → 6,38 | 3 → 6 | 272 | 63,5 % |
-| V | 1 291 | 1 035 → 881 | 1,09 → 1,50 | 0 → 0 | 320 | 56,2 % |
-| VI | 359 | 82 → 30 | 5,76 → 7,13 | 4 → 7 | 296 | 76,2 % |
-| VII | 264 | 30 → 24 | 4,36 → 5,64 | 3 → 5 | 168 | 47,1 % |
-| VIII | 113 | 39 → 25 | 2,43 → 3,85 | 1 → 3 | 63 | 63,9 % |
-| IX | 422 | 101 → 59 | 6,65 → 7,88 | 7 → 10 | 315 | 78,5 % |
-| X | 252 | 34 → 20 | 6,98 → 8,21 | 7 → 10 | 190 | 70,8 % |
-| XI | 454 | 81 → 41 | 6,65 → 7,78 | 5 → 9 | 338 | 76,6 % |
-| XII | 343 | 44 → 36 | 4,68 → 5,34 | 3 → 4 | 193 | 53,5 % |
-| XIII | 3 714 | 3 100 → 2 414 | 0,74 → 1,28 | 0 → 0 | 964 | 66,5 % |
-| XIV | 451 | 109 → 63 | 4,57 → 5,59 | 2 → 4 | 299 | 60,5 % |
-| XV | 469 | 254 → 186 | 1,41 → 2,32 | 0 → 1 | 178 | 50,1 % |
-| XVI | 349 | 108 → 85 | 3,90 → 4,38 | 2 → 3 | 158 | 45,3 % |
-| XVII | 620 | 94 → 47 | 4,74 → 5,57 | 3 → 5 | 412 | 50,6 % |
+| I | 795 | 129 → 87 | 4,61 → 5,18 | 3 → 4 | 443 | 48,1 % |
+| II | 784 | 114 → 74 | 6,90 → 6,84 | 10 → 10 | 530 | 55,5 % |
+| III | 165 | 21 → 8 | 7,44 → 6,74 | 5 → 9 | 136 | 67,2 % |
+| IV | 396 | 108 → 47 | 5,73 → 5,91 | 3 → 6 | 272 | 60,6 % |
+| V | 1 291 | 1 035 → 881 | 1,09 → 1,45 | 0 → 0 | 320 | 54,8 % |
+| VI | 359 | 82 → 30 | 5,76 → 6,29 | 4 → 7 | 296 | 73,1 % |
+| VII | 264 | 30 → 24 | 4,36 → 5,45 | 3 → 5 | 168 | 45,3 % |
+| VIII | 113 | 39 → 25 | 2,43 → 3,67 | 1 → 3 | 63 | 62,2 % |
+| IX | 422 | 101 → 59 | 6,65 → 6,66 | 7 → 10 | 315 | 74,5 % |
+| X | 252 | 34 → 20 | 6,98 → 7,20 | 7 → 10 | 190 | 66,7 % |
+| XI | 454 | 81 → 41 | 6,65 → 6,52 | 5 → 9 | 338 | 72,1 % |
+| XII | 343 | 44 → 36 | 4,68 → 5,10 | 3 → 4 | 193 | 51,3 % |
+| XIII | 3 714 | 3 100 → 2 414 | 0,74 → 1,24 | 0 → 0 | 964 | 65,6 % |
+| XIV | 451 | 109 → 63 | 4,57 → 5,15 | 2 → 4 | 299 | 57,2 % |
+| XV | 469 | 254 → 186 | 1,41 → 2,30 | 0 → 1 | 178 | 49,5 % |
+| XVI | 349 | 108 → 85 | 3,90 → 4,22 | 2 → 3 | 158 | 43,2 % |
+| XVII | 620 | 94 → 47 | 4,74 → 5,37 | 3 → 5 | 412 | 48,8 % |
 | XVIII | 352 | 91 → 89 | 5,45 → 4,74 | 3 → 3 | 131 | 39,4 % |
 | XIX | 1 485 | 1 206 → 1 206 | 0,50 → 0,50 | 0 → 0 | 0 | 0 % |
 | XX | 1 397 | 1 397 → 1 397 | 0 → 0 | 0 → 0 | 0 | 0 % |
 | XXI | 748 | 537 → 537 | 0,51 → 0,51 | 0 → 0 | 0 | 0 % |
-| XXII | 59 | 56 → 36 | 0,12 → 1,75 | 0 → 0 | 21 | 94,2 % |
-| **Tous** | **15 282** | **8 770 → 7 392** | **2,58 → 3,10** | **0 → 1** | **5 427** | **59,9 %** |
+| XXII | 59 | 56 → 36 | 0,12 → 1,73 | 0 → 0 | 21 | 94,1 % |
+| **Tous** | **15 282** | **8 770 → 7 392** | **2,58 → 2,88** | **0 → 1** | **5 427** | **56,8 %** |
 
 Distribution du nombre de formulations par fiche :
 
@@ -213,28 +213,36 @@ Distribution du nombre de formulations par fiche :
 | 0 | 8 770 | 7 392 |
 | 1 à 4 | 3 379 | 3 751 |
 | 5 à 9 | 1 149 | 1 557 |
-| 10 | 650 | 1 744 |
-| 11 à 20 | 1 265 | 838 |
+| 10 | 650 | 2 582 |
+| 11 à 20 | 1 265 | 0 |
 | plus de 20 | 69 | 0 |
 
 - **1 378 fiches vides se remplissent, aucune ne se vide.**
-- 39 476 formulations rendues avant, 47 440 après : 28 423 de la
-  vague 1, 19 017 de la vague 2.
-- **Les fiches les plus longues raccourcissent** : la vague 2 ne fait
-  plus que compléter jusqu'à 10, là où trois familles plafonnées à 10
-  pouvaient en empiler 30. Les 838 fiches à plus de 10 sont celles où
-  la vague 1 a ses deux familles garnies (VERIFIE ≤ 10 + LLM ≤ 10).
-  Le chapitre XVIII baisse en moyenne (5,45 → 4,74) pour cette raison :
-  mistral y est filtré, la vague 1 y est courte, le complément s'arrête
-  à 10.
+- 39 476 formulations rendues avant, **43 970** après : 24 953 de la
+  vague 1 (56,8 %), 19 017 de la vague 2.
+- **Plus aucune fiche ne dépasse 10 formulations** (1 334 en portaient
+  de 11 à plus de 20). Le plafond R2 est le **total de la fiche**
+  (verdict RF du 2026-12-04) : une vague ne fournit que ce qui manque
+  pour l'atteindre, la vague 1 comprise. Le chapitre XVIII baisse en
+  moyenne (5,45 → 4,74) pour cette raison : mistral y est filtré, la
+  vague 1 y est courte, le complément s'arrête à 10 ; les chapitres II,
+  III et XI aussi, légèrement, leurs fiches riches étant ramenées à 10.
 - **Chapitres XIX, XX, XXI inchangés** : VERIFIE est une famille
   externe, R1 l'y exclut. **7 652 lignes** du fichier y restent en base,
   hors fiches (dont 2 099 `aac` au chapitre XXI — « angioplastie
   coronarienne » pour Z95.5, par exemple). 1 041 lignes `mistral` sont
   filtrées au chapitre XVIII par le flag `generation_llm`.
 
-Les fiches catégories (plafond 20, complément identique) ne sont pas
-mesurées ici : elles le seront au rebuild.
+> **Révision du 2026-12-04 (après verdicts RF).** La première mesure de
+> cette note, soumise au STOP, donnait 47 440 formulations et 59,9 % de
+> vague 1 : la vague 1 y appliquait encore le plafond *par famille*
+> (VERIFIE ≤ 10 + LLM ≤ 10), et 838 fiches dépassaient 10. Le verdict
+> « 10 / 20 au total de la fiche » a aligné la vague 1 sur la règle ;
+> les chiffres ci-dessus sont ceux du code livré. Le nombre de fiches
+> remplies (1 378) et vidées (0) ne change pas.
+
+Les fiches catégories (plafond 20 au total, même mécanisme) ne sont pas
+mesurées ici.
 
 ### Fiches nommées
 
@@ -252,8 +260,12 @@ mesurées ici : elles le seront au rebuild.
 | Z23.0 | 0 | 0 | chapitre XXI : rien, consignes inchangées |
 
 Le chantier ne remplit donc **pas** les fiches E00.x et J31.1 vidées
-par le registre : le fichier ne les couvre pas. Elles restent l'entrée
-d'un éventuel complément ciblé.
+par le registre : le fichier ne les couvre pas.
+
+**Vacuité acceptée (verdict RF, 2026-12-04).** Certaines pathologies
+quasi disparues (E00.0, E00.2) n'ont pas de synonyme vivant : une fiche
+à section Formulations vide est honnête. Le chantier « dictionnaire
+d'équivalences » pourra les servir un jour ; rien n'est à forcer.
 
 ## 5. Registre des formulations : 20 lignes à trancher
 
@@ -278,6 +290,14 @@ atteignent une fiche, relèvent **20 lignes**
 Sonde ≠ verdict : rien n'a été écarté sans relecture. Le verdict de RF
 ligne à ligne entre au registre, et le témoin repasse au vert.
 
+**Verdict versé le 2026-12-04** : `J05.0` « croup » (`SYN2026 aac`)
+entre au registre — écart maintenu partout, le registre juge pour la
+génération et ce verbatim ne doit pas apparaître dans les CRH fictifs,
+quelle que soit sa vitalité clinique. Le témoin est vert. **Les 19
+autres lignes n'ont pas de verdict versé** : la colonne `verdict` du
+fichier de relecture présent dans le dépôt est vide sur les 20 lignes
+(fichier annoté non retrouvé) ; rien n'est écarté sans lui.
+
 ## 6. Points ouverts et interactions
 
 ### Composés du chapitre XX et `formulations.csv`
@@ -291,6 +311,10 @@ directement depuis le chargeur, sans passer par le CSV maître. À
 décider quand le cas se présentera — rien n'est construit.
 
 ### Lexiques R3 : une dérive antérieure au chantier
+
+> Verdict RF du 2026-12-04 : on laisse — backlog
+> `docs/backlog/rebuild_lexiques_r3.md`, commit séparé avec son propre
+> rapport d'effet.
 
 En vérifiant que R3 ne bougeait pas, constat : **les trois lexiques
 committés (`lexique_rections`, `lexique_casse`, `lexique_juxtaposition`)

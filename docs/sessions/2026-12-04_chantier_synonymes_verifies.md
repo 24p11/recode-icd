@@ -188,3 +188,35 @@ change → `cards build`, `cards build --profil controle`, `cards
 build-categories` → note « nouveautés » pour GenProfile, GenReports,
 codeur (format_version inchangée, contenu majeur) → archive de
 livraison → push sur accord.
+
+## Clôture — verdicts RF du 2026-12-04
+
+Message archivé : `2026-12-04_verdicts_rf_stop_synonymes_verifies.md`.
+
+| Verdict | Versement |
+|---|---|
+| Échantillon de 100 lignes validé | rien à corriger |
+| 85 déclarations d'accents validées ; ambigus et inconnus restent désaccentués | `restitution_accents.yaml` : `statut: validé`, relecteur RF, 2026-12-04 (lexique inchangé, pas de `build accents`) |
+| « croup » écarté partout, y compris `aac` sur J05.0 | entrée au `registre_formulations.yaml` avec son motif ; `test_croup_ecarte_partout` vert |
+| Plafond 10 / 20 **au total de la fiche** | `cards._compose_vagues` : la vague 1 ne fournit elle aussi que ce qui manque (elle pouvait monter à 20 sur une feuille) ; drapeau `ChapterPolicy.plafond_total_fiche` (vrai dès que des vagues sont déclarées) ; test `test_le_plafond_borne_la_fiche_entiere_des_la_vague_1` ; CLAUDE.md et YAML documentés |
+| Statu quo R1 aux chapitres XIX-XXI | backlog `assouplissement_r1_famille_verifiee_xix_xxi.md` ; échantillon de 30 lignes `relecture_r1_xix_xxi_syn2026_v1_graine4242.csv` (script `export_relecture_r1_xix_xxi.py`) |
+| Vague 2 large confirmée | rien à changer |
+| Provenance | `sources_brutes.yaml` : définitions des cinq sous-sources, millésime 10/2026, champs incertains « non documenté » |
+| Lexiques R3 : on laisse | backlog `rebuild_lexiques_r3.md` |
+| Vacuité de E00.0 / E00.2 acceptée | ligne à la note d'analyse (§ 4) |
+
+**Chiffres révisés par le plafond total** (note d'analyse § 4) :
+39 476 → **43 970** formulations (et non 47 440), vague 1 **56,8 %**
+(et non 59,9 %), plus aucune fiche feuille au-dessus de 10 ; 1 378
+fiches remplies, 0 vidée — inchangé. Choix d'implémentation à
+connaître : quand la vague 1 dépasse le plafond, le tirage se fait sur
+l'ensemble de la vague (VERIFIE et LLM de même rang), après le plafond
+par famille.
+
+**Point bloquant relevé** : la colonne `verdict` de
+`relecture_registre_syn2026_v1.csv` est vide sur les 20 lignes dans le
+dépôt (fichier identique à celui produit en séance). Seul « croup »,
+tranché dans le message, est versé ; les 19 autres lignes attendent le
+fichier annoté. Le rebuild des bibliothèques et l'archive de livraison
+sont suspendus à ce versement : une archive bâtie sans lui porterait
+par exemple « hystérie » (thesam) sur F44.9.
