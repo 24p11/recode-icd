@@ -30,6 +30,17 @@ APHP_SHEET_TO_SOURCE: dict[str, str] = {
     "SRLF": "APHP_SRLF",
 }
 
+# Fichier « synonymes vérifiés » (`loaders.external.synonymes_2026`) :
+# sous-source du fichier → valeur d'enum. `gold` (l'Index de la CIM, que
+# le pipeline possède déjà normalisé et filtré) est ignoré au chargement.
+SYN2026_SOUS_SOURCES: dict[str, str] = {
+    "aac": "SYN2026_AAC",
+    "thesam": "SYN2026_THESAM",
+    "mistral": "SYN2026_MISTRAL",
+    "cepidc": "SYN2026_CEPIDC",
+}
+SYN2026_IGNOREES: frozenset[str] = frozenset({"gold"})
+
 # Sources externes valides pour validation pandera.
 EXTERNAL_SOURCES: frozenset[str] = frozenset(
     {"ORPHANET", INDEX_CIM10_SOURCE, CEPIDC_SOURCE, *APHP_SHEET_TO_SOURCE.values()}

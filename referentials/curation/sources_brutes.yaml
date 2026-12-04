@@ -1,0 +1,24 @@
+# Manifeste des sources brutes committées telles quelles.
+#
+# Une source brute ne se modifie pas : on la remplace par une nouvelle
+# version, sous un nouveau nom, avec une nouvelle entrée ici. Le SHA256
+# verrouille l'état exact sur lequel les mesures, les rapports et les
+# relectures ont été faits ; `tests/regression/
+# test_synonymes_2026_witnesses.py` le vérifie.
+version: 1
+sources:
+  - chemin: data/synonymes_cim10_102026.csv
+    sha256: 53c10d92779d3dded44529d1f6819edb0836054473b0727561a4da80bbd0f284
+    lignes: 205162        # hors en-tête
+    recu_le: "2026-12-04"  # commit dbccd01 (RF)
+    fourni_par: RF
+    description: >
+      Synonymes de codes CIM-10, cinq sous-sources (colonne `source`) :
+      gold = l'Index de la CIM (154 051 lignes, IGNORÉ au chargement) ;
+      aac = site d'aide au codage (28 324) ; thesam = thésaurus AP-HP
+      (3 897) ; mistral = généré par Mistral avec prompt spécifique
+      (18 147) ; cepidc = CépiDC (743).
+    # Provenance à compléter par RF : origine exacte de chaque
+    # sous-source, date d'extraction, protocole de constitution et de
+    # vérification (qui a vérifié quoi, sur quel critère), prompt Mistral.
+    provenance: à compléter (RF)

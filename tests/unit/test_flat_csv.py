@@ -496,6 +496,10 @@ def test_source_mapping_complete() -> None:
         "APHP_GERMES",
         "APHP_SRLF",
         "CEPIDC_2015",
+        "SYN2026_AAC",
+        "SYN2026_THESAM",
+        "SYN2026_MISTRAL",
+        "SYN2026_CEPIDC",
     }
     assert set(flat_csv._SOURCE_CSV_MAP.keys()) == expected_keys
 

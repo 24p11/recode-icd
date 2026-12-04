@@ -575,3 +575,94 @@ def test_cepidc_in_final_csv(
     assert row["type"] == "synonyme"
     assert row["source_level"] == "code"
     assert row["inherited_from_code"] is None
+
+
+# ----------------------------------------------------------------------
+# Synonymes vérifiés (SYN2026) : dédup contre OFS/ANS seulement
+# ----------------------------------------------------------------------
+
+
+def _frame_syn2026(source: str, lignes: list[tuple[str, str]]) -> pl.DataFrame:
+    return pl.DataFrame(
+        {
+            "code": [code for code, _ in lignes],
+            "libelle": [libelle for _, libelle in lignes],
+            "type": ["synonyme"] * len(lignes),
+            "source": [source] * len(lignes),
+        }
+    )
+
+
+@pytest.fixture
+def merge_avec_syn2026(
+    propagated_df: pl.DataFrame,
+    owl_df: pl.DataFrame,
+    ofs_df: pl.DataFrame,
+    siblings_df: pl.DataFrame,
+    merged_df: pl.DataFrame,
+    external_frames: dict[str, pl.DataFrame],
+) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+    frames = dict(external_frames)
+    frames["SYN2026_AAC"] = _frame_syn2026(
+        "SYN2026_AAC",
+        [
+            ("A18.1", "tuberculose renale"),  # = CepiDc « tuberculose rénale », aux accents près
+            ("A00.0", "cholera classique"),  # = inclusion OFS « Choléra classique »
+            ("D59.5", "hpn"),  # = ORPHANET « HPN », à la casse près
+        ],
+    )
+    frames["SYN2026_MISTRAL"] = _frame_syn2026("SYN2026_MISTRAL", [("D59.5", "HPN")])
+    leaves = merged_df.filter(
+        (pl.col("type") == "category") & ((pl.col("right") - pl.col("left")) == 1)
+    ).select("code", pl.col("label").alias("libelle"))
+    return merge_external.merge_external_sources(
+        propagated=propagated_df,
+        owl=owl_df,
+        ofs=ofs_df,
+        siblings=siblings_df,
+        leaves=leaves,
+        valid_codes=merged_df.select("code"),
+        external_frames=frames,
+    )
+
+
+def test_syn2026_n_est_pas_absorbe_par_une_autre_source_externe(
+    merge_avec_syn2026: tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame],
+) -> None:
+    """Un synonyme vérifié identique à une ligne CepiDc ou ORPHANET entre
+    quand même au CSV, sous sa source : c'est la source prioritaire des
+    fiches, l'absorber la ferait disparaître sous l'étiquette du
+    complément. Les deux lignes coexistent."""
+    to_add, _, _, _ = merge_avec_syn2026
+    tub = to_add.filter(pl.col("code") == "A18.1").filter(
+        pl.col("libelle_norm") == "tuberculose renale"
+    )
+    assert sorted(tub["source"].to_list()) == ["CEPIDC_2015", "SYN2026_AAC"]
+    hpn = to_add.filter((pl.col("code") == "D59.5") & (pl.col("libelle_norm") == "hpn"))
+    assert sorted(hpn["source"].to_list()) == ["ORPHANET", "SYN2026_AAC", "SYN2026_MISTRAL"]
+
+
+def test_syn2026_n_absorbe_personne(
+    merge_result: tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame],
+    merge_avec_syn2026: tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame],
+) -> None:
+    """Les lignes des sources historiques sont les mêmes avec et sans le
+    fichier : le registre et les témoins y sont ancrés."""
+    sans, _, _, _ = merge_result
+    avec, _, _, _ = merge_avec_syn2026
+    historiques = avec.filter(~pl.col("source").str.starts_with("SYN2026"))
+    assert historiques.sort(sans.columns).equals(sans.sort(sans.columns))
+
+
+def test_syn2026_reste_absorbe_par_la_classification(
+    merge_avec_syn2026: tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame],
+) -> None:
+    """OFS/ANS restent autoritaires : un synonyme déjà porté par la
+    classification est absorbé et tracé aux overlaps."""
+    to_add, overlaps, _, _ = merge_avec_syn2026
+    assert to_add.filter(
+        (pl.col("code") == "A00.0") & (pl.col("source") == "SYN2026_AAC")
+    ).is_empty()
+    ov = overlaps.filter(pl.col("source_externe") == "SYN2026_AAC")
+    assert ov.height == 1
+    assert ov.row(0, named=True)["source_ofs_ans"] == "OFS"

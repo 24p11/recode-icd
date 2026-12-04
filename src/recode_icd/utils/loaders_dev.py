@@ -95,6 +95,7 @@ _REPORTS: tuple[str, ...] = (
     "external_overlaps.csv",
     "external_orphan_codes.csv",
     "external_sources_summary.csv",
+    "syn2026_rejets.csv",
     "guide_mco_associations_ensemble.csv",
 )
 
@@ -103,6 +104,10 @@ _REPORTS: tuple[str, ...] = (
 _ORPHANET_XML_REL = "data/Orphanet_Nomenclature_Pack_FR_2025/ORPHA_ICD10_mapping_fr_2025.xml"
 _HECTOR_XLSX_REL = "data/CIM_APHP_2019/Dictionnaire_Hector_MAJ062019.xlsx"
 _CEPIDC_CSV_REL = "data/CIM_CEPIDC_2015/CepiDc_Dictionnaire2015.csv"
+# Fichier « synonymes vérifiés » (sous-sources non-gold) et le kit ATIH
+# dérivé dont son chargement a besoin (invariant « code connu et codable »).
+_SYNONYMES_2026_CSV_REL = "data/synonymes_cim10_102026.csv"
+_ATIH_CODES_PARQUET_REL = "referentials/processed/atih_codes.parquet"
 
 # Kit de nomenclature CIM-10 ATIH (chantier couverture ATIH). Le fichier
 # complet ; `_ch20` / `_saufch20` en sont les deux moitiés (vérifié :
@@ -316,10 +321,35 @@ def _load_external_frames(root: Path) -> dict[str, pl.DataFrame]:
     if cepidc_csv is None:
         log.warning("CSV CepiDc introuvable (%s) — ctx.external sera sans CepiDc.", cepidc_path)
     try:
-        return load_external_frames(orphanet_xml, hector_xlsx, cepidc_csv)
+        frames = load_external_frames(orphanet_xml, hector_xlsx, cepidc_csv)
     except Exception as exc:
         log.warning("Échec chargement sources externes : %s", exc)
         return {}
+    frames.update(_load_synonymes_2026_frames(root))
+    return frames
+
+
+def _load_synonymes_2026_frames(root: Path) -> dict[str, pl.DataFrame]:
+    """Sous-sources non-gold du fichier « synonymes vérifiés », par enum.
+
+    Même chargeur que `recode-icd build external`
+    (`merge_external.synonymes_2026_frames`). Le rapport de rejets n'est
+    pas rendu ici : il est écrit par le build (`reports/syn2026_rejets.csv`,
+    chargé avec les autres rapports).
+    """
+    from recode_icd.merge_external import synonymes_2026_frames
+
+    synonymes_csv = root / _SYNONYMES_2026_CSV_REL
+    atih_parquet = root / _ATIH_CODES_PARQUET_REL
+    if not synonymes_csv.is_file() or not atih_parquet.is_file():
+        log.warning(
+            "Synonymes 2026 non chargés (fichier=%s, kit ATIH=%s).",
+            synonymes_csv.is_file(),
+            atih_parquet.is_file(),
+        )
+        return {}
+    frames, _rejets = synonymes_2026_frames(synonymes_csv, pl.read_parquet(atih_parquet))
+    return frames
 
 
 def load_exploration_context(

@@ -24,6 +24,12 @@ _SOURCE_CSV_MAP: dict[str, str] = {
     "APHP_GERMES": "AP-HP Germes (SPILF)",
     "APHP_SRLF": "AP-HP SRLF",
     "CEPIDC_2015": "CepiDc 2015",
+    # Fichier « synonymes vérifiés » d'octobre 2026 : une valeur par
+    # sous-source, préfixe commun `SYN2026` (filtrable comme `AP-HP`).
+    "SYN2026_AAC": "SYN2026 aac",
+    "SYN2026_THESAM": "SYN2026 thesam",
+    "SYN2026_MISTRAL": "SYN2026 mistral",
+    "SYN2026_CEPIDC": "SYN2026 cepidc",
 }
 
 _TYPE_ORDER: dict[str, int] = {"inclusion": 0, "exclusion": 1, "synonyme": 2, "note": 3}

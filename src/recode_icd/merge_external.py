@@ -63,6 +63,32 @@ _EXTERNAL_ORDER: tuple[str, ...] = (
     # Les ~0,5 % de matches tolérants sont donc absorbés en faveur des
     # sources plus expertes qui précèdent.
     "CEPIDC_2015",
+    # Fichier « synonymes vérifiés » (octobre 2026), sous-sources
+    # non-gold. L'ordre entre elles est sans effet : aucune paire
+    # `(code, libellé normalisé)` n'y est répétée (mesuré, testé).
+    "SYN2026_AAC",
+    "SYN2026_THESAM",
+    "SYN2026_MISTRAL",
+    "SYN2026_CEPIDC",
+)
+
+# Sources dédupliquées contre OFS/ANS SEULEMENT, pas contre les autres
+# sources externes — et qui n'absorbent personne à leur tour.
+#
+# Pourquoi : ces synonymes sont la source PRIORITAIRE de la section
+# Formulations (vague 1). Or 21 325 lignes `aac` et 733 lignes `cepidc`
+# ont un équivalent tolérant dans « CepiDc 2015 » : l'absorption
+# ordinaire les ferait disparaître du CSV sous l'étiquette de la source
+# de complément, et la fiche perdrait justement ses synonymes vérifiés.
+# Les placer en tête d'ordre ferait l'inverse — retirer du CSV des
+# lignes CepiDc / Index existantes, sur lesquelles le registre des
+# formulations et les témoins sont ancrés. Les deux lignes coexistent
+# donc, chacune sous sa `source` ; la dédup inter-vagues se fait à
+# l'assemblage des fiches (la vague 1 gagne). OFS/ANS restent
+# autoritaires : un synonyme déjà porté par la classification est
+# absorbé comme pour toute source externe, et tracé aux overlaps.
+_SANS_DEDUP_INTER_EXTERNES: frozenset[str] = frozenset(
+    {"SYN2026_AAC", "SYN2026_THESAM", "SYN2026_MISTRAL", "SYN2026_CEPIDC"}
 )
 
 
@@ -340,6 +366,9 @@ def merge_external_sources(
         `(to_add, overlaps, orphans, summary)`.
     """
     dedup_index = build_dedup_index(propagated, owl, ofs, siblings)
+    # Index OFS/ANS seul, figé : référence des sources qui ne se
+    # dédupliquent pas contre les autres externes.
+    index_classification = dedup_index
     log.info(
         "Dedup index initial : %d entrées (notes OFS+ANS+synthétisées)",
         dedup_index.height,
@@ -360,23 +389,27 @@ def merge_external_sources(
         if src_df.is_empty():
             continue
 
+        hors_inter_externes = source_label in _SANS_DEDUP_INTER_EXTERNES
         to_add, overlaps, orphans, counters = _process_one_source(
             source_label=source_label,
             source_df=src_df,
-            dedup_index=dedup_index,
+            dedup_index=index_classification if hors_inter_externes else dedup_index,
             valid_codes=valid_codes,
             ofs_codes=ofs,
             leaves=leaves,
             rdf_codes=rdf_codes,
         )
 
-        # Update du dedup_index avec les unmatched pour les sources suivantes.
-        new_index_rows = to_add.with_columns(
-            pl.col("type").alias("note_type"),
-        ).select("code", "libelle_norm", "libelle_orig", "source", "note_type")
-        dedup_index = pl.concat([dedup_index, new_index_rows]).unique(
-            subset=["code", "libelle_norm"], keep="first"
-        )
+        # Update du dedup_index avec les unmatched pour les sources suivantes
+        # — sauf pour les sources hors dédup inter-externes, qui n'absorbent
+        # personne.
+        if not hors_inter_externes:
+            new_index_rows = to_add.with_columns(
+                pl.col("type").alias("note_type"),
+            ).select("code", "libelle_norm", "libelle_orig", "source", "note_type")
+            dedup_index = pl.concat([dedup_index, new_index_rows]).unique(
+                subset=["code", "libelle_norm"], keep="first"
+            )
 
         to_add_parts.append(to_add)
         overlaps_parts.append(overlaps)
@@ -524,6 +557,25 @@ def load_external_frames(
     return frames
 
 
+def synonymes_2026_frames(
+    synonymes_csv: Path, atih: pl.DataFrame
+) -> tuple[dict[str, pl.DataFrame], pl.DataFrame]:
+    """Charge le fichier « synonymes vérifiés » et le sépare par sous-source.
+
+    Retourne `(frames, rejets)` : un DataFrame par valeur d'enum
+    (`SYN2026_AAC`…), et le rapport des lignes rejetées par l'invariant
+    ATIH (code inconnu du kit ou non codable) — jamais au silence.
+    """
+    from recode_icd.loaders.external.synonymes_2026 import load_synonymes_2026
+
+    synonymes, rejets = load_synonymes_2026(synonymes_csv, atih)
+    frames = {
+        source_label: synonymes.filter(pl.col("source") == source_label)
+        for source_label in sorted(synonymes["source"].unique().to_list())
+    }
+    return frames, rejets
+
+
 def to_parquet_and_reports(
     merged_path: Path,
     propagated_path: Path,
@@ -535,6 +587,8 @@ def to_parquet_and_reports(
     output_path: Path,
     reports_dir: Path,
     cepidc_csv: Path | None = None,
+    synonymes_csv: Path | None = None,
+    atih_path: Path | None = None,
 ) -> dict[str, Path]:
     """Pipeline complet : loaders → merge → 1 Parquet `to_add` + 3
     rapports CSV.
@@ -543,6 +597,11 @@ def to_parquet_and_reports(
     rapport dédié `cepidc_ignored.csv` est généré (codes CepiDc absents
     du CSV recode-icd, format `(code_cepidc, n_formulations_perdues,
     exemples_formulations)`).
+
+    Si `synonymes_csv` est fourni, le fichier « synonymes vérifiés » est
+    chargé (sous-sources non-gold) ; `atih_path` est alors obligatoire —
+    l'invariant ATIH du chargement en dépend — et le rapport
+    `syn2026_rejets.csv` est écrit, même vide.
     """
     merged = pl.read_parquet(merged_path)
     propagated = pl.read_parquet(propagated_path)
@@ -558,6 +617,17 @@ def to_parquet_and_reports(
     valid_codes = merged.select("code")
 
     external_frames = load_external_frames(orphanet_xml, hector_xlsx, cepidc_csv)
+    rejets_synonymes: pl.DataFrame | None = None
+    if synonymes_csv is not None:
+        if atih_path is None:
+            raise ValueError(
+                "Le fichier de synonymes exige le kit ATIH (`atih_codes.parquet`) : "
+                "l'invariant « tout code connu du kit et codable » ne se vérifie pas sans lui."
+            )
+        frames_synonymes, rejets_synonymes = synonymes_2026_frames(
+            synonymes_csv, pl.read_parquet(atih_path)
+        )
+        external_frames.update(frames_synonymes)
 
     to_add, overlaps, orphans, summary = merge_external_sources(
         propagated=propagated,
@@ -586,6 +656,9 @@ def to_parquet_and_reports(
         cepidc_ignored = _build_cepidc_ignored_report(orphans)
         paths["cepidc_ignored"] = reports_dir / "cepidc_ignored.csv"
         cepidc_ignored.write_csv(paths["cepidc_ignored"])
+    if rejets_synonymes is not None:
+        paths["syn2026_rejets"] = reports_dir / "syn2026_rejets.csv"
+        rejets_synonymes.write_csv(paths["syn2026_rejets"])
     return paths
 
 
@@ -624,5 +697,6 @@ __all__ = (
     "build_dedup_index",
     "load_external_frames",
     "merge_external_sources",
+    "synonymes_2026_frames",
     "to_parquet_and_reports",
 )
