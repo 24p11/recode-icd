@@ -21,8 +21,8 @@
 # texte). Le CSV maître, les Parquets et la colonne `texte` ne sont
 # JAMAIS modifiés.
 #
-# Seules les familles de la section Formulations (INDEX, APHP, CEPIDC,
-# LLM) peuvent y figurer — une entrée OFS ou ANS est refusée au
+# Seules les familles de la section Formulations (VERIFIE, INDEX, APHP,
+# CEPIDC, LLM) peuvent y figurer — une entrée OFS ou ANS est refusée au
 # chargement (`registre_formulations.load_registre`).
 
 version: 1
@@ -38,6 +38,12 @@ validation:
   # - B94.8 « séquelles croup » AJOUTÉE aux écartées (entrée ci-dessous,
   #   motif propre) — correction du verdict initial.
   complement: 2026-09-12
+  # Complément du 2026-12-04 (chantier synonymes vérifiés) : le registre
+  # identifie par (code, source, texte) exact, il ne voit donc pas un
+  # écart arrivé sous une nouvelle source. Sondes repassées sur SYN2026
+  # (relecture_registre_syn2026_v1.csv, 20 lignes) ; verdict versé :
+  # J05.0 « croup » (aac) — écart maintenu.
+  complement_syn2026: 2026-12-04
 
 ecartees:
 - code: A18.4
@@ -455,6 +461,13 @@ ecartees:
   source: CIM-10 index
   texte: Faux, croup (canada j38.7)
   motif: registre archaïque (certificat de décès / terminologie désuète)
+- code: J05.0
+  source: SYN2026 aac
+  texte: croup
+  motif: écart de « croup » maintenu partout, y compris sous la source aac
+    (verdict RF 2026-12-04) — le registre juge pour la génération, et ce
+    verbatim ne doit pas apparaître dans les CRH fictifs, quelle que soit
+    sa vitalité clinique
 - code: J31.0
   source: CepiDc 2015
   texte: catarrhe nasal

@@ -12,13 +12,32 @@ sources:
     lignes: 205162        # hors en-tête
     recu_le: "2026-12-04"  # commit dbccd01 (RF)
     fourni_par: RF
+    millesime: "10/2026"   # d'après le nom du fichier (102026)
     description: >
-      Synonymes de codes CIM-10, cinq sous-sources (colonne `source`) :
-      gold = l'Index de la CIM (154 051 lignes, IGNORÉ au chargement) ;
-      aac = site d'aide au codage (28 324) ; thesam = thésaurus AP-HP
-      (3 897) ; mistral = généré par Mistral avec prompt spécifique
-      (18 147) ; cepidc = CépiDC (743).
-    # Provenance à compléter par RF : origine exacte de chaque
-    # sous-source, date d'extraction, protocole de constitution et de
-    # vérification (qui a vérifié quoi, sur quel critère), prompt Mistral.
-    provenance: à compléter (RF)
+      Synonymes de codes CIM-10, cinq sous-sources (colonne `source`).
+    # Définitions des sous-sources telles que données par RF (brief du
+    # 2026-12-04) — rien d'autre n'est connu, rien n'est inventé.
+    sous_sources:
+      gold:
+        definition: l'Index de la CIM
+        lignes: 154051
+        sort: ignoré au chargement
+      aac:
+        definition: site d'aide au codage
+        lignes: 28324
+      thesam:
+        definition: thésaurus AP-HP
+        lignes: 3897
+      mistral:
+        definition: généré par Mistral, prompt spécifique
+        lignes: 18147
+      cepidc:
+        definition: CépiDC, vraisemblablement hors dictionnaire officiel
+        lignes: 743
+    # Champs incertains : « non documenté », à compléter par RF si
+    # l'information est retrouvée.
+    provenance:
+      protocole_de_constitution: non documenté
+      auteur_de_la_verification: non documenté
+      date_d_extraction_des_sous_sources: non documenté
+      prompt_mistral: non documenté

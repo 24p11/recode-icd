@@ -34,9 +34,12 @@ version: 1
 # à la relecture de RF avec l'échantillon (STOP du chantier « synonymes
 # vérifiés »). Renseigner relecteur et date à la validation.
 validation:
-  statut: proposé
-  relecteur: null
-  date: null
+  statut: validé
+  relecteur: RF
+  date: 2026-12-04
+  # 85 déclarations et contextes de « a » relus (relecture_accents_mots_v1.csv,
+  # relecture_accents_a_v1.csv). Les ambigus non déclarés et les mots
+  # inconnus du lexique restent désaccentués — « jamais deviné ».
 
 # Libellés de source CSV dont le texte est restitué au rendu. `mistral`
 # et `cepidc` sont livrés accentués : ils n'y figurent pas, et servent de
