@@ -1,0 +1,171 @@
+# Restitution des accents des formulations livrées désaccentuées.
+#
+# Deux sous-sources du fichier « synonymes vérifiés » (SYN2026) sont
+# livrées en minuscules SANS AUCUN accent : `aac` et `thesam`. La section
+# Formulations doit refléter la langue des CRH : les accents sont
+# restitués AU RENDU (fiches, formulations.csv) — le CSV maître garde la
+# forme source, seule référence auditable.
+#
+# Le lexique `mot désaccentué → mot accentué` est DÉRIVÉ du corpus
+# accentué du dépôt (`recode-icd build lexicons` →
+# referentials/processed/lexique_accents.parquet) : libellés, notes
+# OFS/ANS, Index, AP-HP, ORPHANET, CepiDc 2015, et les sous-sources déjà
+# accentuées du fichier (mistral, cepidc). Ce fichier-ci ne porte que ce
+# qui se DÉCLARE. Module : src/recode_icd/accents.py.
+#
+# ─────────────────────────────────────────────────────────────────────
+# On ne devine pas, on déclare.
+#
+#   - candidat accentué unique dans le corpus → restitution automatique ;
+#   - candidat dominant (≥ seuil_dominance × toutes les autres formes
+#     réunies) → restitution : les corpus portent des fautes d'accent
+#     isolées (« congenitale » 2 fois contre 8 124 « congénitale ») ;
+#   - sinon le mot est AMBIGU : rien n'est restitué, il reste désaccentué
+#     et part au rapport — sauf s'il est tranché ci-dessous.
+#
+# Ne jamais baisser le seuil pour vider la liste des ambigus : déclarer
+# le mot, ou le laisser désaccentué.
+# ─────────────────────────────────────────────────────────────────────
+
+version: 1
+
+# Validation — patron du registre des formulations. Les déclarations
+# ci-dessous sont des PROPOSITIONS de la session du 2026-12-04, soumises
+# à la relecture de RF avec l'échantillon (STOP du chantier « synonymes
+# vérifiés »). Renseigner relecteur et date à la validation.
+validation:
+  statut: proposé
+  relecteur: null
+  date: null
+
+# Libellés de source CSV dont le texte est restitué au rendu. `mistral`
+# et `cepidc` sont livrés accentués : ils n'y figurent pas, et servent de
+# banc d'essai au mécanisme (désaccentuation puis restitution = identité).
+sources: ["SYN2026 aac", "SYN2026 thesam"]
+
+# Dominance : la forme de tête doit peser au moins `seuil_dominance` fois
+# la somme de toutes les autres. À 20, « thrombose » (1 868) l'emporte
+# sur « thrombosé » (40) ; « état » (2 743 contre 138 « etat ») reste
+# ambigu et se déclare.
+seuil_dominance: 20
+
+# ---------------------------------------------------------------------
+# Mots ambigus tranchés
+# ---------------------------------------------------------------------
+# Clé : le mot désaccentué, en minuscules. Valeur : sa forme, qui ne peut
+# différer de la clé que par les accents (vérifié au chargement). Une
+# déclaration prime sur le lexique dérivé. Forme longue pour les
+# exceptions de contexte :
+#
+#   mot: {forme: …, sauf_en_debut: true, sauf_en_fin: true, sauf_apres: […]}
+#
+# Dans un contexte d'exception le mot reste tel quel.
+#
+# NE SONT PAS déclarés, et restent désaccentués (résidu, au rapport) :
+# les mots dont l'accent dépend du contexte — nom ou participe (ne/né,
+# identifie/identifié, equilibre/équilibré, fissure/fissuré,
+# limite/limité, barre/barré, greffes/greffés), homographes (gene :
+# gène/gêne, jeune/jeûne, isolement/isolément) — et ceux que le corpus
+# lui-même écrit des deux façons sans norme nette (cranio, utero,
+# secretant, pleiomorphe).
+declares:
+  # -- mots grammaticaux -------------------------------------------------
+  # « a » est la préposition « à » (« infection a staphylocoques »), SAUF
+  # quand c'est la lettre : en fin de formulation (« hepatite aigue a »,
+  # « cirrhose child a », « cmt1a »), en tête (« a-beta-… »), ou après un
+  # mot qui appelle une lettre (« hepatite a recente », « hemophilie a
+  # acquise », « ig a kappa », « port-a-cath »).
+  a:
+    forme: à
+    sauf_en_debut: true
+    sauf_en_fin: true
+    sauf_apres: [hepatite, hemophilie, ig, port, type, groupe, stade, grippe,
+                 vitamine, virus, streptocoque, child, pugh, balthazar]
+  du: du              # « dû » (3 424 au corpus) est un participe de note, pas de formulation
+  ou: ou
+  # -- tréma : la graphie de la classification (ANS/OFS : « aiguë ») -----
+  aigue: aiguë
+  subaigue: subaiguë
+  suraigue: suraiguë
+  subaigu: subaigu
+  # -- fautes d'accent du corpus (une seule graphie correcte) ------------
+  etat: état
+  epilepsie: épilepsie
+  epanchement: épanchement
+  episode: épisode
+  epistaxis: épistaxis
+  epidurite: épidurite
+  epididymite: épididymite
+  epidermolyse: épidermolyse
+  epiglottite: épiglottite
+  ependymome: épendymome
+  eclampsie: éclampsie
+  ecrasement: écrasement
+  echec: échec
+  echinococcose: échinococcose
+  eruption: éruption
+  erythrodermie: érythrodermie
+  erythroblastopenie: érythroblastopénie
+  erytheme: érythème
+  eosinophilie: éosinophilie
+  etranglement: étranglement
+  elephantiasis: éléphantiasis
+  electro: électro
+  emphysemateuse: emphysémateuse
+  enterocoque: entérocoque
+  entrainement: entraînement
+  brulure: brûlure
+  brulures: brûlures
+  herpes: herpès
+  chaine: chaîne
+  chaines: chaînes
+  voute: voûte
+  cone: cône
+  craniens: crâniens
+  calcaneum: calcanéum
+  parathyroidien: parathyroïdien
+  choroidite: choroïdite
+  ureterectomie: urétérectomie
+  urethral: uréthral
+  deshydrogenase: déshydrogénase
+  secretions: sécrétions
+  mesocolon: mésocôlon
+  meniere: ménière
+  helix: hélix
+  antenatal: anténatal
+  ante: anté
+  tetra: tétra
+  eme: ème
+  epuisement: épuisement
+  enterobacterie: entérobactérie
+  xanthelasma: xanthélasma
+  retromolaire: rétromolaire
+  peronier: péronier
+  odontoide: odontoïde
+  megavessie: mégavessie
+  deficient: déficient
+  attenuee: atténuée
+  codeine: codéine
+  piqure: piqûre
+  neurodegenerescence: neurodégénérescence
+  electromecanique: électromécanique
+  mucosecretant: mucosécrétant
+  antelisthesis: antélisthésis
+  cholesterolose: cholestérolose
+  osteogenese: ostéogenèse   # graphie de l'Académie ; le corpus écrit surtout « ostéogénèse »
+  # -- le nom, pas le participe (formulations nominales) -----------------
+  base: base
+  triple: triple
+  pose: pose
+  critique: critique
+  bouche: bouche
+  connectivite: connectivite
+  desequilibre: déséquilibre
+  phosphate: phosphate
+  infirme: infirme
+  # -- latin et noms de marque : jamais d'accent -------------------------
+  listeria: listeria
+  enterococcus: enterococcus
+  epidermidis: epidermidis
+  legionella: legionella
+  skenan: skenan
