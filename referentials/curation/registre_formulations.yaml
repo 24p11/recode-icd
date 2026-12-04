@@ -42,7 +42,11 @@ validation:
   # identifie par (code, source, texte) exact, il ne voit donc pas un
   # écart arrivé sous une nouvelle source. Sondes repassées sur SYN2026
   # (relecture_registre_syn2026_v1.csv, 20 lignes) ; verdict versé :
-  # J05.0 « croup » (aac) — écart maintenu.
+  # J05.0 « croup » (aac) — écart maintenu ; puis les 9 autres « ecarter »
+  # du fichier annoté (F44.88, F44.9 ×4, G45.4 « ictus mnésique », I63.9 ×2,
+  # J38.7), ajoutées en fin de liste. 10 lignes gardées (muguet,
+  # hébéphrénie, apoplexie hypophysaire, ictus amnésique typique,
+  # engorgement mammaire).
   complement_syn2026: 2026-12-04
 
 ecartees:
@@ -600,3 +604,48 @@ ecartees:
   source: CepiDc 2015
   texte: état misère physiologique
   motif: registre archaïque (certificat de décès / terminologie désuète)
+- code: F44.88
+  source: SYN2026 mistral
+  texte: névrose hystérique
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: F44.9
+  source: SYN2026 aac
+  texte: nevrose hysterique
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: F44.9
+  source: SYN2026 mistral
+  texte: symptomatologie hystérique
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: F44.9
+  source: SYN2026 thesam
+  texte: conversion hysterique
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: F44.9
+  source: SYN2026 thesam
+  texte: hysterie
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: G45.4
+  source: SYN2026 mistral
+  texte: ictus mnésique
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: I63.9
+  source: SYN2026 thesam
+  texte: ramollissement cerebral
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: I63.9
+  source: SYN2026 thesam
+  texte: ramollissement sylvien
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
+- code: J38.7
+  source: SYN2026 thesam
+  texte: ictus larynge
+  motif: registre archaïque (certificat de décès / terminologie désuète) — verdict
+    RF 2026-12-04, sondes repassées sur SYN2026
