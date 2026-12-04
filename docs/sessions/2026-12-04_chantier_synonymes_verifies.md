@@ -213,10 +213,22 @@ connaître : quand la vague 1 dépasse le plafond, le tirage se fait sur
 l'ensemble de la vague (VERIFIE et LLM de même rang), après le plafond
 par famille.
 
-**Point bloquant relevé** : la colonne `verdict` de
-`relecture_registre_syn2026_v1.csv` est vide sur les 20 lignes dans le
-dépôt (fichier identique à celui produit en séance). Seul « croup »,
-tranché dans le message, est versé ; les 19 autres lignes attendent le
-fichier annoté. Le rebuild des bibliothèques et l'archive de livraison
-sont suspendus à ce versement : une archive bâtie sans lui porterait
-par exemple « hystérie » (thesam) sur F44.9.
+**Registre** : les verdicts de RF étaient portés par la colonne
+`proposition` du fichier annoté (les « à trancher » réécrits en
+garder / ecarter), la colonne `verdict` restant vide — d'où un premier
+arrêt à tort « fichier vide », levé par RF. Versés : 10 écartées (croup
+compris), 10 gardées ; détail à la note d'analyse § 5.
+
+## Versement final
+
+- Bibliothèques rebâties sous contrat (`index.csv` canonique,
+  `format_version` 1 inchangée) : génération 15 282 fiches, contrôle,
+  catégories 2 097 fiches — 0 erreur.
+- Constaté sur les fiches rebâties : **43 968 formulations** sur les
+  fiches de codes, **7 393** sans formulation (8 770 avant), aucune
+  au-dessus de 10 ; catégories : 23 702 formulations, aucune fiche
+  au-dessus de 20 (931 au plafond).
+- Note consommateurs : `docs/livraison/nouveautes_fiches_2026-12-04.md`.
+- Archive de livraison : `outputs/livraisons/` (non committée), nommée
+  sur le commit de fin.
+- Push : sur accord de RF.

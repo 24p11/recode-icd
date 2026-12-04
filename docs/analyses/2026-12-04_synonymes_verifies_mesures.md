@@ -290,13 +290,26 @@ atteignent une fiche, relèvent **20 lignes**
 Sonde ≠ verdict : rien n'a été écarté sans relecture. Le verdict de RF
 ligne à ligne entre au registre, et le témoin repasse au vert.
 
-**Verdict versé le 2026-12-04** : `J05.0` « croup » (`SYN2026 aac`)
-entre au registre — écart maintenu partout, le registre juge pour la
-génération et ce verbatim ne doit pas apparaître dans les CRH fictifs,
-quelle que soit sa vitalité clinique. Le témoin est vert. **Les 19
-autres lignes n'ont pas de verdict versé** : la colonne `verdict` du
-fichier de relecture présent dans le dépôt est vide sur les 20 lignes
-(fichier annoté non retrouvé) ; rien n'est écarté sans lui.
+**Verdicts versés le 2026-12-04** (fichier annoté par RF, colonne
+`proposition`) : **10 écartées, 10 gardées.**
+
+- Écartées : `J05.0` « croup » (aac — écart maintenu partout : le
+  registre juge pour la génération, ce verbatim ne doit pas apparaître
+  dans les CRH fictifs, quelle que soit sa vitalité clinique) ;
+  `F44.88` « névrose hystérique » (mistral) ; `F44.9` « nevrose
+  hysterique » (aac), « symptomatologie hystérique » (mistral),
+  « conversion hysterique », « hysterie » (thesam) ; `G45.4` « ictus
+  mnésique » (mistral) ; `I63.9` « ramollissement cerebral »,
+  « ramollissement sylvien » (thesam) ; `J38.7` « ictus larynge »
+  (thesam).
+- Gardées : « muguet » (3), « hébéphrénie » (4), `E23.0` « apoplexie
+  hypophysaire », `G45.4` « ictus amnésique typique », `O92.2`
+  « engorgement mammaire ».
+
+Le témoin croup est vert. Effet sur la bibliothèque rebâtie : 43 968
+formulations (2 de moins que la mesure du § 4, faite avant ces
+écarts), 7 393 fiches sans formulation (une de plus : une fiche dont
+la seule formulation nouvelle était écartée).
 
 ## 6. Points ouverts et interactions
 
