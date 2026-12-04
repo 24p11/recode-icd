@@ -120,7 +120,9 @@ src/recode_icd/
 │       ├── __init__.py
 │       ├── index_cim10.py # feuille "Cim Alphabétique" du HECTOR (Index vol3 officiel)
 │       ├── aphp_hector.py # 9 feuilles AP-HP métier (loader unifié paramétré)
-│       └── orphanet.py    # XML ORPHANET (relations E + NTBT)
+│       ├── orphanet.py    # XML ORPHANET (relations E + NTBT)
+│       └── synonymes_2026.py # fichier « synonymes vérifiés » SYN2026 (gold ignoré)
+├── accents.py             # restitution des accents au rendu (lexique dérivé + déclarations)
 ├── notations.py           # table de notation unique (compacte ↔ pointée ↔ maître)
 ├── couverture.py          # résolveur des consommateurs : toute écriture → fiche ou raison (D0)
 ├── model.py               # entités pydantic canoniques
@@ -137,7 +139,8 @@ referentials/
 ├── raw/                   # fichiers sources (gitignored si volumineux)
 ├── processed/             # Parquets dérivés (committés)
 └── curation/              # curation manuelle : dagger_curation.csv, chapter_policy.yaml,
-                           # notations_codes.yaml (table de notation unique)
+                           # notations_codes.yaml (table de notation unique),
+                           # restitution_accents.yaml, sources_brutes.yaml (manifeste SHA256)
 tests/
 ├── unit/
 ├── regression/            # golden-files sur 10 codes témoins
@@ -160,6 +163,7 @@ data/
 │   └── ORPHA_ICD10_mapping_en_2020.xsd
 ├── CIM_ATIH_2025/                              # kit de nomenclature ATIH (cim.pdf = format)
 │   └── LIBCIM10MULTI.TXT                       # 42 897 codes, Type MCO/HAD 0-4
+├── synonymes_cim10_102026.csv                  # « synonymes vérifiés » SYN2026 (source brute, SHA256 au manifeste)
 └── guide_mco/                                  # guide méthodologique MCO
     ├── guide_methodo_mco_2026_version_provisoire.pdf
     ├── extraits_bruts/                         # pdftotext -layout intact
@@ -399,7 +403,7 @@ Cas limites à gérer explicitement dans `relations/sibling_exclusions.py` :
 
    ## Sources externes (ORPHANET, Index CIM-10 vol3, AP-HP, CepiDc)
  
-En complément d'OFS et OWL/ANS, le projet intègre quatre familles de
+En complément d'OFS et OWL/ANS, le projet intègre cinq familles de
 sources externes pour enrichir les synonymes et inclusions :
  
 1. **ORPHANET** (`data/Orphanet_Nomenclature_Pack_FR_2025/`) — XML
@@ -452,6 +456,12 @@ sources externes pour enrichir les synonymes et inclusions :
    sources Index / AP-HP : 99,5 % des formulations CepiDc n'y ont
    aucun équivalent (99,2 % vs toutes les sources externes, 98,9 % en
    incluant OFS/ANS).
+5. **Synonymes vérifiés — SYN2026**
+   (`data/synonymes_cim10_102026.csv`, chantier du 2026-12-04) —
+   source PRIORITAIRE de la section Formulations. Cinq sous-sources,
+   dont une ignorée ; règles de chargement propres. Voir la section
+   dédiée « Synonymes vérifiés (SYN2026) » plus bas.
+
 **Cas particulier piège ORPHANET** : le XML ORPHANET contient deux
 propriétés au nom similaire mais à la sémantique différente :
 - `DisorderMappingRelation/Name` : porte le sigle E/NTBT/BTNT/ND
@@ -575,6 +585,137 @@ virus Zika).
 > parfaitement valide dans les tests unitaires sur données
 > synthétiques.
 
+## Synonymes vérifiés (SYN2026) — source prioritaire des Formulations
+
+> Chantier du 2026-12-04. Mesures et rapport d'effet :
+> `docs/analyses/2026-12-04_synonymes_verifies_mesures.md` (RÉFÉRENCE —
+> à lire avant de toucher au chargeur, aux vagues ou aux accents).
+
+`data/synonymes_cim10_102026.csv` est committé **tel quel** (source
+brute, SHA256 dans `referentials/curation/sources_brutes.yaml`, vérifié
+par test) : 205 162 lignes, colonnes `code` (compacte ATIH),
+`libelle_officiel`, `synonyme`, `source`. Une source brute ne se
+modifie pas — nouvelle version, nouveau nom, nouvelle entrée au
+manifeste.
+
+### Les cinq sous-sources (définitions de RF)
+
+| `source` | Définition | Lignes | Sort |
+|---|---|---:|---|
+| `gold` | l'Index de la CIM | 154 051 | **ignoré au chargement** |
+| `aac` | site d'aide au codage | 28 324 | `SYN2026 aac` — famille VERIFIE |
+| `thesam` | thésaurus AP-HP | 3 897 | `SYN2026 thesam` — famille VERIFIE |
+| `cepidc` | CépiDC | 743 | `SYN2026 cepidc` — famille VERIFIE |
+| `mistral` | généré par Mistral, prompt spécifique | 18 147 | `SYN2026 mistral` — famille **LLM** |
+
+**`gold` est ignoré** : c'est l'Index, que le pipeline possède déjà en
+mieux (normalisé R3, filtré par le registre). Il porte 39 864 identités
+synonyme = libellé officiel, 11 203 renvois « voir » et les archaïsmes
+du registre ; les 25 348 codes composés du chapitre XX n'y figurent que
+par lui. Les quatre autres : 51 111 lignes, 6 536 codes — tous ont une
+fiche.
+
+### Chargement — ce qui diffère des autres sources externes
+
+- **Code par la table de notation** (`notations.py`), jamais par
+  insertion de point (`M62800` → `M62.8-00`).
+- **Invariant ATIH** : code inconnu du kit ou non codable →
+  `reports/syn2026_rejets.csv`, jamais au silence (zéro aujourd'hui,
+  testé).
+- **Dédup contre OFS/ANS seulement** — la seule exception à « le
+  premier arrivé gagne ». 23 886 des 51 111 lignes ont un équivalent
+  tolérant ailleurs (`aac` est à 75 % le dictionnaire CepiDc 2015) : la
+  dédup ordinaire les ferait disparaître sous l'étiquette de la source
+  de complément. Elles coexistent donc au CSV, chacune sous sa
+  `source`, et la dédup se fait à l'assemblage des fiches.
+- **Le CSV garde la forme source** : `aac` et `thesam` y sont
+  désaccentués. 50 956 lignes ajoutées, aucune ligne existante modifiée.
+
+### Composition par vagues (`vagues_formulations` du YAML)
+
+La section se compose vague après vague :
+
+- **vague 1 (prioritaire)** — `[VERIFIE, LLM]` : les synonymes du
+  fichier ;
+- **vague 2 (complément)** — `[INDEX, APHP, CEPIDC]` : le pipeline
+  historique, inchangé.
+
+Chaque vague applique R1, le registre, les transformations de rendu
+(accents, R3), la dédup tolérante et le plafond R2 par famille. **Une
+vague de complément n'est appelée que si la fiche est sous le plafond
+(10 feuilles / 20 catégories), et ne fait que compléter jusqu'à ce
+plafond.** Dédup inter-vagues tolérante (accents, casse, ponctuation) :
+la vague 1 gagne et donne sa provenance. Toute famille de
+`familles_formulations` figure dans exactement une vague — vérifié au
+chargement. Sans vagues déclarées (politiques de test), une vague
+unique dans l'ordre historique : le comportement d'avant.
+
+`mistral` relève de **LLM** par son libellé exact (testé avant le
+préfixe `SYN2026`) : le flag `generation_llm: false` du chapitre XVIII
+s'applique enfin à une source réelle. VERIFIE est une famille
+**externe** : les chapitres XIX, XX et XXI ne reçoivent aucun synonyme
+du fichier (7 652 lignes y restent en base).
+
+### Restitution des accents (`recode_icd.accents`)
+
+Transformation de **rendu** (fiches, `formulations.csv`), déclarée dans
+`referentials/curation/restitution_accents.yaml` : les sources listées
+(`SYN2026 aac`, `SYN2026 thesam`) retrouvent leurs accents par un
+lexique `mot désaccentué → mot accentué` **dérivé** du corpus accentué
+du CSV (`build accents` → `lexique_accents.parquet`). Statut par mot :
+`nu`, `unique` (restitué), `dominant` (≥ 20 × les autres formes,
+restitué), `ambigu` (**laissé désaccentué**, au rapport). Les ambigus se
+tranchent par **déclaration** dans le YAML, avec leurs contextes
+d'exception. Validation : désaccentuation puis restitution sur mistral
+et cepidc — 98,70 % et 96,76 % d'identité.
+
+### Pitfalls
+
+1. **Ne pas faire entrer SYN2026 dans la dédup inter-externes.** En
+   queue d'ordre, la moitié de la source disparaît sous « CepiDc 2015 » ;
+   en tête, 23 000 lignes existantes quittent le CSV et désancrent le
+   registre. Verrouillé par `test_syn2026_n_absorbe_personne`.
+2. **Les lexiques de R3 ne lisent pas ces sources**
+   (`familles_hors_lexiques: [VERIFIE, LLM]`). `aac` et `thesam` sont
+   télégraphiques et désaccentués : ils biaiseraient la juxtaposition
+   comme CepiDc, et R3 dériverait à chaque nouvelle source. `build
+   lexicons` et `build accents` sont deux commandes distinctes pour
+   cette raison.
+3. **Une majuscule ne témoigne pas de son accent.** « Etat »,
+   « Epilepsie » en tête d'entrée : comptés tels quels, ils rendent
+   ambigus des centaines de mots. Un mot à initiale capitale crédite la
+   forme minuscule compatible ; un mot tout en capitales n'est ni
+   compté ni restitué.
+4. **Ne jamais baisser `seuil_dominance` pour vider la liste des
+   ambigus.** Déclarer le mot, ou le laisser désaccentué. Le défaut
+   connu du lexique par mot est le participe rendu comme son nom
+   homographe (« ankylosé » / « ankylose ») : ces mots ne se déclarent
+   pas, ils restent au résidu.
+5. **« a » est une préposition ou une lettre.** Déclaré `à` sauf en
+   tête, en fin de formulation, ou après un mot qui appelle une lettre
+   (« hepatite a », « ig a kappa »). Toute nouvelle exception se
+   déclare, elle ne se devine pas.
+6. **Le registre ne voit pas un archaïsme arrivé sous une autre
+   source** : il identifie par `(code, source, texte)` exact. À chaque
+   nouvelle source de la section, repasser les sondes
+   (`export_relecture_synonymes_verifies.py`) et soumettre les lignes à
+   verdict — sonde ≠ verdict, rien ne s'écarte sans relecture.
+
+### Commandes
+
+```bash
+uv run recode-icd build external    # charge aussi SYN2026 (--synonymes-csv, --atih)
+uv run recode-icd build flat-csv
+uv run recode-icd build accents     # lexique de restitution (ne touche pas R3)
+uv run python scripts/explore/mesure_synonymes_verifies.py
+                                    # rapport d'effet avant/après par chapitre
+uv run python scripts/explore/relectures/export_relecture_synonymes_verifies.py --graine 4242
+                                    # échantillon, mots d'accents, sondes du registre
+```
+
+`VERSION_REGLE` du script de relecture s'incrémente à chaque changement
+du lexique d'accents, des déclarations ou des vagues.
+
 ## `chapter_policy` — composition de la section Formulations des fiches
 
 > **Invariant absolu.** Ces règles gouvernent l'**assemblage des fiches**,
@@ -622,6 +763,12 @@ Justification métier et calibration chiffrée dans
   **rendu** (`normalize_index.py`), appliquée à l'assemblage. Sur
   36 627 entrées : 11 638 retenues, 24 989 écartées.
 
+Depuis le 2026-12-04 ces règles s'appliquent **vague par vague**
+(`vagues_formulations`, cf. « Synonymes vérifiés (SYN2026) ») : R2 reste
+un plafond par famille, et une vague de complément s'arrête au plafond
+de la fiche — une fiche feuille ne dépasse plus 10 formulations de
+complément, là où trois familles pouvaient en empiler 30.
+
 R1/R2/R3 gouvernent la **seule** section Formulations. La section
 « Consignes de codage » des fiches (cf. « Rendu dans les fiches »,
 section guide MCO) n'y est **pas** soumise — contrat `(code, ctx)` sans
@@ -639,7 +786,7 @@ certificat de décès, terminologie désuète (« apoplexie congestive »,
 application dans `_candidates_formulations` sur la **forme source
 exacte** `(code, source, texte)`, avant R3. Le CSV maître est intouché.
 Une formulation s'écarte **entière**, jamais ne se réécrit. Seules les
-familles de la section Formulations (INDEX, APHP, CEPIDC, **LLM
+familles de la section Formulations (VERIFIE, INDEX, APHP, CEPIDC, **LLM
 comprise** — le point d'application est testé par fixture avant toute
 source réelle) sont admissibles : une entrée OFS ou ANS est refusée
 bruyamment au chargement. Témoins dans
@@ -1126,6 +1273,10 @@ exporté utilise des libellés français lisibles. Le mapping vit dans
 | `APHP_GERMES`            | `AP-HP Germes (SPILF)`      |
 | `APHP_SRLF`              | `AP-HP SRLF`                |
 | `CEPIDC_2015`            | `CepiDc 2015`               |
+| `SYN2026_AAC`            | `SYN2026 aac`               |
+| `SYN2026_THESAM`         | `SYN2026 thesam`            |
+| `SYN2026_MISTRAL`        | `SYN2026 mistral`           |
+| `SYN2026_CEPIDC`         | `SYN2026 cepidc`            |
 
 Toute nouvelle source ajoutée passe par les DEUX endroits : l'enum
 Python et le mapping d'export. Test de régression vérifie qu'il n'y a

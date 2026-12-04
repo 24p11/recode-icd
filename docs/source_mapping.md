@@ -1042,6 +1042,44 @@ se faire qu'au build. Pré-mesure conseillée : la fraction d'entrées
 absorbées peut être significative (probablement 30-50% pour
 l'Index/AP-HP, plus faible pour ORPHANET).
 
+### Synonymes vérifiés — fichier `synonymes_cim10_102026.csv` (SYN2026)
+
+Chantier du 2026-12-04. Mesures :
+`docs/analyses/2026-12-04_synonymes_verifies_mesures.md`.
+
+Fichier committé tel quel (`data/synonymes_cim10_102026.csv`, SHA256 au
+manifeste `referentials/curation/sources_brutes.yaml`). Colonnes :
+`code` (compacte ATIH), `libelle_officiel`, `synonyme`, `source`.
+
+| Sous-source | Définition (RF) | Enum Python | Libellé CSV | Famille |
+|---|---|---|---|---|
+| `gold` | l'Index de la CIM | — | — | **ignorée au chargement** |
+| `aac` | site d'aide au codage | `SYN2026_AAC` | `SYN2026 aac` | VERIFIE |
+| `thesam` | thésaurus AP-HP | `SYN2026_THESAM` | `SYN2026 thesam` | VERIFIE |
+| `cepidc` | CépiDC | `SYN2026_CEPIDC` | `SYN2026 cepidc` | VERIFIE |
+| `mistral` | généré par Mistral | `SYN2026_MISTRAL` | `SYN2026 mistral` | LLM |
+
+Règles propres à cette source — elles diffèrent des autres externes :
+
+1. **`gold` n'entre pas.** C'est l'Index, déjà chargé depuis HECTOR,
+   normalisé (R3) et filtré par le registre.
+2. **Le code se convertit par la table de notation** (`notations.py`),
+   jamais par insertion de point : `M62800` est `M62.8-00`.
+3. **Invariant ATIH** : tout code inconnu du kit ou non codable en MCO
+   part à `reports/syn2026_rejets.csv` — jamais au silence.
+4. **Dédup contre OFS/ANS seulement.** Un synonyme déjà porté par la
+   classification est absorbé (overlaps). Mais la source **n'est pas
+   absorbée par les autres externes et n'absorbe personne** : 23 886 de
+   ses 51 111 lignes ont un équivalent tolérant dans « CepiDc 2015 » ou
+   ORPHANET, et la règle ordinaire les ferait disparaître sous
+   l'étiquette de la source de complément. Les deux lignes coexistent ;
+   la dédup se fait à l'assemblage des fiches (vague 1 prioritaire).
+   C'est la **seule** exception à « le premier arrivé gagne »
+   (`merge_external._SANS_DEDUP_INTER_EXTERNES`).
+5. **Le texte reste la forme source.** `aac` et `thesam` sont livrés
+   désaccentués et le restent au CSV ; la restitution des accents est
+   une transformation de rendu (`recode_icd.accents`), comme R3.
+
 
 ## Conséquences pratiques pour les loaders
 
@@ -1588,6 +1626,11 @@ dans la section Loader OWL/ANS pour la règle d'application :
   Ce rapport sert d'audit pour comprendre les écarts de couverture
   entre OFS V2B004 et le RDF ANS actuel sur le chapitre XIII. Pas de
   traitement automatique, juste de la visibilité.
+- `reports/syn2026_rejets.csv` : lignes du fichier « synonymes
+  vérifiés » écartées au chargement — `code_source`, `code`,
+  `synonyme`, `sous_source`, `motif` ∈ {`inconnu_du_kit`,
+  `non_codable_mco`, `sous_source_inconnue`, `synonyme_vide`}. Écrit à
+  chaque `build external`, même vide (zéro ligne au 2026-12-04).
 > - `reports/external_overlaps.csv` : **nouveau**. Logge pour chaque
 >   entrée externe absorbée par dédup avec OFS/ANS :
 >   - `code` : code CIM-10
