@@ -194,7 +194,13 @@ def _sans_famille(csv: pl.DataFrame, policy: ChapterPolicy, famille: str) -> pl.
 
 
 def to_parquet(csv: pl.DataFrame, policy: ChapterPolicy, output_dir: Path) -> dict[str, Path]:
-    """Construit et écrit les trois lexiques. Retourne leurs chemins."""
+    """Construit et écrit les trois lexiques. Retourne leurs chemins.
+
+    Les familles de `familles_hors_lexiques` (YAML) sont retirées du
+    corpus avant tout : R3 ne dérive pas avec l'arrivée d'une source.
+    """
+    for famille in sorted(policy.familles_hors_lexiques):
+        csv = _sans_famille(csv, policy, famille)
     output_dir.mkdir(parents=True, exist_ok=True)
     chemins = {
         "rections": output_dir / RECTIONS_FILENAME,

@@ -39,6 +39,13 @@ DEFAULT_LEXICONS_DIR = _RACINE_DEPOT / "referentials/processed"
 #: couverture bidirectionnel interdit qu'elle apparaisse en pratique.
 FAMILLE_INCONNUE = "AUTRE"
 
+#: Ordre des familles de la section Formulations quand le YAML ne déclare
+#: pas de vagues (politiques antérieures au chantier « synonymes
+#: vérifiés », tables de test) : une vague unique, dans l'ordre
+#: historique Index > AP-HP > CepiDc — la première rencontrée gagne la
+#: dédup, les formulations télégraphiques cèdent aux libellés plus riches.
+ORDRE_HISTORIQUE_FAMILLES = ("INDEX", "APHP", "ORPHANET", "CEPIDC", "LLM")
+
 #: Profil de bibliothèque par défaut (`cards build`).
 PROFIL_DEFAUT = "generation"
 #: Valeurs admises de `profils.<nom>.codes`.
@@ -125,6 +132,12 @@ class ChapterPolicy:
     blocs: dict[str, Regle]
     normalisation_index: NormalisationIndex
     profils: dict[str, Profil] = field(default_factory=dict)
+    #: Familles tenues hors du corpus des trois lexiques de R3.
+    familles_hors_lexiques: frozenset[str] = frozenset()
+    #: Vagues de composition de la section Formulations, de la plus
+    #: prioritaire au complément ; chaque vague est la liste ordonnée de
+    #: ses familles. Sans déclaration : une vague unique (historique).
+    vagues: tuple[tuple[str, ...], ...] = ()
 
     # -- profils (D4) ---------------------------------------------------
     def profil(self, nom: str) -> Profil:
@@ -192,6 +205,33 @@ def _regle(bloc: dict[str, Any] | None, defaut: Regle | None = None) -> Regle:
     )
 
 
+def _vagues(declaration: Any, familles_formulations: frozenset[str]) -> tuple[tuple[str, ...], ...]:
+    """Résout `vagues_formulations`, ou la vague unique historique.
+
+    Chaque famille de la section doit figurer dans **exactement une**
+    vague : une famille oubliée ne serait plus jamais rendue, une famille
+    répétée se compterait deux fois — les deux en silence.
+    """
+    if not declaration:
+        connues = [f for f in ORDRE_HISTORIQUE_FAMILLES if f in familles_formulations]
+        autres = sorted(familles_formulations - set(connues))
+        return (tuple(connues + autres),)
+    vagues = tuple(tuple(str(f) for f in vague) for vague in declaration)
+    if any(not vague for vague in vagues):
+        raise PolicyError("`vagues_formulations` : une vague ne peut pas être vide.")
+    citees = [f for vague in vagues for f in vague]
+    doublons = sorted({f for f in citees if citees.count(f) > 1})
+    if doublons:
+        raise PolicyError(f"`vagues_formulations` : famille(s) répétée(s) {doublons}.")
+    if set(citees) != set(familles_formulations):
+        raise PolicyError(
+            "`vagues_formulations` doit répartir exactement `familles_formulations` : "
+            f"absentes des vagues {sorted(familles_formulations - set(citees))}, "
+            f"étrangères à la section {sorted(set(citees) - familles_formulations)}."
+        )
+    return vagues
+
+
 def load_policy(path: Path | None = None) -> ChapterPolicy:
     """Charge la politique depuis le YAML et vérifie sa cohérence interne.
 
@@ -212,6 +252,7 @@ def load_policy(path: Path | None = None) -> ChapterPolicy:
         | set(brut.get("familles_formulations", []))
         | set(brut.get("familles_externes", []))
         | set(brut.get("familles_llm", []))
+        | set(brut.get("familles_hors_lexiques", []))
     )
     inconnues = citees - familles
     if inconnues:
@@ -243,6 +284,10 @@ def load_policy(path: Path | None = None) -> ChapterPolicy:
     if PROFIL_DEFAUT not in profils:
         raise PolicyError(f"Le profil par défaut « {PROFIL_DEFAUT} » doit être déclaré.")
 
+    vagues = _vagues(
+        brut.get("vagues_formulations"), frozenset(brut.get("familles_formulations", []))
+    )
+
     return ChapterPolicy(
         familles=familles,
         familles_sources=familles_sources,
@@ -256,6 +301,8 @@ def load_policy(path: Path | None = None) -> ChapterPolicy:
         defaut=_regle(brut.get("defaut")),
         chapitres={k: _regle(v) for k, v in (brut.get("chapitres") or {}).items()},
         blocs={k: _regle(v) for k, v in (brut.get("blocs") or {}).items()},
+        vagues=vagues,
+        familles_hors_lexiques=frozenset(brut.get("familles_hors_lexiques", [])),
         normalisation_index=NormalisationIndex(
             active=bool(ni.get("active", True)),
             seuil_dominance=float(ni.get("seuil_dominance", 2.0)),
@@ -275,6 +322,7 @@ __all__ = (
     "DEFAULT_POLICY_PATH",
     "EXCEPTIONS_ADMISES",
     "FAMILLE_INCONNUE",
+    "ORDRE_HISTORIQUE_FAMILLES",
     "PROFIL_DEFAUT",
     "SELECTIONS_CODES",
     "ChapterPolicy",

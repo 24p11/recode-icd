@@ -31,6 +31,7 @@ import polars as pl
 from recode_icd import hierarchie, lexicons, normalize_index
 from recode_icd import policy as policy_module
 from recode_icd._normalize import normalize_for_match
+from recode_icd.accents import LEXIQUE_VIDE, LexiqueAccents, load_lexique
 from recode_icd.lexicons import Lexiques
 from recode_icd.policy import ChapterPolicy, NormalisationIndex
 from recode_icd.recommendations.rendu import rendre_section_consignes
@@ -160,6 +161,9 @@ class PolitiqueFiches:
     #: Formulations écartées pour registre archaïque (verdict RF) —
     #: filtre de rendu sur la forme source, cf. `registre_formulations`.
     registre: RegistreFormulations = REGISTRE_VIDE
+    #: Restitution des accents des sources livrées désaccentuées —
+    #: transformation de rendu, cf. `recode_icd.accents`.
+    accents: LexiqueAccents = LEXIQUE_VIDE
 
     @property
     def config_normalisation(self) -> NormalisationIndex:
@@ -174,10 +178,12 @@ def charge_politique(
     policy_path: Path | None = None,
     lexicons_dir: Path | None = None,
     registre_path: Path | None = None,
+    accents_path: Path | None = None,
 ) -> PolitiqueFiches:
-    """Charge politique, lexiques, hiérarchie et registre pour un build."""
+    """Charge politique, lexiques, hiérarchie, registre et accents pour un build."""
     pol = policy_module.load_policy(policy_path)
-    lex = lexicons.load_lexicons(lexicons_dir or policy_module.DEFAULT_LEXICONS_DIR)
+    dossier_lexiques = lexicons_dir or policy_module.DEFAULT_LEXICONS_DIR
+    lex = lexicons.load_lexicons(dossier_lexiques)
     hier = {
         r["code"]: (r["chapitre"], list(r["blocs"] or []))
         for r in hierarchie.chapitre_et_blocs(merged).iter_rows(named=True)
@@ -187,6 +193,7 @@ def charge_politique(
         lexiques=lex,
         hierarchie=hier,
         registre=load_registre(pol, registre_path),
+        accents=load_lexique(dossier_lexiques, accents_path),
     )
 
 
@@ -685,16 +692,24 @@ def _section_consignes(code: str, ctx: ExplorationContext) -> str | None:
 # ----------------------------------------------------------------------
 # Composition de la section Formulations — R1, R3 puis R2
 # ----------------------------------------------------------------------
-# Ordre load-bearing : familles admises (R1) → normalisation de l'Index
-# (R3) → dédup tolérante → plafond par famille (R2). La normalisation
-# vient AVANT la dédup parce qu'elle crée des doublons : deux entrées
-# d'index distinctes peuvent se réduire à la même forme.
+# Ordre load-bearing, DANS chaque vague : familles admises (R1) →
+# registre des formulations (forme source) → restitution des accents et
+# normalisation de l'Index (R3), les deux transformations de rendu →
+# dédup tolérante → plafond par famille (R2). Les transformations
+# viennent AVANT la dédup parce qu'elles créent des doublons : deux
+# entrées d'index distinctes peuvent se réduire à la même forme.
 #
-# Priorité de dédup entre familles : la première rencontrée gagne. On
-# conserve l'ordre historique Index > AP-HP > CepiDc, cohérent avec
-# `_EXTERNAL_ORDER` du merge (les formulations télégraphiques cèdent
-# devant les libellés plus riches).
-_ORDRE_FAMILLES = ("INDEX", "APHP", "ORPHANET", "CEPIDC", "LLM")
+# Les vagues (`vagues_formulations` du YAML) se composent dans l'ordre
+# déclaré : la vague 1 d'abord ; une vague de complément n'est appelée
+# que si la fiche est encore sous le plafond, et ne fait que la
+# compléter. Dédup inter-vagues tolérante : la plus prioritaire gagne.
+#
+# Priorité de dédup DANS une vague : la première famille rencontrée
+# gagne, dans l'ordre que la vague déclare. Sans vagues déclarées, une
+# vague unique dans l'ordre historique Index > AP-HP > CepiDc, cohérent
+# avec `_EXTERNAL_ORDER` du merge (les formulations télégraphiques
+# cèdent devant les libellés plus riches) — comportement d'avant le
+# chantier « synonymes vérifiés », octet pour octet.
 
 
 @dataclass(frozen=True)
@@ -704,6 +719,8 @@ class _Candidate:
     texte: str
     famille: str
     code: str
+    #: Libellé de source CSV — la provenance affichée par `formulations.csv`.
+    source: str = ""
 
 
 def _candidates_formulations(
@@ -711,40 +728,55 @@ def _candidates_formulations(
     chapitre: str | None,
     blocs: list[str],
     outils: PolitiqueFiches,
+    familles: tuple[str, ...] | None = None,
 ) -> list[_Candidate]:
-    """Applique R1 puis R3 aux lignes d'un code (ou d'une catégorie).
+    """Applique R1, le registre, les accents et R3 aux lignes d'une vague.
 
-    Retourne les formulations retenues, dans l'ordre de priorité des
-    familles. Les entrées d'Index écartées par R3 disparaissent ici ;
-    **le CSV, lui, n'est pas touché** — seule la forme rendue change.
+    `familles` est la liste ordonnée des familles de la vague ; omise,
+    toutes les familles de la section, vague après vague. Retourne les
+    formulations retenues, dans cet ordre de priorité. Les entrées
+    d'Index écartées par R3 disparaissent ici ; **le CSV, lui, n'est pas
+    touché** — seule la forme rendue change.
     """
+    if familles is None:
+        familles = tuple(f for vague in outils.policy.vagues for f in vague)
     admises = outils.policy.familles_admises(chapitre, blocs)
-    retenues: dict[str, list[_Candidate]] = {f: [] for f in _ORDRE_FAMILLES}
+    retenues: dict[str, list[_Candidate]] = {f: [] for f in familles}
     for ligne in sub.iter_rows(named=True):
         texte = ligne["texte"]
         if not texte:
             continue
-        famille = outils.policy.famille_de(ligne["source"])
+        source = str(ligne["source"])
+        famille = outils.policy.famille_de(source)
         if famille not in admises or famille not in retenues:
             continue
         # Registre des formulations écartées (registre archaïque, verdict
-        # RF) : filtre sur la FORME SOURCE, donc avant R3. Couvre toutes
-        # les familles de la section, LLM comprise.
-        if outils.registre.est_ecartee(str(ligne["code"]), str(ligne["source"]), texte):
+        # RF) : filtre sur la FORME SOURCE, donc avant toute
+        # transformation de rendu. Couvre toutes les familles de la
+        # section, LLM comprise.
+        if outils.registre.est_ecartee(str(ligne["code"]), source, texte):
             continue
+        if outils.accents.concerne(source):
+            texte = outils.accents.restitue(texte)
         if famille == "INDEX" and outils.config_normalisation.active:
             texte = normalize_index.forme_normalisee(
                 texte, outils.lexiques, outils.config_normalisation
             )
             if texte is None:
                 continue
-        retenues[famille].append(_Candidate(texte, famille, ligne["code"]))
-    return [c for famille in _ORDRE_FAMILLES for c in retenues[famille]]
+        retenues[famille].append(_Candidate(texte, famille, ligne["code"], source))
+    return [c for famille in familles for c in retenues[famille]]
 
 
-def _dedup_candidates(candidates: list[_Candidate]) -> list[_Candidate]:
-    """Dédup tolérante, premier rencontré gagne (ordre de priorité)."""
-    vues: set[str] = set()
+def _dedup_candidates(
+    candidates: list[_Candidate], vues: set[str] | None = None
+) -> list[_Candidate]:
+    """Dédup tolérante, premier rencontré gagne (ordre de priorité).
+
+    `vues` porte les clés déjà prises par les vagues précédentes : il est
+    mis à jour en place, c'est lui qui fait la dédup inter-vagues.
+    """
+    vues = vues if vues is not None else set()
     gardees: list[_Candidate] = []
     for candidate in candidates:
         cle = normalize_for_match(candidate.texte) or ""
@@ -756,7 +788,10 @@ def _dedup_candidates(candidates: list[_Candidate]) -> list[_Candidate]:
 
 
 def _plafonne_par_famille(
-    candidates: list[_Candidate], plafond: int, rng: random.Random
+    candidates: list[_Candidate],
+    plafond: int,
+    rng: random.Random,
+    familles: tuple[str, ...],
 ) -> list[_Candidate]:
     """R2 — au plus `plafond` entrées par famille, tirage reproductible.
 
@@ -767,10 +802,68 @@ def _plafonne_par_famille(
     for candidate in candidates:
         par_famille.setdefault(candidate.famille, []).append(candidate)
     gardees: list[_Candidate] = []
-    for famille in _ORDRE_FAMILLES:
+    for famille in familles:
         lot = par_famille.get(famille, [])
         gardees.extend(rng.sample(lot, plafond) if len(lot) > plafond else lot)
     return gardees
+
+
+def _tri_par_code(candidate: _Candidate) -> tuple[str, str]:
+    return (candidate.code, normalize_for_match(candidate.texte) or "")
+
+
+def vivier_formulations(
+    sub: pl.DataFrame,
+    chapitre: str | None,
+    blocs: list[str],
+    outils: PolitiqueFiches,
+    *,
+    tri_par_code: bool = False,
+) -> list[list[_Candidate]]:
+    """Le vivier rendu, vague par vague, AVANT tout plafond.
+
+    Une liste par vague, dans l'ordre de priorité ; la dédup tolérante
+    est faite dans la vague et entre vagues (la plus prioritaire gagne).
+    C'est la sélection que partagent les fiches (qui plafonnent ensuite)
+    et `formulations.csv` (qui ne plafonne pas).
+
+    `tri_par_code` : fiches catégories — le plus petit code gagne la
+    dédup au sein d'une vague, comportement historique conservé.
+    """
+    vues: set[str] = set()
+    vagues: list[list[_Candidate]] = []
+    for familles in outils.policy.vagues:
+        candidates = _candidates_formulations(sub, chapitre, blocs, outils, familles)
+        if tri_par_code:
+            candidates.sort(key=_tri_par_code)
+        vagues.append(_dedup_candidates(candidates, vues))
+    return vagues
+
+
+def _compose_vagues(
+    vivier: list[list[_Candidate]],
+    outils: PolitiqueFiches,
+    plafond: int,
+    rng: random.Random,
+) -> list[_Candidate]:
+    """Compose la section : vague 1 plafonnée, compléments si besoin.
+
+    La première vague applique R2 tel quel (au plus `plafond` par
+    famille). Une vague suivante n'est appelée que si la fiche est
+    encore **sous** `plafond`, et ne fournit que le complément jusqu'à ce
+    plafond — R2 par famille d'abord, tirage reproductible ensuite.
+    """
+    retenues: list[_Candidate] = []
+    for rang, (familles, candidates) in enumerate(zip(outils.policy.vagues, vivier, strict=True)):
+        if rang > 0 and len(retenues) >= plafond:
+            break
+        lot = _plafonne_par_famille(candidates, plafond, rng, familles)
+        if rang > 0:
+            reste = plafond - len(retenues)
+            if len(lot) > reste:
+                lot = rng.sample(lot, reste)
+        retenues.extend(lot)
+    return retenues
 
 
 def _section_formulations(
@@ -779,16 +872,15 @@ def _section_formulations(
     rng: random.Random,
     outils: PolitiqueFiches,
 ) -> str | None:
-    """Formulations d'une fiche feuille — R1, R3, dédup, R2."""
+    """Formulations d'une fiche feuille — vagues, R1, R3, dédup, R2."""
     csv = _eager(ctx.flat)
     sub = csv.filter(pl.col("code") == code)
     if sub.is_empty():
         return None
 
     chapitre, blocs = outils.hierarchie_de(code)
-    candidates = _candidates_formulations(sub, chapitre, blocs, outils)
-    candidates = _dedup_candidates(candidates)
-    candidates = _plafonne_par_famille(candidates, outils.policy.plafond_famille_feuilles, rng)
+    vivier = vivier_formulations(sub, chapitre, blocs, outils)
+    candidates = _compose_vagues(vivier, outils, outils.policy.plafond_famille_feuilles, rng)
     if not candidates:
         return None
 
@@ -1573,8 +1665,8 @@ def _category_section_formulations(
 ) -> str | None:
     """Formulations agrégées d'une fiche catégorie.
 
-    Même chaîne que les feuilles — R1, R3, dédup, R2 — avec **deux
-    différences** :
+    Même chaîne que les feuilles — vagues, R1, R3, dédup, R2 — avec
+    **deux différences** :
 
     - le plafond par famille vaut 20 et non 10. Les viviers ne sont pas
       comparables : une fiche feuille tire d'un seul code, une catégorie
@@ -1601,12 +1693,10 @@ def _category_section_formulations(
         # une de ses feuilles, qui partage sa plage.
         chapitre, blocs = outils.hierarchie_de(leaves[0])
 
-    candidates = _candidates_formulations(sub, chapitre, blocs, outils)
     # Tri par (code, texte_norm) avant dédup : le plus petit code gagne,
     # comportement historique conservé.
-    candidates.sort(key=lambda c: (c.code, normalize_for_match(c.texte) or ""))
-    candidates = _dedup_candidates(candidates)
-    candidates = _plafonne_par_famille(candidates, outils.policy.plafond_famille_categories, rng)
+    vivier = vivier_formulations(sub, chapitre, blocs, outils, tri_par_code=True)
+    candidates = _compose_vagues(vivier, outils, outils.policy.plafond_famille_categories, rng)
     if not candidates:
         return None
     if len(candidates) > outils.policy.plafond_global_categories:

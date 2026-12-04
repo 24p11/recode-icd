@@ -6,6 +6,7 @@ from typing import Annotated
 import polars as pl
 import typer
 
+from recode_icd import accents as accents_mod
 from recode_icd import lexicons, merge, merge_external, propagation
 from recode_icd import policy as policy_mod
 from recode_icd.exporters import flat_csv
@@ -392,6 +393,29 @@ def build_external(
             ),
         ),
     ] = Path("data/CIM_CEPIDC_2015/CepiDc_Dictionnaire2015.csv"),
+    synonymes_csv: Annotated[
+        Path,
+        typer.Option(
+            "--synonymes-csv",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            help=(
+                "Fichier « synonymes vérifiés » (sous-sources aac, thesam, "
+                "mistral, cepidc ; gold ignoré). Committé : son absence est une erreur."
+            ),
+        ),
+    ] = Path("data/synonymes_cim10_102026.csv"),
+    atih_path: Annotated[
+        Path,
+        typer.Option(
+            "--atih",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            help="Kit ATIH (`build atih`) — invariant de chargement des synonymes.",
+        ),
+    ] = Path("referentials/processed/atih_codes.parquet"),
     output_path: Annotated[
         Path,
         typer.Option(
@@ -411,8 +435,9 @@ def build_external(
     ] = Path("reports"),
 ) -> None:
     """Charger ORPHANET + Index CIM-10 + AP-HP (+ CepiDc 2015 si
-    `--cepidc-csv` fourni), dédupliquer contre OFS/ANS et inter-externes,
-    produire le Parquet `external_to_add` + rapports."""
+    `--cepidc-csv` fourni) + les synonymes vérifiés d'octobre 2026,
+    dédupliquer contre OFS/ANS et inter-externes, produire le Parquet
+    `external_to_add` + rapports."""
     effective_cepidc = cepidc_csv if (cepidc_csv and cepidc_csv.is_file()) else None
     if cepidc_csv and not effective_cepidc:
         typer.echo(
@@ -430,6 +455,8 @@ def build_external(
         output_path=output_path,
         reports_dir=reports_dir,
         cepidc_csv=effective_cepidc,
+        synonymes_csv=synonymes_csv,
+        atih_path=atih_path,
     )
     for label, path in paths.items():
         typer.echo(f"Écrit ({label}) : {path}")
@@ -587,12 +614,40 @@ def build_lexicons(
     """Construire les trois lexiques (rections, casse, juxtaposition).
 
     Trois périmètres DIFFÉRENTS, à ne jamais fusionner — cf. le pitfall
-    en tête de `recode_icd.lexicons`.
+    en tête de `recode_icd.lexicons`. Le lexique de restitution des
+    accents a sa propre commande (`build accents`) : autre corpus, autre
+    usage, et le reconstruire ne doit pas toucher à R3.
     """
     csv = pl.read_csv(csv_path, infer_schema_length=200_000)
     paths = lexicons.to_parquet(csv, policy_mod.load_policy(policy_path), output_dir)
     for label, path in paths.items():
         typer.echo(f"Écrit ({label}) : {path}")
+
+
+@build_app.command("accents")
+def build_accents(
+    csv_path: Annotated[
+        Path,
+        typer.Option("--csv", exists=True, dir_okay=False, readable=True),
+    ] = Path("referentials/processed/inclusions_exclusions_synonymes.csv"),
+    config_path: Annotated[
+        Path,
+        typer.Option("--config", exists=True, dir_okay=False, readable=True),
+    ] = accents_mod.DEFAULT_ACCENTS_PATH,
+    output_dir: Annotated[
+        Path,
+        typer.Option("--output-dir", "-o", file_okay=False),
+    ] = Path("referentials/processed"),
+) -> None:
+    """Construire le lexique de restitution des accents.
+
+    Dérivé du corpus accentué du CSV maître (toutes les sources sauf
+    celles à restituer), pour rendre leurs accents aux formulations
+    livrées désaccentuées — cf. `recode_icd.accents`. Déterministe.
+    """
+    csv = pl.read_csv(csv_path, infer_schema_length=200_000)
+    chemin = accents_mod.to_parquet(csv, accents_mod.load_config(config_path), output_dir)
+    typer.echo(f"Écrit (accents) : {chemin}")
 
 
 @build_app.command("guide-mco")

@@ -160,14 +160,24 @@ def test_toute_famille_citee_est_declaree(policy) -> None:  # type: ignore[no-un
     )
 
 
-def test_famille_llm_declaree_sans_libelle(policy) -> None:  # type: ignore[no-untyped-def]
-    """LLM est déclarée mais n'a pas encore de source : c'est voulu.
+def test_famille_llm_a_pour_seule_source_mistral(policy) -> None:  # type: ignore[no-untyped-def]
+    """LLM a reçu sa première source réelle (2026-12-04) : `mistral`.
 
-    Le point d'application du flag doit exister **avant** l'intégration
-    des synonymes Mistral, sinon la garantie arriverait après le besoin.
+    Le point d'application du flag `generation_llm` existait **avant**
+    l'intégration des synonymes Mistral (famille déclarée sans libellé,
+    testée sur une source factice) : la garantie a précédé le besoin.
+    Verrou d'aujourd'hui : `mistral` relève de LLM par son libellé exact,
+    et les trois autres sous-sources SYN2026 de VERIFIE par le préfixe —
+    le libellé exact prime, sinon une génération passerait pour un
+    synonyme relevé et échapperait au flag.
     """
     assert "LLM" in policy.familles
-    assert "LLM" not in set(policy.familles_sources.values())
+    assert [lib for lib, fam in policy.familles_sources.items() if fam == "LLM"] == [
+        "SYN2026 mistral"
+    ]
+    assert policy.famille_de("SYN2026 mistral") == "LLM"
+    for sous_source in ("aac", "thesam", "cepidc"):
+        assert policy.famille_de(f"SYN2026 {sous_source}") == "VERIFIE"
 
 
 def test_prefixe_aphp_capture_les_specialites(policy) -> None:  # type: ignore[no-untyped-def]

@@ -13,7 +13,8 @@ l'archive — jamais modifiés à la main :
 - **`formulations.csv`** — le vivier de recherche par mots-clés :
   formulations RENDUES, c'est-à-dire **après** les filtres de qualité
   (R1 périmètre par chapitre, R3 normalisation de l'Index, registre
-  des formulations archaïques) et **sans** le plafond R2 — le plafond
+  des formulations archaïques, restitution des accents, dédup entre
+  vagues) et **sans** le plafond R2 — le plafond
   contient les fiches ; pour un index de recherche, c'est le rappel qui
   compte (verdict RF 2026-10-18 : deux usages, deux coupes, même
   vivier).
@@ -28,13 +29,11 @@ from __future__ import annotations
 
 import polars as pl
 
-from recode_icd import normalize_index
-from recode_icd._normalize import normalize_for_match
-from recode_icd.cards import PolitiqueFiches
-from recode_icd.registre_formulations import RegistreFormulations
+from recode_icd.cards import PolitiqueFiches, vivier_formulations
 
-#: Familles de la section Formulations dont les lignes du CSV maître
-#: sont des formulations (type synonyme, sources Index / AP-HP / CepiDc).
+#: Les lignes du CSV maître qui sont des formulations : type synonyme,
+#: familles de la section Formulations (synonymes vérifiés, Index,
+#: AP-HP, CepiDc).
 _TYPE_FORMULATION = "synonyme"
 
 
@@ -73,54 +72,33 @@ def construit_formulations_csv(
 ) -> tuple[pl.DataFrame, int]:
     """`formulations.csv` : le vivier rendu, sans plafond R2.
 
-    Reproduit la sélection de `cards._candidates_formulations` (R1 par
-    famille admise, registre des formulations archaïques, R3 pour
-    l'Index, dédup tolérante par code) en CONSERVANT le libellé de
-    source — et s'arrête avant R2. La clé est `code_atih` : les
-    formulations d'un code inconnu du kit (non codable en MCO par
-    définition) sont écartées, leur compte est retourné — jamais au
-    silence.
+    C'est la sélection même des fiches (`cards.vivier_formulations` :
+    vagues, R1 par famille admise, registre des formulations archaïques,
+    restitution des accents, R3 pour l'Index, dédup tolérante par code et
+    entre vagues — la plus prioritaire gagne et donne sa provenance), en
+    CONSERVANT le libellé de source, et arrêtée avant R2. La clé est
+    `code_atih` : les formulations d'un code inconnu du kit (non codable
+    en MCO par définition) sont écartées, leur compte est retourné —
+    jamais au silence.
     """
-    policy = outils.policy
-    config = outils.config_normalisation
-    registre: RegistreFormulations = outils.registre
-
     candidates = flat.filter(pl.col("type") == _TYPE_FORMULATION)
     lignes: list[dict[str, object]] = []
-    for sub in candidates.partition_by("code"):
+    for sub in candidates.partition_by("code", maintain_order=True):
         code = str(sub["code"][0])
         chapitre, blocs = outils.hierarchie_de(code)
-        admises = policy.familles_admises(chapitre, blocs)
-        vues: set[str] = set()
-        for ligne in sub.iter_rows(named=True):
-            texte = ligne["texte"]
-            if not texte:
-                continue
-            source = str(ligne["source"])
-            famille = policy.famille_de(source)
-            if famille not in policy.familles_formulations or famille not in admises:
-                continue
-            if registre.est_ecartee(code, source, texte):
-                continue
-            rendue: str | None = texte
-            if famille == "INDEX" and config.active:
-                rendue = normalize_index.forme_normalisee(texte, outils.lexiques, config)
-                if rendue is None:
-                    continue
-            cle = normalize_for_match(rendue) or ""
-            if cle in vues:
-                continue
-            vues.add(cle)
-            lignes.append({"code": code, "formulation": rendue, "source": source})
+        for vague in vivier_formulations(sub, chapitre, blocs, outils):
+            lignes.extend({"code": code, "formulation": c.texte, "source": c.source} for c in vague)
 
-    brut = pl.DataFrame(lignes)
+    brut = pl.DataFrame(
+        lignes, schema={"code": pl.String, "formulation": pl.String, "source": pl.String}
+    )
     joint = brut.join(atih.select("code", "code_atih"), on="code", how="left")
     hors_kit = joint.filter(pl.col("code_atih").is_null()).height
     final = (
         joint.filter(pl.col("code_atih").is_not_null())
         .select("code_atih", "formulation", "source")
         .with_columns(pl.lit(version_livraison).alias("version_livraison"))
-        .sort("code_atih", "formulation")
+        .sort("code_atih", "formulation", "source")
     )
     return final, hors_kit
 

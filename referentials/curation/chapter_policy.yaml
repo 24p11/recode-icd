@@ -35,10 +35,12 @@ version: 1
 # `familles` est la liste FAISANT AUTORITÉ. Toute famille citée plus bas
 # doit y figurer, et tout libellé de `_SOURCE_CSV_MAP` (exporters/
 # flat_csv.py) doit être rattaché à l'une d'elles — dans les deux sens,
-# vérifié par test. LLM y figure sans libellé associé : aucune source
-# LLM n'existe encore dans le CSV, mais le point d'application du flag
-# `generation_llm` est en place et testé avec une source factice.
-familles: [OFS, ANS, INDEX, APHP, ORPHANET, CEPIDC, LLM]
+# vérifié par test. LLM a reçu sa première source réelle le
+# 2026-12-04 : la sous-source `mistral` du fichier « synonymes vérifiés »
+# (SYN2026). Les trois autres sous-sources non-gold (`aac`, `thesam`,
+# `cepidc`) forment la famille VERIFIE — des formulations relevées, non
+# générées.
+familles: [OFS, ANS, INDEX, APHP, ORPHANET, CEPIDC, LLM, VERIFIE]
 
 familles_sources:
   "CIM-10": OFS
@@ -47,9 +49,14 @@ familles_sources:
   "CIM-10 index": INDEX
   "ORPHANET": ORPHANET
   "CepiDc 2015": CEPIDC
+  # Libellé exact, testé AVANT les préfixes : `mistral` est une
+  # génération LLM, pas un synonyme relevé — il ne doit pas tomber dans
+  # VERIFIE par le préfixe SYN2026 ci-dessous.
+  "SYN2026 mistral": LLM
 
 prefixes_familles:
   "AP-HP": APHP
+  "SYN2026": VERIFIE
 
 # Familles alimentant la section Formulations. OFS et ANS n'y figurent
 # pas : ils alimentent « Périmètre clinique du code » et « À ne pas
@@ -60,13 +67,43 @@ prefixes_familles:
 # biaiseraient le corpus vers des événements à basse fréquence. Un
 # profil de fiche « contrôle qualité », qui les admettrait, est au
 # backlog (docs/backlog/profils_fiches_par_usage.md).
-familles_formulations: [INDEX, APHP, CEPIDC, LLM]
+familles_formulations: [VERIFIE, LLM, INDEX, APHP, CEPIDC]
 
 # Familles dites « externes », visées par le flag `sources_externes`.
-familles_externes: [APHP, ORPHANET, CEPIDC, LLM]
+# VERIFIE en est : les chapitres XIX, XX et XXI ne reçoivent donc aucun
+# synonyme du fichier SYN2026 (ils y restent en base, hors fiches). Les
+# ré-admettre est une ligne de ce fichier — décision RF.
+familles_externes: [APHP, ORPHANET, CEPIDC, LLM, VERIFIE]
 
 # Familles issues d'une génération par LLM, visées par `generation_llm`.
 familles_llm: [LLM]
+
+# ---------------------------------------------------------------------
+# Composition par vagues (chantier « synonymes vérifiés », 2026-12-04)
+# ---------------------------------------------------------------------
+# La section se compose vague après vague, dans l'ordre déclaré :
+#
+#   - vague 1 (prioritaire) : les synonymes vérifiés du fichier SYN2026 ;
+#   - vague 2 (complément)  : le pipeline historique, inchangé (Index
+#     normalisé R3, AP-HP, CepiDc 2015).
+#
+# Chaque vague applique R1, le registre des formulations, R3, la dédup
+# tolérante et le plafond R2 par famille. Une vague de rang ≥ 2 n'est
+# APPELÉE que si les précédentes laissent la fiche sous le plafond
+# (10 feuilles / 20 catégories), et ne fait que COMPLÉTER jusqu'à ce
+# plafond. Dédup inter-vagues tolérante (accents, casse, ponctuation) :
+# la vague la plus prioritaire gagne, sa provenance est celle affichée.
+#
+# L'ordre des familles DANS une vague fixe la priorité de dédup (la
+# première rencontrée gagne) : un synonyme relevé prime sa copie générée.
+#
+# Toute famille de `familles_formulations` doit figurer dans exactement
+# une vague — vérifié au chargement : une famille oubliée ne serait plus
+# jamais rendue, en silence. Restreindre la vague 2 au seul Index est
+# une ligne ici (et retirer APHP et CEPIDC de `familles_formulations`).
+vagues_formulations:
+  - [VERIFIE, LLM]
+  - [INDEX, APHP, CEPIDC]
 
 # ---------------------------------------------------------------------
 # R2 — plafonnement par famille
@@ -151,6 +188,17 @@ blocs:
 # R3 — normalisation des entrées de l'Index CIM-10 vol3
 # ---------------------------------------------------------------------
 # Transformation de RENDU : appliquée à l'assemblage, jamais dans le CSV.
+
+# Familles TENUES HORS du corpus des trois lexiques de R3 (rections,
+# casse, juxtaposition). Les synonymes SYN2026 n'y entrent pas : `aac`
+# et `thesam` sont télégraphiques et désaccentués (même biais que CepiDc
+# sur la juxtaposition, et des formes sans accent dans la casse),
+# `mistral` est généré. R3 a été calibré et relu sur le corpus d'avant ;
+# le laisser dériver avec chaque nouvelle source changerait la
+# normalisation de l'Index sans décision. Vérifié : les trois lexiques
+# sont identiques à l'octet avant et après l'arrivée du fichier.
+familles_hors_lexiques: [VERIFIE, LLM]
+
 normalisation_index:
   active: true
 
