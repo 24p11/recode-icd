@@ -11,10 +11,10 @@
     "zero_ecart_non_arbitre": false,
     "arbre_propre": true
   },
-  "ecarts_non_arbitres": 3780,
+  "ecarts_non_arbitres": 8108,
   "ecarts": {
     "perimetre/manquante": {
-      "total": 3780,
+      "total": 8108,
       "arbitres": 0
     }
   },
@@ -740,5 +740,7 @@
       }
     }
   },
-  "avertissements": []
+  "avertissements": [
+    "rapport RE-PRODUIT le 2026-12-06 par l'outil étendu (contrôle du repli ANS au niveau du code ajouté après coup) : le rapport initial de cette version ne portait que les 3 780 inclusions d'ancêtre manquantes"
+  ]
 }

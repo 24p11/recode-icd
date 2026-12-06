@@ -1,6 +1,6 @@
 # Contrôle des fiches — version 2026-12-06.c7e1ef8
 
-Kit **atih-2025** · commit des intrants `c7e1ef8` (2026-12-06T13:53:45+01:00) · verdict : **ROUGE** (3780 écart(s) non arbitré(s)).
+Kit **atih-2025** · commit des intrants `c7e1ef8` (2026-12-06T13:53:45+01:00) · verdict : **ROUGE** (8108 écart(s) non arbitré(s)).
 
 Produit par `recode-icd controle-fiches` : les fiches RENDUES, lues par l'index, confrontées aux données. Détail ligne à ligne : `controle_fiches_formulations.csv`, `controle_fiches_ecarts.csv`, `controle_fiches_sans_rendu.csv`.
 
@@ -13,6 +13,10 @@ Produit par `recode-icd controle-fiches` : les fiches RENDUES, lues par l'index,
 | zero fiche sans rendu inexpliquee | tenu |
 | zero ecart non arbitre | **VIOLÉ** |
 | arbre propre | tenu |
+
+## Avertissements
+
+- rapport RE-PRODUIT le 2026-12-06 par l'outil étendu (contrôle du repli ANS au niveau du code ajouté après coup) : le rapport initial de cette version ne portait que les 3 780 inclusions d'ancêtre manquantes
 
 ## Chiffres des bibliothèques
 
@@ -192,7 +196,7 @@ Origine inconnue : **0** · origine non admise (R1 ou registre) : **0**.
 
 | Contrôle / sens | Écarts | Arbitrés | Non arbitrés |
 |---|---|---|---|
-| perimetre/manquante | 3780 | 0 | 3780 |
+| perimetre/manquante | 8108 | 0 | 8108 |
 
 ## Delta contre la version précédente
 
@@ -203,4 +207,5 @@ Version précédente : **2026-12-06.b04f3c1**.
 | ecarts.exclusions/en_trop.total | 357 | 0 | -357 |
 | ecarts.exclusions/manquante.total | 39 | 0 | -39 |
 | ecarts.perimetre/en_trop.total | 3072 | 0 | -3072 |
-| ecarts_non_arbitres | 7248 | 3780 | -3468 |
+| ecarts.perimetre/manquante.total | 3780 | 8108 | +4328 |
+| ecarts_non_arbitres | 7248 | 8108 | +860 |
