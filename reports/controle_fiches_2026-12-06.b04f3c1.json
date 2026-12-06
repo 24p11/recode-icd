@@ -1,0 +1,739 @@
+{
+  "version": "2026-12-06.b04f3c1",
+  "hash": "b04f3c1",
+  "kit": "atih-2025",
+  "horodatage_commit": "2026-12-06T12:45:08+01:00",
+  "vert": true,
+  "invariants": {
+    "zero_formulation_d_origine_inconnue": true,
+    "zero_formulation_d_origine_non_admise": true,
+    "zero_fiche_sans_rendu_inexpliquee": true,
+    "zero_ecart_non_arbitre": true,
+    "arbre_propre": true
+  },
+  "ecarts_non_arbitres": 0,
+  "ecarts": {},
+  "bibliotheques": {
+    "generation": {
+      "fiches": 15282,
+      "fiches_absentes_du_disque": 0,
+      "fiches_avec_formulations": 7889,
+      "formulations": 43968,
+      "fiches_avec_verifie_rendu": 5426,
+      "fiches_avec_releve_rendu": 3361,
+      "fiches_sans_verifie_rendu": 9856,
+      "origines_inconnues": 0,
+      "origines_non_admises": 0,
+      "par_etage": {
+        "1-exacte": 29971,
+        "2-index-normalisee": 6904,
+        "3-accents": 7093
+      },
+      "par_famille": {
+        "APHP": 2164,
+        "CEPIDC_2015": 9472,
+        "INDEX": 7385,
+        "SYN2026:aac": 9435,
+        "SYN2026:cepidc": 510,
+        "SYN2026:mistral": 12838,
+        "SYN2026:thesam": 2164
+      },
+      "par_vague": {
+        "1-mistral": 12838,
+        "1-relevés": 12109,
+        "2-historique": 19021
+      },
+      "par_chapitre": {
+        "I": {
+          "fiches": 795,
+          "avec_formulations": 708,
+          "formulations": 4120,
+          "1-relevés": 793,
+          "1-mistral": 1187,
+          "2-historique": 2140,
+          "fiches_sans_verifie_rendu": 352
+        },
+        "II": {
+          "fiches": 784,
+          "avec_formulations": 710,
+          "formulations": 5364,
+          "1-relevés": 1998,
+          "1-mistral": 981,
+          "2-historique": 2385,
+          "fiches_sans_verifie_rendu": 254
+        },
+        "III": {
+          "fiches": 165,
+          "avec_formulations": 157,
+          "formulations": 1112,
+          "1-relevés": 415,
+          "1-mistral": 332,
+          "2-historique": 365,
+          "fiches_sans_verifie_rendu": 29
+        },
+        "IV": {
+          "fiches": 396,
+          "avec_formulations": 349,
+          "formulations": 2341,
+          "1-relevés": 581,
+          "1-mistral": 838,
+          "2-historique": 922,
+          "fiches_sans_verifie_rendu": 124
+        },
+        "V": {
+          "fiches": 1291,
+          "avec_formulations": 409,
+          "formulations": 1873,
+          "1-relevés": 331,
+          "1-mistral": 691,
+          "2-historique": 851,
+          "fiches_sans_verifie_rendu": 972
+        },
+        "VI": {
+          "fiches": 359,
+          "avec_formulations": 329,
+          "formulations": 2258,
+          "1-relevés": 847,
+          "1-mistral": 803,
+          "2-historique": 608,
+          "fiches_sans_verifie_rendu": 63
+        },
+        "VII": {
+          "fiches": 264,
+          "avec_formulations": 240,
+          "formulations": 1439,
+          "1-relevés": 228,
+          "1-mistral": 424,
+          "2-historique": 787,
+          "fiches_sans_verifie_rendu": 96
+        },
+        "VIII": {
+          "fiches": 113,
+          "avec_formulations": 88,
+          "formulations": 415,
+          "1-relevés": 96,
+          "1-mistral": 162,
+          "2-historique": 157,
+          "fiches_sans_verifie_rendu": 50
+        },
+        "IX": {
+          "fiches": 422,
+          "avec_formulations": 363,
+          "formulations": 2810,
+          "1-relevés": 1188,
+          "1-mistral": 906,
+          "2-historique": 716,
+          "fiches_sans_verifie_rendu": 107
+        },
+        "X": {
+          "fiches": 252,
+          "avec_formulations": 232,
+          "formulations": 1814,
+          "1-relevés": 623,
+          "1-mistral": 587,
+          "2-historique": 604,
+          "fiches_sans_verifie_rendu": 62
+        },
+        "XI": {
+          "fiches": 454,
+          "avec_formulations": 413,
+          "formulations": 2961,
+          "1-relevés": 1129,
+          "1-mistral": 1006,
+          "2-historique": 826,
+          "fiches_sans_verifie_rendu": 116
+        },
+        "XII": {
+          "fiches": 343,
+          "avec_formulations": 307,
+          "formulations": 1751,
+          "1-relevés": 359,
+          "1-mistral": 540,
+          "2-historique": 852,
+          "fiches_sans_verifie_rendu": 150
+        },
+        "XIII": {
+          "fiches": 3714,
+          "avec_formulations": 1300,
+          "formulations": 4616,
+          "1-relevés": 960,
+          "1-mistral": 2067,
+          "2-historique": 1589,
+          "fiches_sans_verifie_rendu": 2750
+        },
+        "XIV": {
+          "fiches": 451,
+          "avec_formulations": 388,
+          "formulations": 2324,
+          "1-relevés": 508,
+          "1-mistral": 821,
+          "2-historique": 995,
+          "fiches_sans_verifie_rendu": 152
+        },
+        "XV": {
+          "fiches": 469,
+          "avec_formulations": 283,
+          "formulations": 1077,
+          "1-relevés": 133,
+          "1-mistral": 400,
+          "2-historique": 544,
+          "fiches_sans_verifie_rendu": 291
+        },
+        "XVI": {
+          "fiches": 349,
+          "avec_formulations": 264,
+          "formulations": 1474,
+          "1-relevés": 388,
+          "1-mistral": 249,
+          "2-historique": 837,
+          "fiches_sans_verifie_rendu": 191
+        },
+        "XVII": {
+          "fiches": 620,
+          "avec_formulations": 573,
+          "formulations": 3328,
+          "1-relevés": 868,
+          "1-mistral": 756,
+          "2-historique": 1704,
+          "fiches_sans_verifie_rendu": 208
+        },
+        "XVIII": {
+          "fiches": 352,
+          "avec_formulations": 263,
+          "formulations": 1667,
+          "1-relevés": 656,
+          "1-mistral": 0,
+          "2-historique": 1011,
+          "fiches_sans_verifie_rendu": 221
+        },
+        "XIX": {
+          "fiches": 1485,
+          "avec_formulations": 279,
+          "formulations": 740,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 740,
+          "fiches_sans_verifie_rendu": 1485
+        },
+        "XX": {
+          "fiches": 1397,
+          "avec_formulations": 0,
+          "formulations": 0,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 0,
+          "fiches_sans_verifie_rendu": 1397
+        },
+        "XXI": {
+          "fiches": 748,
+          "avec_formulations": 211,
+          "formulations": 382,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 382,
+          "fiches_sans_verifie_rendu": 748
+        },
+        "XXII": {
+          "fiches": 59,
+          "avec_formulations": 23,
+          "formulations": 102,
+          "1-relevés": 8,
+          "1-mistral": 88,
+          "2-historique": 6,
+          "fiches_sans_verifie_rendu": 38
+        }
+      }
+    },
+    "controle": {
+      "fiches": 16994,
+      "fiches_absentes_du_disque": 0,
+      "fiches_avec_formulations": 7896,
+      "formulations": 44007,
+      "fiches_avec_verifie_rendu": 5426,
+      "fiches_avec_releve_rendu": 3361,
+      "fiches_sans_verifie_rendu": 11568,
+      "origines_inconnues": 0,
+      "origines_non_admises": 0,
+      "par_etage": {
+        "1-exacte": 30008,
+        "2-index-normalisee": 6906,
+        "3-accents": 7093
+      },
+      "par_famille": {
+        "APHP": 2168,
+        "CEPIDC_2015": 9505,
+        "INDEX": 7387,
+        "SYN2026:aac": 9435,
+        "SYN2026:cepidc": 510,
+        "SYN2026:mistral": 12838,
+        "SYN2026:thesam": 2164
+      },
+      "par_vague": {
+        "1-mistral": 12838,
+        "1-relevés": 12109,
+        "2-historique": 19060
+      },
+      "par_chapitre": {
+        "I": {
+          "fiches": 795,
+          "avec_formulations": 708,
+          "formulations": 4120,
+          "1-relevés": 793,
+          "1-mistral": 1187,
+          "2-historique": 2140,
+          "fiches_sans_verifie_rendu": 352
+        },
+        "II": {
+          "fiches": 786,
+          "avec_formulations": 712,
+          "formulations": 5384,
+          "1-relevés": 1998,
+          "1-mistral": 981,
+          "2-historique": 2405,
+          "fiches_sans_verifie_rendu": 256
+        },
+        "III": {
+          "fiches": 165,
+          "avec_formulations": 157,
+          "formulations": 1112,
+          "1-relevés": 415,
+          "1-mistral": 332,
+          "2-historique": 365,
+          "fiches_sans_verifie_rendu": 29
+        },
+        "IV": {
+          "fiches": 396,
+          "avec_formulations": 349,
+          "formulations": 2341,
+          "1-relevés": 581,
+          "1-mistral": 838,
+          "2-historique": 922,
+          "fiches_sans_verifie_rendu": 124
+        },
+        "V": {
+          "fiches": 1291,
+          "avec_formulations": 409,
+          "formulations": 1873,
+          "1-relevés": 331,
+          "1-mistral": 691,
+          "2-historique": 851,
+          "fiches_sans_verifie_rendu": 972
+        },
+        "VI": {
+          "fiches": 359,
+          "avec_formulations": 329,
+          "formulations": 2258,
+          "1-relevés": 847,
+          "1-mistral": 803,
+          "2-historique": 608,
+          "fiches_sans_verifie_rendu": 63
+        },
+        "VII": {
+          "fiches": 264,
+          "avec_formulations": 240,
+          "formulations": 1439,
+          "1-relevés": 228,
+          "1-mistral": 424,
+          "2-historique": 787,
+          "fiches_sans_verifie_rendu": 96
+        },
+        "VIII": {
+          "fiches": 113,
+          "avec_formulations": 88,
+          "formulations": 415,
+          "1-relevés": 96,
+          "1-mistral": 162,
+          "2-historique": 157,
+          "fiches_sans_verifie_rendu": 50
+        },
+        "IX": {
+          "fiches": 426,
+          "avec_formulations": 363,
+          "formulations": 2810,
+          "1-relevés": 1188,
+          "1-mistral": 906,
+          "2-historique": 716,
+          "fiches_sans_verifie_rendu": 111
+        },
+        "X": {
+          "fiches": 253,
+          "avec_formulations": 232,
+          "formulations": 1814,
+          "1-relevés": 623,
+          "1-mistral": 587,
+          "2-historique": 604,
+          "fiches_sans_verifie_rendu": 63
+        },
+        "XI": {
+          "fiches": 454,
+          "avec_formulations": 413,
+          "formulations": 2961,
+          "1-relevés": 1129,
+          "1-mistral": 1006,
+          "2-historique": 826,
+          "fiches_sans_verifie_rendu": 116
+        },
+        "XII": {
+          "fiches": 343,
+          "avec_formulations": 307,
+          "formulations": 1751,
+          "1-relevés": 359,
+          "1-mistral": 540,
+          "2-historique": 852,
+          "fiches_sans_verifie_rendu": 150
+        },
+        "XIII": {
+          "fiches": 5405,
+          "avec_formulations": 1302,
+          "formulations": 4628,
+          "1-relevés": 960,
+          "1-mistral": 2067,
+          "2-historique": 1601,
+          "fiches_sans_verifie_rendu": 4441
+        },
+        "XIV": {
+          "fiches": 452,
+          "avec_formulations": 389,
+          "formulations": 2325,
+          "1-relevés": 508,
+          "1-mistral": 821,
+          "2-historique": 996,
+          "fiches_sans_verifie_rendu": 153
+        },
+        "XV": {
+          "fiches": 470,
+          "avec_formulations": 284,
+          "formulations": 1082,
+          "1-relevés": 133,
+          "1-mistral": 400,
+          "2-historique": 549,
+          "fiches_sans_verifie_rendu": 292
+        },
+        "XVI": {
+          "fiches": 349,
+          "avec_formulations": 264,
+          "formulations": 1474,
+          "1-relevés": 388,
+          "1-mistral": 249,
+          "2-historique": 837,
+          "fiches_sans_verifie_rendu": 191
+        },
+        "XVII": {
+          "fiches": 620,
+          "avec_formulations": 573,
+          "formulations": 3328,
+          "1-relevés": 868,
+          "1-mistral": 756,
+          "2-historique": 1704,
+          "fiches_sans_verifie_rendu": 208
+        },
+        "XVIII": {
+          "fiches": 353,
+          "avec_formulations": 264,
+          "formulations": 1668,
+          "1-relevés": 656,
+          "1-mistral": 0,
+          "2-historique": 1012,
+          "fiches_sans_verifie_rendu": 222
+        },
+        "XIX": {
+          "fiches": 1487,
+          "avec_formulations": 279,
+          "formulations": 740,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 740,
+          "fiches_sans_verifie_rendu": 1487
+        },
+        "XX": {
+          "fiches": 1397,
+          "avec_formulations": 0,
+          "formulations": 0,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 0,
+          "fiches_sans_verifie_rendu": 1397
+        },
+        "XXI": {
+          "fiches": 757,
+          "avec_formulations": 211,
+          "formulations": 382,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 382,
+          "fiches_sans_verifie_rendu": 757
+        },
+        "XXII": {
+          "fiches": 59,
+          "avec_formulations": 23,
+          "formulations": 102,
+          "1-relevés": 8,
+          "1-mistral": 88,
+          "2-historique": 6,
+          "fiches_sans_verifie_rendu": 38
+        }
+      }
+    },
+    "categories": {
+      "fiches": 2097,
+      "fiches_absentes_du_disque": 0,
+      "fiches_avec_formulations": 1514,
+      "formulations": 23702,
+      "fiches_avec_verifie_rendu": 1213,
+      "fiches_avec_releve_rendu": 1037,
+      "fiches_sans_verifie_rendu": 884,
+      "origines_inconnues": 0,
+      "origines_non_admises": 0,
+      "par_etage": {
+        "1-exacte": 15874,
+        "2-index-normalisee": 3606,
+        "3-accents": 4222
+      },
+      "par_famille": {
+        "APHP": 935,
+        "CEPIDC_2015": 3627,
+        "INDEX": 3831,
+        "SYN2026:aac": 5546,
+        "SYN2026:cepidc": 399,
+        "SYN2026:mistral": 7923,
+        "SYN2026:thesam": 1441
+      },
+      "par_vague": {
+        "1-mistral": 7923,
+        "1-relevés": 7386,
+        "2-historique": 8393
+      },
+      "par_chapitre": {
+        "I": {
+          "fiches": 173,
+          "avec_formulations": 167,
+          "formulations": 2524,
+          "1-relevés": 492,
+          "1-mistral": 836,
+          "2-historique": 1196,
+          "fiches_sans_verifie_rendu": 39
+        },
+        "II": {
+          "fiches": 140,
+          "avec_formulations": 136,
+          "formulations": 2596,
+          "1-relevés": 1162,
+          "1-mistral": 701,
+          "2-historique": 733,
+          "fiches_sans_verifie_rendu": 7
+        },
+        "III": {
+          "fiches": 34,
+          "avec_formulations": 33,
+          "formulations": 598,
+          "1-relevés": 250,
+          "1-mistral": 234,
+          "2-historique": 114,
+          "fiches_sans_verifie_rendu": 1
+        },
+        "IV": {
+          "fiches": 75,
+          "avec_formulations": 72,
+          "formulations": 1129,
+          "1-relevés": 362,
+          "1-mistral": 471,
+          "2-historique": 296,
+          "fiches_sans_verifie_rendu": 14
+        },
+        "V": {
+          "fiches": 86,
+          "avec_formulations": 74,
+          "formulations": 1136,
+          "1-relevés": 261,
+          "1-mistral": 414,
+          "2-historique": 461,
+          "fiches_sans_verifie_rendu": 25
+        },
+        "VI": {
+          "fiches": 68,
+          "avec_formulations": 66,
+          "formulations": 1131,
+          "1-relevés": 472,
+          "1-mistral": 480,
+          "2-historique": 179,
+          "fiches_sans_verifie_rendu": 5
+        },
+        "VII": {
+          "fiches": 47,
+          "avec_formulations": 45,
+          "formulations": 752,
+          "1-relevés": 162,
+          "1-mistral": 340,
+          "2-historique": 250,
+          "fiches_sans_verifie_rendu": 4
+        },
+        "VIII": {
+          "fiches": 24,
+          "avec_formulations": 20,
+          "formulations": 288,
+          "1-relevés": 75,
+          "1-mistral": 131,
+          "2-historique": 82,
+          "fiches_sans_verifie_rendu": 6
+        },
+        "IX": {
+          "fiches": 77,
+          "avec_formulations": 75,
+          "formulations": 1338,
+          "1-relevés": 621,
+          "1-mistral": 537,
+          "2-historique": 180,
+          "fiches_sans_verifie_rendu": 6
+        },
+        "X": {
+          "fiches": 65,
+          "avec_formulations": 64,
+          "formulations": 1183,
+          "1-relevés": 380,
+          "1-mistral": 387,
+          "2-historique": 416,
+          "fiches_sans_verifie_rendu": 6
+        },
+        "XI": {
+          "fiches": 73,
+          "avec_formulations": 72,
+          "formulations": 1312,
+          "1-relevés": 503,
+          "1-mistral": 569,
+          "2-historique": 240,
+          "fiches_sans_verifie_rendu": 4
+        },
+        "XII": {
+          "fiches": 73,
+          "avec_formulations": 69,
+          "formulations": 1121,
+          "1-relevés": 227,
+          "1-mistral": 434,
+          "2-historique": 460,
+          "fiches_sans_verifie_rendu": 10
+        },
+        "XIII": {
+          "fiches": 82,
+          "avec_formulations": 79,
+          "formulations": 1436,
+          "1-relevés": 514,
+          "1-mistral": 619,
+          "2-historique": 303,
+          "fiches_sans_verifie_rendu": 9
+        },
+        "XIV": {
+          "fiches": 82,
+          "avec_formulations": 82,
+          "formulations": 1350,
+          "1-relevés": 387,
+          "1-mistral": 571,
+          "2-historique": 392,
+          "fiches_sans_verifie_rendu": 8
+        },
+        "XV": {
+          "fiches": 81,
+          "avec_formulations": 71,
+          "formulations": 900,
+          "1-relevés": 118,
+          "1-mistral": 354,
+          "2-historique": 428,
+          "fiches_sans_verifie_rendu": 23
+        },
+        "XVI": {
+          "fiches": 59,
+          "avec_formulations": 57,
+          "formulations": 853,
+          "1-relevés": 278,
+          "1-mistral": 206,
+          "2-historique": 369,
+          "fiches_sans_verifie_rendu": 11
+        },
+        "XVII": {
+          "fiches": 87,
+          "avec_formulations": 87,
+          "formulations": 1623,
+          "1-relevés": 566,
+          "1-mistral": 574,
+          "2-historique": 483,
+          "fiches_sans_verifie_rendu": 3
+        },
+        "XVIII": {
+          "fiches": 92,
+          "avec_formulations": 85,
+          "formulations": 1299,
+          "1-relevés": 549,
+          "1-mistral": 0,
+          "2-historique": 750,
+          "fiches_sans_verifie_rendu": 32
+        },
+        "XIX": {
+          "fiches": 198,
+          "avec_formulations": 92,
+          "formulations": 681,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 681,
+          "fiches_sans_verifie_rendu": 198
+        },
+        "XX": {
+          "fiches": 380,
+          "avec_formulations": 0,
+          "formulations": 0,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 0,
+          "fiches_sans_verifie_rendu": 380
+        },
+        "XXI": {
+          "fiches": 87,
+          "avec_formulations": 59,
+          "formulations": 374,
+          "1-relevés": 0,
+          "1-mistral": 0,
+          "2-historique": 374,
+          "fiches_sans_verifie_rendu": 87
+        },
+        "XXII": {
+          "fiches": 14,
+          "avec_formulations": 9,
+          "formulations": 78,
+          "1-relevés": 7,
+          "1-mistral": 65,
+          "2-historique": 6,
+          "fiches_sans_verifie_rendu": 6
+        }
+      }
+    }
+  },
+  "fiches_sans_rendu_verifie_malgre_csv": {
+    "generation": {
+      "registre des formulations écartées": {
+        "avec_section": 0,
+        "sans_section": 1
+      },
+      "R1 — génération LLM interdite sur la plage": {
+        "avec_section": 49,
+        "sans_section": 20
+      },
+      "R1 — sources externes exclues de la plage": {
+        "avec_section": 321,
+        "sans_section": 713
+      }
+    },
+    "controle": {
+      "registre des formulations écartées": {
+        "avec_section": 0,
+        "sans_section": 1
+      },
+      "R1 — génération LLM interdite sur la plage": {
+        "avec_section": 49,
+        "sans_section": 20
+      },
+      "R1 — sources externes exclues de la plage": {
+        "avec_section": 321,
+        "sans_section": 713
+      }
+    }
+  },
+  "avertissements": []
+}
