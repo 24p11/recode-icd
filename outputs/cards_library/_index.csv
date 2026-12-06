@@ -1794,20 +1794,20 @@ E10.6,IV,IV/E10.6.md,"Diabète sucré de type 1 - "" Avec autres complications p
 E10.7,IV,IV/E10.7.md,"Diabète sucré de type 1 - "" Avec complications multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1956
 E10.8,IV,IV/E10.8.md,"Diabète sucré de type 1 - "" Avec complications non précisées """,true,false,true,false,true,false,false,true,1,interdit_dp_dr,OWL_ANS,emissible,2452
 E10.9,IV,IV/E10.9.md,"Diabète sucré de type 1 - "" Sans complication """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1733
-E11.00,IV,IV/E11.00.md,"Diabète sucré de type 2 - ""Avec coma"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2910
-E11.08,IV,IV/E11.08.md,"Diabète sucré de type 2 - ""Avec coma"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2223
-E11.10,IV,IV/E11.10.md,"Diabète sucré de type 2 - ""Avec acidocétose"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3006
-E11.18,IV,IV/E11.18.md,"Diabète sucré de type 2 - ""Avec acidocétose"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2217
-E11.20,IV,IV/E11.20.md,"Diabète sucré de type 2 - ""Avec complications rénales"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2929
-E11.28,IV,IV/E11.28.md,"Diabète sucré de type 2 - ""Avec complications rénales"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2250
-E11.30,IV,IV/E11.30.md,"Diabète sucré de type 2 - ""Avec complications oculaires"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2969
-E11.38,IV,IV/E11.38.md,"Diabète sucré de type 2 - ""Avec complications oculaires"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2242
-E11.40,IV,IV/E11.40.md,"Diabète sucré de type 2 - ""Avec complications neurologiques"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,3000
-E11.48,IV,IV/E11.48.md,"Diabète sucré de type 2 - ""Avec complications neurologiques"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2440
-E11.50,IV,IV/E11.50.md,"Diabète sucré de type 2 - ""Avec complications vasculaires périphériques"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2920
-E11.58,IV,IV/E11.58.md,"Diabète sucré de type 2 - ""Avec complications vasculaires périphériques"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2241
-E11.60,IV,IV/E11.60.md,"Diabète sucré de type 2 - ""Avec autres complications précisées"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2972
-E11.68,IV,IV/E11.68.md,"Diabète sucré de type 2 - ""Avec autres complications précisées"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2279
+E11.00,IV,IV/E11.00.md,"Diabète sucré de type 2 - ""Avec coma"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2953
+E11.08,IV,IV/E11.08.md,"Diabète sucré de type 2 - ""Avec coma"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2266
+E11.10,IV,IV/E11.10.md,"Diabète sucré de type 2 - ""Avec acidocétose"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3049
+E11.18,IV,IV/E11.18.md,"Diabète sucré de type 2 - ""Avec acidocétose"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2260
+E11.20,IV,IV/E11.20.md,"Diabète sucré de type 2 - ""Avec complications rénales"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2972
+E11.28,IV,IV/E11.28.md,"Diabète sucré de type 2 - ""Avec complications rénales"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2293
+E11.30,IV,IV/E11.30.md,"Diabète sucré de type 2 - ""Avec complications oculaires"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3012
+E11.38,IV,IV/E11.38.md,"Diabète sucré de type 2 - ""Avec complications oculaires"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2285
+E11.40,IV,IV/E11.40.md,"Diabète sucré de type 2 - ""Avec complications neurologiques"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,3043
+E11.48,IV,IV/E11.48.md,"Diabète sucré de type 2 - ""Avec complications neurologiques"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2483
+E11.50,IV,IV/E11.50.md,"Diabète sucré de type 2 - ""Avec complications vasculaires périphériques"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2963
+E11.58,IV,IV/E11.58.md,"Diabète sucré de type 2 - ""Avec complications vasculaires périphériques"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2284
+E11.60,IV,IV/E11.60.md,"Diabète sucré de type 2 - ""Avec autres complications précisées"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3015
+E11.68,IV,IV/E11.68.md,"Diabète sucré de type 2 - ""Avec autres complications précisées"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2322
 E11.70,IV,IV/E11.70.md,"Diabète sucré de type 2 - ""Avec complications multiples"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2885
 E11.78,IV,IV/E11.78.md,"Diabète sucré de type 2 - ""Avec complications multiples"" - ""diabète sucré de type 2 non insulinotraité ou sans précision""",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2215
 E11.80,IV,IV/E11.80.md,"Diabète sucré de type 2 - ""Avec complications non précisées"" - ""diabète sucré de type 2 insulinotraité""",true,false,true,true,true,false,false,true,1,interdit_dp_dr,OWL_ANS,emissible,2969
@@ -2245,26 +2245,26 @@ F01.040,V,V/F01.040.md,"Démence vasculaire à début aigu - ""avec d’autres s
 F01.041,V,V/F01.041.md,"Démence vasculaire à début aigu - ""avec d’autres symptômes, mixtes"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2760
 F01.042,V,V/F01.042.md,"Démence vasculaire à début aigu - ""avec d’autres symptômes, mixtes"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2759
 F01.1,V,V/F01.1.md,Démence vasculaire par infarctus multiples,true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2990
-F01.10,V,V/F01.10.md,"Démence vasculaire par infarctus multiples - "" sans symptôme supplémentaire """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2546
-F01.100,V,V/F01.100.md,"Démence vasculaire par infarctus multiples - ""sans symptôme supplémentaire"" - ""légère""",true,false,true,true,true,false,true,true,0,codable,OWL_ANS,emissible,2953
-F01.101,V,V/F01.101.md,"Démence vasculaire par infarctus multiples - ""sans symptôme supplémentaire"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2805
-F01.102,V,V/F01.102.md,"Démence vasculaire par infarctus multiples - ""sans symptôme supplémentaire"" - ""sévère""",true,false,true,true,true,false,true,true,0,codable,OWL_ANS,emissible,2901
-F01.11,V,V/F01.11.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, essentiellement délirants """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2568
-F01.110,V,V/F01.110.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement délirants"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2826
-F01.111,V,V/F01.111.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement délirants"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2827
-F01.112,V,V/F01.112.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement délirants"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2826
-F01.12,V,V/F01.12.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, essentiellement hallucinatoires """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2574
-F01.120,V,V/F01.120.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement hallucinatoires"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2832
-F01.121,V,V/F01.121.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement hallucinatoires"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2833
-F01.122,V,V/F01.122.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement hallucinatoires"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2832
-F01.13,V,V/F01.13.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, essentiellement dépressifs """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2569
-F01.130,V,V/F01.130.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement dépressifs"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2827
-F01.131,V,V/F01.131.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement dépressifs"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2828
-F01.132,V,V/F01.132.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement dépressifs"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2827
-F01.14,V,V/F01.14.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, mixtes """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2549
-F01.140,V,V/F01.140.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, mixtes"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2807
-F01.141,V,V/F01.141.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, mixtes"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2808
-F01.142,V,V/F01.142.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, mixtes"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2807
+F01.10,V,V/F01.10.md,"Démence vasculaire par infarctus multiples - "" sans symptôme supplémentaire """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2589
+F01.100,V,V/F01.100.md,"Démence vasculaire par infarctus multiples - ""sans symptôme supplémentaire"" - ""légère""",true,false,true,true,true,false,true,true,0,codable,OWL_ANS,emissible,2996
+F01.101,V,V/F01.101.md,"Démence vasculaire par infarctus multiples - ""sans symptôme supplémentaire"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2848
+F01.102,V,V/F01.102.md,"Démence vasculaire par infarctus multiples - ""sans symptôme supplémentaire"" - ""sévère""",true,false,true,true,true,false,true,true,0,codable,OWL_ANS,emissible,2944
+F01.11,V,V/F01.11.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, essentiellement délirants """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2611
+F01.110,V,V/F01.110.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement délirants"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2869
+F01.111,V,V/F01.111.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement délirants"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2870
+F01.112,V,V/F01.112.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement délirants"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2869
+F01.12,V,V/F01.12.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, essentiellement hallucinatoires """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2617
+F01.120,V,V/F01.120.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement hallucinatoires"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2875
+F01.121,V,V/F01.121.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement hallucinatoires"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2876
+F01.122,V,V/F01.122.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement hallucinatoires"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2875
+F01.13,V,V/F01.13.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, essentiellement dépressifs """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2612
+F01.130,V,V/F01.130.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement dépressifs"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2870
+F01.131,V,V/F01.131.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement dépressifs"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2871
+F01.132,V,V/F01.132.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, essentiellement dépressifs"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2870
+F01.14,V,V/F01.14.md,"Démence vasculaire par infarctus multiples - "" avec d’autres symptômes, mixtes """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2592
+F01.140,V,V/F01.140.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, mixtes"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2850
+F01.141,V,V/F01.141.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, mixtes"" - ""moyenne""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2851
+F01.142,V,V/F01.142.md,"Démence vasculaire par infarctus multiples - ""avec d’autres symptômes, mixtes"" - ""sévère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2850
 F01.2,V,V/F01.2.md,Démence vasculaire souscorticale,true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,3088
 F01.20,V,V/F01.20.md,"Démence vasculaire souscorticale - "" sans symptôme supplémentaire """,true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2499
 F01.200,V,V/F01.200.md,"Démence vasculaire souscorticale - ""sans symptôme supplémentaire"" - ""légère""",true,false,true,true,false,false,true,true,0,codable,OWL_ANS,emissible,2757
@@ -3117,8 +3117,8 @@ F29,V,V/F29.md,"Psychose non organique, sans précision",true,false,true,false,t
 F30.0,V,V/F30.0.md,Hypomanie,true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2340
 F30.1,V,V/F30.1.md,Manie sans symptômes psychotiques,true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2163
 F30.2,V,V/F30.2.md,Manie avec symptômes psychotiques,true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2115
-F30.20,V,V/F30.20.md,Manie avec symptômes psychotiques congruents à l’humeur,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1543
-F30.21,V,V/F30.21.md,Manie avec symptômes psychotiques non congruents à l’humeur,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1454
+F30.20,V,V/F30.20.md,Manie avec symptômes psychotiques congruents à l’humeur,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1586
+F30.21,V,V/F30.21.md,Manie avec symptômes psychotiques non congruents à l’humeur,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1497
 F30.8,V,V/F30.8.md,Autres épisodes maniaques,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1845
 F30.9,V,V/F30.9.md,"Épisode maniaque, sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1663
 F31.0,V,V/F31.0.md,"Trouble affectif bipolaire, épisode actuel hypomaniaque",true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2038
@@ -3145,8 +3145,8 @@ F32.10,V,V/F32.10.md,"Épisode dépressif moyen, sans syndrome somatique",true,f
 F32.11,V,V/F32.11.md,"Épisode dépressif moyen, avec syndrome somatique",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2040
 F32.2,V,V/F32.2.md,Épisode dépressif sévère sans symptômes psychotiques,true,false,true,true,true,false,true,true,0,codable,OWL_ANS,emissible,2888
 F32.3,V,V/F32.3.md,Épisode dépressif sévère avec symptômes psychotiques,true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2899
-F32.30,V,V/F32.30.md,"Épisode dépressif sévère, avec symptômes psychotiques congruents à l’humeur",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2413
-F32.31,V,V/F32.31.md,"Épisode dépressif sévère, avec symptômes psychotiques non congruents à l’humeur",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2241
+F32.30,V,V/F32.30.md,"Épisode dépressif sévère, avec symptômes psychotiques congruents à l’humeur",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2456
+F32.31,V,V/F32.31.md,"Épisode dépressif sévère, avec symptômes psychotiques non congruents à l’humeur",true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2284
 F32.8,V,V/F32.8.md,Autres épisodes dépressifs,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2568
 F32.9,V,V/F32.9.md,"Épisode dépressif, sans précision",true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2341
 F33.0,V,V/F33.0.md,"Trouble dépressif récurrent, épisode actuel léger",true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,1980
@@ -3157,8 +3157,8 @@ F33.10,V,V/F33.10.md,"Trouble dépressif récurrent, épisode actuel moyen, sans
 F33.11,V,V/F33.11.md,"Trouble dépressif récurrent, épisode actuel moyen, avec syndrome somatique",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1828
 F33.2,V,V/F33.2.md,"Trouble dépressif récurrent, épisode actuel sévère sans symptômes psychotiques",true,false,true,false,true,false,true,true,0,codable,OWL_ANS,emissible,2624
 F33.3,V,V/F33.3.md,"Trouble dépressif récurrent, épisode actuel sévère avec symptômes psychotiques",true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2462
-F33.30,V,V/F33.30.md,"Trouble dépressif récurrent, épisode actuel sévère, avec symptômes psychotiques congruents à l’humeur",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2161
-F33.31,V,V/F33.31.md,"Trouble dépressif récurrent, épisode actuel sévère, avec symptômes psychotiques non congruents à l’humeur",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2165
+F33.30,V,V/F33.30.md,"Trouble dépressif récurrent, épisode actuel sévère, avec symptômes psychotiques congruents à l’humeur",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2204
+F33.31,V,V/F33.31.md,"Trouble dépressif récurrent, épisode actuel sévère, avec symptômes psychotiques non congruents à l’humeur",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2208
 F33.4,V,V/F33.4.md,"Trouble dépressif récurrent, actuellement en rémission",true,false,true,false,false,false,true,true,0,codable,OWL_ANS,emissible,2016
 F33.8,V,V/F33.8.md,Autres troubles dépressifs récurrents,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2347
 F33.9,V,V/F33.9.md,"Trouble dépressif récurrent, sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2132
@@ -3216,10 +3216,10 @@ F44.5,V,V/F44.5.md,Convulsions dissociatives,true,false,true,false,true,false,tr
 F44.6,V,V/F44.6.md,Anesthésie et atteintes sensorielles dissociatives,true,false,true,false,true,false,true,false,0,codable,OWL_ANS,emissible,1909
 F44.7,V,V/F44.7.md,Trouble dissociatif [de conversion] mixte,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1190
 F44.8,V,V/F44.8.md,Autres troubles dissociatifs [de conversion],true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1860
-F44.80,V,V/F44.80.md,Syndrome de Ganser,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1161
-F44.81,V,V/F44.81.md,Personnalité multiple,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1191
-F44.82,V,V/F44.82.md,Troubles dissociatifs [de conversion] transitoires survenant dans l’enfance ou dans l’adolescence,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1191
-F44.88,V,V/F44.88.md,Autres troubles dissociatifs [de conversion] précisés,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1147
+F44.80,V,V/F44.80.md,Syndrome de Ganser,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1204
+F44.81,V,V/F44.81.md,Personnalité multiple,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1234
+F44.82,V,V/F44.82.md,Troubles dissociatifs [de conversion] transitoires survenant dans l’enfance ou dans l’adolescence,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1234
+F44.88,V,V/F44.88.md,Autres troubles dissociatifs [de conversion] précisés,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1190
 F44.9,V,V/F44.9.md,"Trouble dissociatif [de conversion], sans précision",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1356
 F45.0,V,V/F45.0.md,Somatisation,true,false,true,false,true,false,true,false,0,codable,OWL_ANS,emissible,2459
 F45.1,V,V/F45.1.md,Trouble somatoforme indifférencié,true,false,true,false,true,false,true,false,0,codable,OWL_ANS,emissible,1758
@@ -4201,10 +4201,10 @@ I09.2,IX,IX/I09.2.md,Péricardite rhumatismale chronique,true,false,true,false,t
 I09.8,IX,IX/I09.8.md,Autres cardiopathies rhumatismales précisées,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1716
 I09.9,IX,IX/I09.9.md,"Cardiopathie rhumatismale, sans précision",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1593
 I10,IX,IX/I10.md,Hypertension essentielle (primitive),true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1942
-I11.00,IX,IX/I11.00.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] supérieure ou égale à 50",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1772
-I11.01,IX,IX/I11.01.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] inférieure à 50 et supérieure ou égale à 40",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1791
-I11.02,IX,IX/I11.02.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] inférieure à 40",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1763
-I11.09,IX,IX/I11.09.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] non précisée",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1884
+I11.00,IX,IX/I11.00.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] supérieure ou égale à 50",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1815
+I11.01,IX,IX/I11.01.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] inférieure à 50 et supérieure ou égale à 40",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1834
+I11.02,IX,IX/I11.02.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] inférieure à 40",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1806
+I11.09,IX,IX/I11.09.md,"Cardiopathie hypertensive, avec insuffisance cardiaque (congestive), avec fraction d'éjection ventriculaire gauche [FEVG] non précisée",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1927
 I11.9,IX,IX/I11.9.md,"Cardiopathie hypertensive, sans insuffisance cardiaque (congestive)",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2137
 I12.0,IX,IX/I12.0.md,"Néphropathie hypertensive, avec insuffisance rénale",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2466
 I12.9,IX,IX/I12.9.md,"Néphropathie hypertensive, sans insuffisance rénale",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2331
@@ -4227,33 +4227,33 @@ I20.0,IX,IX/I20.0.md,Angine de poitrine instable,true,false,true,false,true,fals
 I20.1,IX,IX/I20.1.md,Angine de poitrine avec spasme coronaire vérifié,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1972
 I20.8,IX,IX/I20.8.md,Autres formes d'angine de poitrine,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1943
 I20.9,IX,IX/I20.9.md,"Angine de poitrine, sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1872
-I21.00,IX,IX/I21.00.md,"Infarctus transmural aigu du myocarde, de la paroi antérieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2214
-I21.000,IX,IX/I21.000.md,"Infarctus transmural aigu du myocarde, de la paroi antérieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3221
-I21.08,IX,IX/I21.08.md,"Infarctus transmural aigu du myocarde, de la paroi antérieure - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3721
-I21.10,IX,IX/I21.10.md,"Infarctus transmural aigu du myocarde, de la paroi inférieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2233
-I21.100,IX,IX/I21.100.md,"Infarctus transmural aigu du myocarde, de la paroi inférieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3278
-I21.18,IX,IX/I21.18.md,"Infarctus transmural aigu du myocarde, de la paroi inférieure - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3804
-I21.20,IX,IX/I21.20.md,"Infarctus transmural aigu du myocarde d'autres localisations - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2295
-I21.200,IX,IX/I21.200.md,"Infarctus transmural aigu du myocarde d'autres localisations - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3146
-I21.28,IX,IX/I21.28.md,"Infarctus transmural aigu du myocarde d'autres localisations - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3764
-I21.30,IX,IX/I21.30.md,"Infarctus transmural aigu du myocarde, de localisation non précisée - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2153
-I21.300,IX,IX/I21.300.md,"Infarctus transmural aigu du myocarde, de localisation non précisée - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,2963
-I21.38,IX,IX/I21.38.md,"Infarctus transmural aigu du myocarde, de localisation non précisée - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,3545
-I21.40,IX,IX/I21.40.md,"Infarctus sousendocardique aigu du myocarde - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2187
-I21.400,IX,IX/I21.400.md,"Infarctus sousendocardique aigu du myocarde - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3014
-I21.48,IX,IX/I21.48.md,"Infarctus sousendocardique aigu du myocarde - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3708
-I21.90,IX,IX/I21.90.md,"Infarctus aigu du myocarde, sans précision - "" Prise en charge initiale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2461
-I21.900,IX,IX/I21.900.md,"Infarctus aigu du myocarde, sans précision - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3018
-I21.98,IX,IX/I21.98.md,"Infarctus aigu du myocarde, sans précision - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3683
-I22.00,IX,IX/I22.00.md,"Infarctus du myocarde à répétition, de la paroi antérieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2010
-I22.000,IX,IX/I22.000.md,"Infarctus du myocarde à répétition, de la paroi antérieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2045
-I22.08,IX,IX/I22.08.md,"Infarctus du myocarde à répétition, de la paroi antérieure - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2747
-I22.10,IX,IX/I22.10.md,"Infarctus du myocarde à répétition, de la paroi inférieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2029
-I22.100,IX,IX/I22.100.md,"Infarctus du myocarde à répétition, de la paroi inférieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2064
-I22.18,IX,IX/I22.18.md,"Infarctus du myocarde à répétition, de la paroi inférieure - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2766
-I22.80,IX,IX/I22.80.md,"Infarctus du myocarde à répétition, d'autres localisations - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2111
-I22.800,IX,IX/I22.800.md,"Infarctus du myocarde à répétition, d'autres localisations - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2146
-I22.88,IX,IX/I22.88.md,"Infarctus du myocarde à répétition, d'autres localisations - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2848
+I21.00,IX,IX/I21.00.md,"Infarctus transmural aigu du myocarde, de la paroi antérieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2257
+I21.000,IX,IX/I21.000.md,"Infarctus transmural aigu du myocarde, de la paroi antérieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3264
+I21.08,IX,IX/I21.08.md,"Infarctus transmural aigu du myocarde, de la paroi antérieure - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3764
+I21.10,IX,IX/I21.10.md,"Infarctus transmural aigu du myocarde, de la paroi inférieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2276
+I21.100,IX,IX/I21.100.md,"Infarctus transmural aigu du myocarde, de la paroi inférieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3321
+I21.18,IX,IX/I21.18.md,"Infarctus transmural aigu du myocarde, de la paroi inférieure - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3847
+I21.20,IX,IX/I21.20.md,"Infarctus transmural aigu du myocarde d'autres localisations - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2338
+I21.200,IX,IX/I21.200.md,"Infarctus transmural aigu du myocarde d'autres localisations - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3189
+I21.28,IX,IX/I21.28.md,"Infarctus transmural aigu du myocarde d'autres localisations - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3807
+I21.30,IX,IX/I21.30.md,"Infarctus transmural aigu du myocarde, de localisation non précisée - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2196
+I21.300,IX,IX/I21.300.md,"Infarctus transmural aigu du myocarde, de localisation non précisée - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3006
+I21.38,IX,IX/I21.38.md,"Infarctus transmural aigu du myocarde, de localisation non précisée - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,3588
+I21.40,IX,IX/I21.40.md,"Infarctus sousendocardique aigu du myocarde - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2230
+I21.400,IX,IX/I21.400.md,"Infarctus sousendocardique aigu du myocarde - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3057
+I21.48,IX,IX/I21.48.md,"Infarctus sousendocardique aigu du myocarde - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3751
+I21.90,IX,IX/I21.90.md,"Infarctus aigu du myocarde, sans précision - "" Prise en charge initiale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2504
+I21.900,IX,IX/I21.900.md,"Infarctus aigu du myocarde, sans précision - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3061
+I21.98,IX,IX/I21.98.md,"Infarctus aigu du myocarde, sans précision - "" Autres prises en charge """,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,3726
+I22.00,IX,IX/I22.00.md,"Infarctus du myocarde à répétition, de la paroi antérieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2053
+I22.000,IX,IX/I22.000.md,"Infarctus du myocarde à répétition, de la paroi antérieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2088
+I22.08,IX,IX/I22.08.md,"Infarctus du myocarde à répétition, de la paroi antérieure - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2790
+I22.10,IX,IX/I22.10.md,"Infarctus du myocarde à répétition, de la paroi inférieure - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2072
+I22.100,IX,IX/I22.100.md,"Infarctus du myocarde à répétition, de la paroi inférieure - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2107
+I22.18,IX,IX/I22.18.md,"Infarctus du myocarde à répétition, de la paroi inférieure - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2809
+I22.80,IX,IX/I22.80.md,"Infarctus du myocarde à répétition, d'autres localisations - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2154
+I22.800,IX,IX/I22.800.md,"Infarctus du myocarde à répétition, d'autres localisations - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2189
+I22.88,IX,IX/I22.88.md,"Infarctus du myocarde à répétition, d'autres localisations - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2891
 I22.90,IX,IX/I22.90.md,"Infarctus du myocarde à répétition, de localisation non précisée - "" Prise en charge initiale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1912
 I22.900,IX,IX/I22.900.md,"Infarctus du myocarde à répétition, de localisation non précisée - "" Prise en charge initiale, infarctus de 24 heures ou moins """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2001
 I22.98,IX,IX/I22.98.md,"Infarctus du myocarde à répétition, de localisation non précisée - "" Autres prises en charge """,true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,2649
@@ -4481,8 +4481,8 @@ I69.8,IX,IX/I69.8.md,"Séquelles de maladies cérébrovasculaires, autres et non
 I70.00,IX,IX/I70.00.md,"Athérosclérose de l'aorte, sans gangrène",true,false,true,false,false,false,false,false,0,codable,ATIH,emissible,1840
 I70.01,IX,IX/I70.01.md,"Athérosclérose de l'aorte, avec gangrène",true,false,true,false,false,false,false,false,0,codable,ATIH,emissible,1840
 I70.1,IX,IX/I70.1.md,Athérosclérose de l'artère rénale,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2270
-I70.20,IX,IX/I70.20.md,"Athérosclérose des artères distales, sans gangrène",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2265
-I70.21,IX,IX/I70.21.md,"Athérosclérose des artères distales, avec gangrène",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2261
+I70.20,IX,IX/I70.20.md,"Athérosclérose des artères distales, sans gangrène",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2308
+I70.21,IX,IX/I70.21.md,"Athérosclérose des artères distales, avec gangrène",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2304
 I70.80,IX,IX/I70.80.md,"Athérosclérose d'autres artères, sans gangrène",true,false,true,false,false,false,false,false,0,codable,ATIH,emissible,1846
 I70.81,IX,IX/I70.81.md,"Athérosclérose d'autres artères, avec gangrène",true,false,true,false,false,false,false,false,0,codable,ATIH,emissible,1846
 I70.90,IX,IX/I70.90.md,"Athérosclérose généralisée et sans précision, sans gangrène",true,false,true,false,false,false,false,false,0,codable,ATIH,emissible,1859
@@ -6096,43 +6096,43 @@ M07.67,XIII,XIII/M07.67.md,"Autres arthropathies entéropathiques - "" Cheville 
 M07.68,XIII,XIII/M07.68.md,"Autres arthropathies entéropathiques - "" Autres """,false,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2265
 M07.69,XIII,XIII/M07.69.md,"Autres arthropathies entéropathiques - "" Siège non précisé """,false,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2122
 M08.0,XIII,XIII/M08.0.md,Polyarthrite rhumatoïde juvénile,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2524
-M08.00,XIII,XIII/M08.00.md,"Polyarthrite rhumatoïde juvénile - "" Sièges multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2444
-M08.01,XIII,XIII/M08.01.md,"Polyarthrite rhumatoïde juvénile - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2621
-M08.02,XIII,XIII/M08.02.md,"Polyarthrite rhumatoïde juvénile - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2436
-M08.03,XIII,XIII/M08.03.md,"Polyarthrite rhumatoïde juvénile - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2462
-M08.04,XIII,XIII/M08.04.md,"Polyarthrite rhumatoïde juvénile - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2480
-M08.05,XIII,XIII/M08.05.md,"Polyarthrite rhumatoïde juvénile - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2550
-M08.06,XIII,XIII/M08.06.md,"Polyarthrite rhumatoïde juvénile - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2449
-M08.07,XIII,XIII/M08.07.md,"Polyarthrite rhumatoïde juvénile - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2556
-M08.08,XIII,XIII/M08.08.md,"Polyarthrite rhumatoïde juvénile - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2478
-M08.09,XIII,XIII/M08.09.md,"Polyarthrite rhumatoïde juvénile - "" Siège non précisé """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2499
+M08.00,XIII,XIII/M08.00.md,"Polyarthrite rhumatoïde juvénile - "" Sièges multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2487
+M08.01,XIII,XIII/M08.01.md,"Polyarthrite rhumatoïde juvénile - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2664
+M08.02,XIII,XIII/M08.02.md,"Polyarthrite rhumatoïde juvénile - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2479
+M08.03,XIII,XIII/M08.03.md,"Polyarthrite rhumatoïde juvénile - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2505
+M08.04,XIII,XIII/M08.04.md,"Polyarthrite rhumatoïde juvénile - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2523
+M08.05,XIII,XIII/M08.05.md,"Polyarthrite rhumatoïde juvénile - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2593
+M08.06,XIII,XIII/M08.06.md,"Polyarthrite rhumatoïde juvénile - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2492
+M08.07,XIII,XIII/M08.07.md,"Polyarthrite rhumatoïde juvénile - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2599
+M08.08,XIII,XIII/M08.08.md,"Polyarthrite rhumatoïde juvénile - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2521
+M08.09,XIII,XIII/M08.09.md,"Polyarthrite rhumatoïde juvénile - "" Siège non précisé """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2542
 M08.1,XIII,XIII/M08.1.md,Spondylarthrite ankylosante juvénile,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2457
 M08.10,XIII,XIII/M08.10.md,"Spondylarthrite ankylosante juvénile - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2384
 M08.15,XIII,XIII/M08.15.md,"Spondylarthrite ankylosante juvénile - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2600
 M08.18,XIII,XIII/M08.18.md,"Spondylarthrite ankylosante juvénile - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2528
 M08.19,XIII,XIII/M08.19.md,"Spondylarthrite ankylosante juvénile - "" Siège non précisé """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2385
 M08.2,XIII,XIII/M08.2.md,Polyarthrite juvénile avec début systémique,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2644
-M08.20,XIII,XIII/M08.20.md,"Polyarthrite juvénile avec début systémique - "" Sièges multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2575
-M08.21,XIII,XIII/M08.21.md,"Polyarthrite juvénile avec début systémique - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2706
-M08.22,XIII,XIII/M08.22.md,"Polyarthrite juvénile avec début systémique - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2521
-M08.23,XIII,XIII/M08.23.md,"Polyarthrite juvénile avec début systémique - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2547
-M08.24,XIII,XIII/M08.24.md,"Polyarthrite juvénile avec début systémique - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2565
-M08.25,XIII,XIII/M08.25.md,"Polyarthrite juvénile avec début systémique - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2635
-M08.26,XIII,XIII/M08.26.md,"Polyarthrite juvénile avec début systémique - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2534
-M08.27,XIII,XIII/M08.27.md,"Polyarthrite juvénile avec début systémique - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2641
-M08.28,XIII,XIII/M08.28.md,"Polyarthrite juvénile avec début systémique - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2563
-M08.29,XIII,XIII/M08.29.md,"Polyarthrite juvénile avec début systémique - "" Siège non précisé """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2510
+M08.20,XIII,XIII/M08.20.md,"Polyarthrite juvénile avec début systémique - "" Sièges multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2618
+M08.21,XIII,XIII/M08.21.md,"Polyarthrite juvénile avec début systémique - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2749
+M08.22,XIII,XIII/M08.22.md,"Polyarthrite juvénile avec début systémique - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2564
+M08.23,XIII,XIII/M08.23.md,"Polyarthrite juvénile avec début systémique - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2590
+M08.24,XIII,XIII/M08.24.md,"Polyarthrite juvénile avec début systémique - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2608
+M08.25,XIII,XIII/M08.25.md,"Polyarthrite juvénile avec début systémique - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2678
+M08.26,XIII,XIII/M08.26.md,"Polyarthrite juvénile avec début systémique - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2577
+M08.27,XIII,XIII/M08.27.md,"Polyarthrite juvénile avec début systémique - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2684
+M08.28,XIII,XIII/M08.28.md,"Polyarthrite juvénile avec début systémique - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2606
+M08.29,XIII,XIII/M08.29.md,"Polyarthrite juvénile avec début systémique - "" Siège non précisé """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2553
 M08.3,XIII,XIII/M08.3.md,Polyarthrite juvénile (séronégative),true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2504
-M08.30,XIII,XIII/M08.30.md,"Polyarthrite juvénile (séronégative) - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2304
-M08.31,XIII,XIII/M08.31.md,"Polyarthrite juvénile (séronégative) - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2591
-M08.32,XIII,XIII/M08.32.md,"Polyarthrite juvénile (séronégative) - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2406
-M08.33,XIII,XIII/M08.33.md,"Polyarthrite juvénile (séronégative) - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2432
-M08.34,XIII,XIII/M08.34.md,"Polyarthrite juvénile (séronégative) - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2450
-M08.35,XIII,XIII/M08.35.md,"Polyarthrite juvénile (séronégative) - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2520
-M08.36,XIII,XIII/M08.36.md,"Polyarthrite juvénile (séronégative) - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2419
-M08.37,XIII,XIII/M08.37.md,"Polyarthrite juvénile (séronégative) - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2526
-M08.38,XIII,XIII/M08.38.md,"Polyarthrite juvénile (séronégative) - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2448
-M08.39,XIII,XIII/M08.39.md,"Polyarthrite juvénile (séronégative) - "" Siège non précisé """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2412
+M08.30,XIII,XIII/M08.30.md,"Polyarthrite juvénile (séronégative) - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2347
+M08.31,XIII,XIII/M08.31.md,"Polyarthrite juvénile (séronégative) - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2634
+M08.32,XIII,XIII/M08.32.md,"Polyarthrite juvénile (séronégative) - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2449
+M08.33,XIII,XIII/M08.33.md,"Polyarthrite juvénile (séronégative) - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2475
+M08.34,XIII,XIII/M08.34.md,"Polyarthrite juvénile (séronégative) - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2493
+M08.35,XIII,XIII/M08.35.md,"Polyarthrite juvénile (séronégative) - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2563
+M08.36,XIII,XIII/M08.36.md,"Polyarthrite juvénile (séronégative) - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2462
+M08.37,XIII,XIII/M08.37.md,"Polyarthrite juvénile (séronégative) - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2569
+M08.38,XIII,XIII/M08.38.md,"Polyarthrite juvénile (séronégative) - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2491
+M08.39,XIII,XIII/M08.39.md,"Polyarthrite juvénile (séronégative) - "" Siège non précisé """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2455
 M08.4,XIII,XIII/M08.4.md,Polyarthrite pauciarticulaire juvénile,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2378
 M08.40,XIII,XIII/M08.40.md,"Polyarthrite pauciarticulaire juvénile - "" Sièges multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2372
 M08.41,XIII,XIII/M08.41.md,"Polyarthrite pauciarticulaire juvénile - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2557
@@ -6996,14 +6996,14 @@ M41.06,XIII,XIII/M41.06.md,"Scoliose idiopathique infantile - "" Région lombair
 M41.07,XIII,XIII/M41.07.md,"Scoliose idiopathique infantile - "" Région lombosacrée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1807
 M41.09,XIII,XIII/M41.09.md,"Scoliose idiopathique infantile - "" Localisation non précisée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1814
 M41.1,XIII,XIII/M41.1.md,Scoliose juvénile idiopathique,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1900
-M41.10,XIII,XIII/M41.10.md,"Scoliose juvénile idiopathique - "" Localisations vertébrales multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2076
-M41.12,XIII,XIII/M41.12.md,"Scoliose juvénile idiopathique - "" Région cervicale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1833
-M41.13,XIII,XIII/M41.13.md,"Scoliose juvénile idiopathique - "" Région cervicodorsal """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1837
-M41.14,XIII,XIII/M41.14.md,"Scoliose juvénile idiopathique - "" Région dorsale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1969
-M41.15,XIII,XIII/M41.15.md,"Scoliose juvénile idiopathique - "" Région dorsolombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1959
-M41.16,XIII,XIII/M41.16.md,"Scoliose juvénile idiopathique - "" Région lombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1938
-M41.17,XIII,XIII/M41.17.md,"Scoliose juvénile idiopathique - "" Région lombosacrée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1835
-M41.19,XIII,XIII/M41.19.md,"Scoliose juvénile idiopathique - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1915
+M41.10,XIII,XIII/M41.10.md,"Scoliose juvénile idiopathique - "" Localisations vertébrales multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2119
+M41.12,XIII,XIII/M41.12.md,"Scoliose juvénile idiopathique - "" Région cervicale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1876
+M41.13,XIII,XIII/M41.13.md,"Scoliose juvénile idiopathique - "" Région cervicodorsal """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1880
+M41.14,XIII,XIII/M41.14.md,"Scoliose juvénile idiopathique - "" Région dorsale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2012
+M41.15,XIII,XIII/M41.15.md,"Scoliose juvénile idiopathique - "" Région dorsolombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2002
+M41.16,XIII,XIII/M41.16.md,"Scoliose juvénile idiopathique - "" Région lombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1981
+M41.17,XIII,XIII/M41.17.md,"Scoliose juvénile idiopathique - "" Région lombosacrée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1878
+M41.19,XIII,XIII/M41.19.md,"Scoliose juvénile idiopathique - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1958
 M41.2,XIII,XIII/M41.2.md,Autres scolioses idiopathiques,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1898
 M41.20,XIII,XIII/M41.20.md,"Autres scolioses idiopathiques - "" Localisations vertébrales multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1889
 M41.22,XIII,XIII/M41.22.md,"Autres scolioses idiopathiques - "" Région cervicale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1804
@@ -7023,14 +7023,14 @@ M41.36,XIII,XIII/M41.36.md,"Scoliose par anomalie dorsale - "" Région lombaire 
 M41.37,XIII,XIII/M41.37.md,"Scoliose par anomalie dorsale - "" Région lombosacrée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1805
 M41.39,XIII,XIII/M41.39.md,"Scoliose par anomalie dorsale - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1902
 M41.4,XIII,XIII/M41.4.md,Scoliose neuromusculaire,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2169
-M41.40,XIII,XIII/M41.40.md,"Scoliose neuromusculaire - "" Localisations vertébrales multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1949
-M41.42,XIII,XIII/M41.42.md,"Scoliose neuromusculaire - "" Région cervicale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1930
-M41.43,XIII,XIII/M41.43.md,"Scoliose neuromusculaire - "" Région cervicodorsal """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1934
-M41.44,XIII,XIII/M41.44.md,"Scoliose neuromusculaire - "" Région dorsale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1928
-M41.45,XIII,XIII/M41.45.md,"Scoliose neuromusculaire - "" Région dorsolombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2006
-M41.46,XIII,XIII/M41.46.md,"Scoliose neuromusculaire - "" Région lombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1929
-M41.47,XIII,XIII/M41.47.md,"Scoliose neuromusculaire - "" Région lombosacrée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1932
-M41.49,XIII,XIII/M41.49.md,"Scoliose neuromusculaire - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2030
+M41.40,XIII,XIII/M41.40.md,"Scoliose neuromusculaire - "" Localisations vertébrales multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1992
+M41.42,XIII,XIII/M41.42.md,"Scoliose neuromusculaire - "" Région cervicale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1973
+M41.43,XIII,XIII/M41.43.md,"Scoliose neuromusculaire - "" Région cervicodorsal """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1977
+M41.44,XIII,XIII/M41.44.md,"Scoliose neuromusculaire - "" Région dorsale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1971
+M41.45,XIII,XIII/M41.45.md,"Scoliose neuromusculaire - "" Région dorsolombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2049
+M41.46,XIII,XIII/M41.46.md,"Scoliose neuromusculaire - "" Région lombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1972
+M41.47,XIII,XIII/M41.47.md,"Scoliose neuromusculaire - "" Région lombosacrée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1975
+M41.49,XIII,XIII/M41.49.md,"Scoliose neuromusculaire - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2073
 M41.5,XIII,XIII/M41.5.md,Autres formes de scoliose secondaire,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1906
 M41.50,XIII,XIII/M41.50.md,"Autres formes de scoliose secondaire - "" Localisations vertébrales multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1829
 M41.52,XIII,XIII/M41.52.md,"Autres formes de scoliose secondaire - "" Région cervicale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1810
@@ -7255,14 +7255,14 @@ M47.05,XIII,XIII/M47.05.md,"Syndromes de compression des artères vertébrale et
 M47.06,XIII,XIII/M47.06.md,"Syndromes de compression des artères vertébrale et spinale antérieure (G99.2)   - "" Région lombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1712
 M47.09,XIII,XIII/M47.09.md,"Syndromes de compression des artères vertébrale et spinale antérieure (G99.2)   - "" Localisation non précisée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1722
 M47.1,XIII,XIII/M47.1.md,Autres spondylarthroses avec myélopathie,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2209
-M47.10,XIII,XIII/M47.10.md,"Autres spondylarthroses avec myélopathie - "" Localisations vertébrales multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1872
-M47.11,XIII,XIII/M47.11.md,"Autres spondylarthroses avec myélopathie - "" Région occipito-atloïdo-axoïdienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1871
-M47.12,XIII,XIII/M47.12.md,"Autres spondylarthroses avec myélopathie - "" Région cervicale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2075
-M47.13,XIII,XIII/M47.13.md,"Autres spondylarthroses avec myélopathie - "" Région cervicodorsal """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1929
-M47.14,XIII,XIII/M47.14.md,"Autres spondylarthroses avec myélopathie - "" Région dorsale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1851
-M47.15,XIII,XIII/M47.15.md,"Autres spondylarthroses avec myélopathie - "" Région dorsolombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1857
-M47.16,XIII,XIII/M47.16.md,"Autres spondylarthroses avec myélopathie - "" Région lombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1852
-M47.19,XIII,XIII/M47.19.md,"Autres spondylarthroses avec myélopathie - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1968
+M47.10,XIII,XIII/M47.10.md,"Autres spondylarthroses avec myélopathie - "" Localisations vertébrales multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1915
+M47.11,XIII,XIII/M47.11.md,"Autres spondylarthroses avec myélopathie - "" Région occipito-atloïdo-axoïdienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1914
+M47.12,XIII,XIII/M47.12.md,"Autres spondylarthroses avec myélopathie - "" Région cervicale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2118
+M47.13,XIII,XIII/M47.13.md,"Autres spondylarthroses avec myélopathie - "" Région cervicodorsal """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1972
+M47.14,XIII,XIII/M47.14.md,"Autres spondylarthroses avec myélopathie - "" Région dorsale """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1894
+M47.15,XIII,XIII/M47.15.md,"Autres spondylarthroses avec myélopathie - "" Région dorsolombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1900
+M47.16,XIII,XIII/M47.16.md,"Autres spondylarthroses avec myélopathie - "" Région lombaire """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1895
+M47.19,XIII,XIII/M47.19.md,"Autres spondylarthroses avec myélopathie - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2011
 M47.2,XIII,XIII/M47.2.md,Autres spondylarthroses avec radiculopathie,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1725
 M47.20,XIII,XIII/M47.20.md,"Autres spondylarthroses avec radiculopathie - "" Localisations vertébrales multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1696
 M47.21,XIII,XIII/M47.21.md,"Autres spondylarthroses avec radiculopathie - "" Région occipito-atloïdo-axoïdienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1695
@@ -7275,16 +7275,16 @@ M47.27,XIII,XIII/M47.27.md,"Autres spondylarthroses avec radiculopathie - "" Ré
 M47.28,XIII,XIII/M47.28.md,"Autres spondylarthroses avec radiculopathie - "" Région sacrée et sacrococcygienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1694
 M47.29,XIII,XIII/M47.29.md,"Autres spondylarthroses avec radiculopathie - "" Localisation non précisée """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1686
 M47.8,XIII,XIII/M47.8.md,Autres spondylarthroses,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2371
-M47.80,XIII,XIII/M47.80.md,"Autres spondylarthroses - "" Localisations vertébrales multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1934
-M47.81,XIII,XIII/M47.81.md,"Autres spondylarthroses - "" Région occipito-atloïdo-axoïdienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1846
-M47.82,XIII,XIII/M47.82.md,"Autres spondylarthroses - "" Région cervicale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2133
-M47.83,XIII,XIII/M47.83.md,"Autres spondylarthroses - "" Région cervicodorsal """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1832
-M47.84,XIII,XIII/M47.84.md,"Autres spondylarthroses - "" Région dorsale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1995
-M47.85,XIII,XIII/M47.85.md,"Autres spondylarthroses - "" Région dorsolombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1934
-M47.86,XIII,XIII/M47.86.md,"Autres spondylarthroses - "" Région lombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2180
-M47.87,XIII,XIII/M47.87.md,"Autres spondylarthroses - "" Région lombosacrée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1893
-M47.88,XIII,XIII/M47.88.md,"Autres spondylarthroses - "" Région sacrée et sacrococcygienne """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1910
-M47.89,XIII,XIII/M47.89.md,"Autres spondylarthroses - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1895
+M47.80,XIII,XIII/M47.80.md,"Autres spondylarthroses - "" Localisations vertébrales multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1977
+M47.81,XIII,XIII/M47.81.md,"Autres spondylarthroses - "" Région occipito-atloïdo-axoïdienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1889
+M47.82,XIII,XIII/M47.82.md,"Autres spondylarthroses - "" Région cervicale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2176
+M47.83,XIII,XIII/M47.83.md,"Autres spondylarthroses - "" Région cervicodorsal """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1875
+M47.84,XIII,XIII/M47.84.md,"Autres spondylarthroses - "" Région dorsale """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2038
+M47.85,XIII,XIII/M47.85.md,"Autres spondylarthroses - "" Région dorsolombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1977
+M47.86,XIII,XIII/M47.86.md,"Autres spondylarthroses - "" Région lombaire """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2223
+M47.87,XIII,XIII/M47.87.md,"Autres spondylarthroses - "" Région lombosacrée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1936
+M47.88,XIII,XIII/M47.88.md,"Autres spondylarthroses - "" Région sacrée et sacrococcygienne """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1953
+M47.89,XIII,XIII/M47.89.md,"Autres spondylarthroses - "" Localisation non précisée """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1938
 M47.9,XIII,XIII/M47.9.md,"Spondylarthrose, sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1916
 M47.90,XIII,XIII/M47.90.md,"Spondylarthrose, sans précision - "" Localisations vertébrales multiples """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1754
 M47.91,XIII,XIII/M47.91.md,"Spondylarthrose, sans précision - "" Région occipito-atloïdo-axoïdienne """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1683
@@ -7898,15 +7898,15 @@ M65.99,XIII,XIII/M65.99.md,"Synovite et ténosynovite, sans précision - "" Siè
 M66.0,XIII,XIII/M66.0.md,Déchirure d'un kyste poplité,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2337
 M66.06,XIII,XIII/M66.06.md,"Déchirure d'un kyste poplité - "" Jambe """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2433
 M66.1,XIII,XIII/M66.1.md,Déchirure de la synoviale,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2508
-M66.10,XIII,XIII/M66.10.md,"Déchirure de la synoviale - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2463
-M66.11,XIII,XIII/M66.11.md,"Déchirure de la synoviale - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2750
-M66.12,XIII,XIII/M66.12.md,"Déchirure de la synoviale - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2565
-M66.13,XIII,XIII/M66.13.md,"Déchirure de la synoviale - "" Avant-bras """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2688
-M66.14,XIII,XIII/M66.14.md,"Déchirure de la synoviale - "" Main """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2706
-M66.15,XIII,XIII/M66.15.md,"Déchirure de la synoviale - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2679
-M66.17,XIII,XIII/M66.17.md,"Déchirure de la synoviale - "" Cheville et pied """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2785
-M66.18,XIII,XIII/M66.18.md,"Déchirure de la synoviale - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2607
-M66.19,XIII,XIII/M66.19.md,"Déchirure de la synoviale - "" Siège non précisé """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2464
+M66.10,XIII,XIII/M66.10.md,"Déchirure de la synoviale - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2506
+M66.11,XIII,XIII/M66.11.md,"Déchirure de la synoviale - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2793
+M66.12,XIII,XIII/M66.12.md,"Déchirure de la synoviale - "" Bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2608
+M66.13,XIII,XIII/M66.13.md,"Déchirure de la synoviale - "" Avant-bras """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2731
+M66.14,XIII,XIII/M66.14.md,"Déchirure de la synoviale - "" Main """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2749
+M66.15,XIII,XIII/M66.15.md,"Déchirure de la synoviale - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2722
+M66.17,XIII,XIII/M66.17.md,"Déchirure de la synoviale - "" Cheville et pied """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2828
+M66.18,XIII,XIII/M66.18.md,"Déchirure de la synoviale - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2650
+M66.19,XIII,XIII/M66.19.md,"Déchirure de la synoviale - "" Siège non précisé """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2507
 M66.2,XIII,XIII/M66.2.md,Déchirure spontanée des tendons extenseurs,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2284
 M66.20,XIII,XIII/M66.20.md,"Déchirure spontanée des tendons extenseurs - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2332
 M66.21,XIII,XIII/M66.21.md,"Déchirure spontanée des tendons extenseurs - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2619
@@ -7941,16 +7941,16 @@ M66.47,XIII,XIII/M66.47.md,"Déchirure spontanée d'autres tendons - "" Cheville
 M66.48,XIII,XIII/M66.48.md,"Déchirure spontanée d'autres tendons - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2470
 M66.49,XIII,XIII/M66.49.md,"Déchirure spontanée d'autres tendons - "" Siège non précisé """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2327
 M66.5,XIII,XIII/M66.5.md,"Déchirure spontanée d'un tendon, sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2491
-M66.50,XIII,XIII/M66.50.md,"Déchirure spontanée d'un tendon, sans précision - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2411
-M66.51,XIII,XIII/M66.51.md,"Déchirure spontanée d'un tendon, sans précision - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2698
-M66.52,XIII,XIII/M66.52.md,"Déchirure spontanée d'un tendon, sans précision - "" Bras """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2598
-M66.53,XIII,XIII/M66.53.md,"Déchirure spontanée d'un tendon, sans précision - "" Avant-bras """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2682
-M66.54,XIII,XIII/M66.54.md,"Déchirure spontanée d'un tendon, sans précision - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2557
-M66.55,XIII,XIII/M66.55.md,"Déchirure spontanée d'un tendon, sans précision - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2627
-M66.56,XIII,XIII/M66.56.md,"Déchirure spontanée d'un tendon, sans précision - "" Jambe """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2609
-M66.57,XIII,XIII/M66.57.md,"Déchirure spontanée d'un tendon, sans précision - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2633
-M66.58,XIII,XIII/M66.58.md,"Déchirure spontanée d'un tendon, sans précision - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2555
-M66.59,XIII,XIII/M66.59.md,"Déchirure spontanée d'un tendon, sans précision - "" Siège non précisé """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2412
+M66.50,XIII,XIII/M66.50.md,"Déchirure spontanée d'un tendon, sans précision - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2454
+M66.51,XIII,XIII/M66.51.md,"Déchirure spontanée d'un tendon, sans précision - "" Région scapulaire """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2741
+M66.52,XIII,XIII/M66.52.md,"Déchirure spontanée d'un tendon, sans précision - "" Bras """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2641
+M66.53,XIII,XIII/M66.53.md,"Déchirure spontanée d'un tendon, sans précision - "" Avant-bras """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2725
+M66.54,XIII,XIII/M66.54.md,"Déchirure spontanée d'un tendon, sans précision - "" Main """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2600
+M66.55,XIII,XIII/M66.55.md,"Déchirure spontanée d'un tendon, sans précision - "" Région pelvienne et cuisse """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2670
+M66.56,XIII,XIII/M66.56.md,"Déchirure spontanée d'un tendon, sans précision - "" Jambe """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2652
+M66.57,XIII,XIII/M66.57.md,"Déchirure spontanée d'un tendon, sans précision - "" Cheville et pied """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2676
+M66.58,XIII,XIII/M66.58.md,"Déchirure spontanée d'un tendon, sans précision - "" Autres """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2598
+M66.59,XIII,XIII/M66.59.md,"Déchirure spontanée d'un tendon, sans précision - "" Siège non précisé """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2455
 M67.0,XIII,XIII/M67.0.md,Brièveté du tendon d'Achille (acquise),false,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2168
 M67.1,XIII,XIII/M67.1.md,Autres rétractions tendineuses (gaine),false,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2479
 M67.2,XIII,XIII/M67.2.md,"Hypertrophie synoviale, non classée ailleurs",false,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2129
@@ -7976,9 +7976,9 @@ M70.46,XIII,XIII/M70.46.md,"Bursite prépatellaire - "" Jambe """,true,true,true
 M70.5,XIII,XIII/M70.5.md,Autres bursites du genou,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2343
 M70.56,XIII,XIII/M70.56.md,"Autres bursites du genou - "" Jambe """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2419
 M70.6,XIII,XIII/M70.6.md,Bursite trochantérienne,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2302
-M70.65,XIII,XIII/M70.65.md,"Bursite trochantérienne - "" Région pelvienne et cuisse """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2519
+M70.65,XIII,XIII/M70.65.md,"Bursite trochantérienne - "" Région pelvienne et cuisse """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2562
 M70.7,XIII,XIII/M70.7.md,Autres bursites de la hanche,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2317
-M70.75,XIII,XIII/M70.75.md,"Autres bursites de la hanche - "" Région pelvienne et cuisse """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2516
+M70.75,XIII,XIII/M70.75.md,"Autres bursites de la hanche - "" Région pelvienne et cuisse """,true,true,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2559
 M70.8,XIII,XIII/M70.8.md,Autres affections des tissus mous par sollicitation excessive,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2603
 M70.80,XIII,XIII/M70.80.md,"Autres affections des tissus mous par sollicitation excessive - "" Sièges multiples """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2245
 M70.83,XIII,XIII/M70.83.md,"Autres affections des tissus mous par sollicitation excessive - "" Avant-bras """,true,true,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2373
@@ -9369,16 +9369,16 @@ N01.4,XIV,XIV/N01.4.md,"Syndrome néphritique d'évolution rapide - "" Glomérul
 N01.5,XIV,XIV/N01.5.md,"Syndrome néphritique d'évolution rapide - "" Glomérulonéphrite mésangiocapillaire diffuse """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2095
 N01.6,XIV,XIV/N01.6.md,"Syndrome néphritique d'évolution rapide - "" Maladie à dépôt dense """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1968
 N01.7,XIV,XIV/N01.7.md,"Syndrome néphritique d'évolution rapide - "" Glomérulonéphrite diffuse en croissant """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2241
-N01.70,XIV,XIV/N01.70.md,"Syndrome néphritique d’évolution rapide avec glomérulonéphrite diffuse en croissant, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2114
-N01.79,XIV,XIV/N01.79.md,"Syndromes néphritiques d’évolution rapide avec glomérulonéphrite diffuse en croissant, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2070
+N01.70,XIV,XIV/N01.70.md,"Syndrome néphritique d’évolution rapide avec glomérulonéphrite diffuse en croissant, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2157
+N01.79,XIV,XIV/N01.79.md,"Syndromes néphritiques d’évolution rapide avec glomérulonéphrite diffuse en croissant, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2113
 N01.8,XIV,XIV/N01.8.md,"Syndrome néphritique d'évolution rapide - "" Autres """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2864
 N01.9,XIV,XIV/N01.9.md,"Syndrome néphritique d'évolution rapide - "" Sans précision """,true,false,true,false,true,true,false,true,0,codable,OWL_ANS,emissible,2525
 N02.0,XIV,XIV/N02.0.md,"Hématurie récidivante et persistante - "" Anomalies glomérulaires mineures """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1964
-N02.00,XIV,XIV/N02.00.md,"Hématurie récidivante et persistante avec anomalies glomérulaires mineures, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2160
-N02.09,XIV,XIV/N02.09.md,"Hématuries récidivantes et persistantes avec anomalies glomérulaires mineures, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2063
+N02.00,XIV,XIV/N02.00.md,"Hématurie récidivante et persistante avec anomalies glomérulaires mineures, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2203
+N02.09,XIV,XIV/N02.09.md,"Hématuries récidivantes et persistantes avec anomalies glomérulaires mineures, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2106
 N02.1,XIV,XIV/N02.1.md,"Hématurie récidivante et persistante - "" Lésions glomérulaires segmentaires et focales """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2053
-N02.10,XIV,XIV/N02.10.md,"Hématurie récidivante et persistante avec anomalies glomérulaires segmentaires et focales, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2160
-N02.19,XIV,XIV/N02.19.md,"Hématuries récidivantes et persistantes avec anomalies glomérulaires segmentaires et focales, autres et sans précision",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2064
+N02.10,XIV,XIV/N02.10.md,"Hématurie récidivante et persistante avec anomalies glomérulaires segmentaires et focales, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2203
+N02.19,XIV,XIV/N02.19.md,"Hématuries récidivantes et persistantes avec anomalies glomérulaires segmentaires et focales, autres et sans précision",true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2107
 N02.2,XIV,XIV/N02.2.md,"Hématurie récidivante et persistante - "" Glomérulonéphrite membraneuse diffuse """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1994
 N02.3,XIV,XIV/N02.3.md,"Hématurie récidivante et persistante - "" Glomérulonéphrite proliférative mésangiale diffuse """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2047
 N02.4,XIV,XIV/N02.4.md,"Hématurie récidivante et persistante - "" Glomérulonéphrite proliférative endocapillaire diffuse """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2035
@@ -9389,8 +9389,8 @@ N02.8,XIV,XIV/N02.8.md,"Hématurie récidivante et persistante - "" Autres """,t
 N02.9,XIV,XIV/N02.9.md,"Hématurie récidivante et persistante - "" Sans précision """,true,false,true,false,true,true,false,true,0,codable,OWL_ANS,emissible,2686
 N03.0,XIV,XIV/N03.0.md,"Syndrome néphritique chronique - "" Anomalies glomérulaires mineures """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2058
 N03.1,XIV,XIV/N03.1.md,"Syndrome néphritique chronique - "" Lésions glomérulaires segmentaires et focales """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2350
-N03.10,XIV,XIV/N03.10.md,"Syndrome néphritique chronique avec lésions glomérulaires segmentaires et focales, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2344
-N03.19,XIV,XIV/N03.19.md,"Syndromes néphritiques chroniques avec lésions glomérulaires segmentaires et focales, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2247
+N03.10,XIV,XIV/N03.10.md,"Syndrome néphritique chronique avec lésions glomérulaires segmentaires et focales, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2387
+N03.19,XIV,XIV/N03.19.md,"Syndromes néphritiques chroniques avec lésions glomérulaires segmentaires et focales, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2290
 N03.2,XIV,XIV/N03.2.md,"Syndrome néphritique chronique - "" Glomérulonéphrite membraneuse diffuse """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2189
 N03.3,XIV,XIV/N03.3.md,"Syndrome néphritique chronique - "" Glomérulonéphrite proliférative mésangiale diffuse """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,2037
 N03.30,XIV,XIV/N03.30.md,"Syndrome néphritique chronique avec glomérulonéphrite proliférative mésangiale diffuse, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2229
@@ -9400,12 +9400,12 @@ N03.5,XIV,XIV/N03.5.md,"Syndrome néphritique chronique - "" Glomérulonéphrite
 N03.6,XIV,XIV/N03.6.md,"Syndrome néphritique chronique - "" Maladie à dépôt dense """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2190
 N03.7,XIV,XIV/N03.7.md,"Syndrome néphritique chronique - "" Glomérulonéphrite diffuse en croissant """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2360
 N03.8,XIV,XIV/N03.8.md,"Syndrome néphritique chronique - "" Autres """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2930
-N03.80,XIV,XIV/N03.80.md,"Syndrome néphritique chronique avec autres lésions, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2247
-N03.89,XIV,XIV/N03.89.md,"Syndromes néphritiques chroniques avec autres lésions, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2117
+N03.80,XIV,XIV/N03.80.md,"Syndrome néphritique chronique avec autres lésions, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2290
+N03.89,XIV,XIV/N03.89.md,"Syndromes néphritiques chroniques avec autres lésions, autres et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2160
 N03.9,XIV,XIV/N03.9.md,"Syndrome néphritique chronique - "" Sans précision """,true,false,true,false,true,true,false,true,0,codable,OWL_ANS,emissible,2918
 N04.0,XIV,XIV/N04.0.md,"Syndrome néphrotique - "" Anomalies glomérulaires mineures """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1866
-N04.00,XIV,XIV/N04.00.md,"Syndrome néphrotique avec anomalies glomérulaires mineures, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1861
-N04.09,XIV,XIV/N04.09.md,"Syndrome néphrotique avec anomalies glomérulaires mineures, autre et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1854
+N04.00,XIV,XIV/N04.00.md,"Syndrome néphrotique avec anomalies glomérulaires mineures, avec dépôts d’immunoglobuline A [IgA]",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1904
+N04.09,XIV,XIV/N04.09.md,"Syndrome néphrotique avec anomalies glomérulaires mineures, autre et sans précision",true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1897
 N04.1,XIV,XIV/N04.1.md,"Syndrome néphrotique - "" Lésions glomérulaires segmentaires et focales """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2064
 N04.2,XIV,XIV/N04.2.md,"Syndrome néphrotique - "" Glomérulonéphrite membraneuse diffuse """,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,2026
 N04.3,XIV,XIV/N04.3.md,"Syndrome néphrotique - "" Glomérulonéphrite proliférative mésangiale diffuse """,true,false,true,false,false,false,false,true,0,codable,OWL_ANS,emissible,1704
@@ -10140,14 +10140,14 @@ O71.7,XV,XV/O71.7.md,Hématome pelvien d'origine obstétricale,true,false,true,f
 O71.8,XV,XV/O71.8.md,Autres traumatismes obstétricaux précisés,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1649
 O71.9,XV,XV/O71.9.md,"Traumatisme obstétrical, sans précision",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1212
 O72.0,XV,XV/O72.0.md,Hémorragie de la délivrance [troisième période],true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1453
-O72.00,XV,XV/O72.00.md,"Hémorragie de la délivrance [troisième période], sévère",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1270
-O72.08,XV,XV/O72.08.md,"Hémorragie de la délivrance [troisième période], autre et sans précision",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1287
+O72.00,XV,XV/O72.00.md,"Hémorragie de la délivrance [troisième période], sévère",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1313
+O72.08,XV,XV/O72.08.md,"Hémorragie de la délivrance [troisième période], autre et sans précision",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1330
 O72.1,XV,XV/O72.1.md,Autres hémorragies immédiates du postpartum,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1555
-O72.10,XV,XV/O72.10.md,"Autres hémorragies immédiates du postpartum, sévères",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1246
-O72.18,XV,XV/O72.18.md,Autres hémorragies immédiates du postpartum et sans précision,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1255
+O72.10,XV,XV/O72.10.md,"Autres hémorragies immédiates du postpartum, sévères",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1289
+O72.18,XV,XV/O72.18.md,Autres hémorragies immédiates du postpartum et sans précision,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1298
 O72.2,XV,XV/O72.2.md,"Hémorragie du postpartum, tardive et secondaire",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1450
-O72.20,XV,XV/O72.20.md,"Hémorragie du postpartum, tardive et secondaire, sévère",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1304
-O72.28,XV,XV/O72.28.md,"Hémorragie du postpartum, tardive et secondaire, autre et sans précision",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1321
+O72.20,XV,XV/O72.20.md,"Hémorragie du postpartum, tardive et secondaire, sévère",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1347
+O72.28,XV,XV/O72.28.md,"Hémorragie du postpartum, tardive et secondaire, autre et sans précision",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1364
 O72.3,XV,XV/O72.3.md,Anomalie de la coagulation au cours du postpartum,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1538
 O73.0,XV,XV/O73.0.md,Rétention du placenta sans hémorragie,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1388
 O73.1,XV,XV/O73.1.md,"Rétention partielle du placenta et des membranes, sans hémorragie",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1245
@@ -11712,18 +11712,18 @@ S11.2,XIX,XIX/S11.2.md,Plaie ouverte avec atteinte du pharynx et de l'œsophage 
 S11.7,XIX,XIX/S11.7.md,Plaies ouvertes multiples du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1441
 S11.8,XIX,XIX/S11.8.md,Plaie ouverte d'autres parties du cou,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1817
 S11.9,XIX,XIX/S11.9.md,"Plaie ouverte du cou, partie non précisée",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1473
-S12.00,XIX,XIX/S12.00.md,"Fracture de la première vertèbre cervicale - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1771
-S12.01,XIX,XIX/S12.01.md,"Fracture de la première vertèbre cervicale - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1772
-S12.10,XIX,XIX/S12.10.md,"Fracture de la deuxième vertèbre cervicale - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1770
-S12.11,XIX,XIX/S12.11.md,"Fracture de la deuxième vertèbre cervicale - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1771
+S12.00,XIX,XIX/S12.00.md,"Fracture de la première vertèbre cervicale - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1814
+S12.01,XIX,XIX/S12.01.md,"Fracture de la première vertèbre cervicale - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1815
+S12.10,XIX,XIX/S12.10.md,"Fracture de la deuxième vertèbre cervicale - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1813
+S12.11,XIX,XIX/S12.11.md,"Fracture de la deuxième vertèbre cervicale - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1814
 S12.20,XIX,XIX/S12.20.md,"Fracture d'autres vertèbres cervicales précisées - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1884
 S12.21,XIX,XIX/S12.21.md,"Fracture d'autres vertèbres cervicales précisées - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1885
 S12.70,XIX,XIX/S12.70.md,"Fractures multiples du rachis cervical - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1757
 S12.71,XIX,XIX/S12.71.md,"Fractures multiples du rachis cervical - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1758
-S12.80,XIX,XIX/S12.80.md,"Fracture d'autres parties du cou - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1799
-S12.81,XIX,XIX/S12.81.md,"Fracture d'autres parties du cou - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1800
-S12.90,XIX,XIX/S12.90.md,"Fracture du cou, partie non précisée - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1822
-S12.91,XIX,XIX/S12.91.md,"Fracture du cou, partie non précisée - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1823
+S12.80,XIX,XIX/S12.80.md,"Fracture d'autres parties du cou - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1842
+S12.81,XIX,XIX/S12.81.md,"Fracture d'autres parties du cou - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1843
+S12.90,XIX,XIX/S12.90.md,"Fracture du cou, partie non précisée - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1865
+S12.91,XIX,XIX/S12.91.md,"Fracture du cou, partie non précisée - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1866
 S13.0,XIX,XIX/S13.0.md,Rupture traumatique d'un disque intervertébral cervical,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1530
 S13.1,XIX,XIX/S13.1.md,Luxation d'une vertèbre cervicale,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1705
 S13.2,XIX,XIX/S13.2.md,Luxations de parties autres et non précisées du cou,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1620
@@ -11766,8 +11766,8 @@ S21.2,XIX,XIX/S21.2.md,Plaie ouverte de la paroi thoracique postérieure,true,fa
 S21.7,XIX,XIX/S21.7.md,Plaies ouvertes multiples de la paroi thoracique,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1674
 S21.8,XIX,XIX/S21.8.md,Plaie ouverte d'autres parties du thorax,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1923
 S21.9,XIX,XIX/S21.9.md,"Plaie ouverte du thorax, partie non précisée",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1685
-S22.00,XIX,XIX/S22.00.md,"Fracture d'une vertèbre dorsale - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1975
-S22.01,XIX,XIX/S22.01.md,"Fracture d'une vertèbre dorsale - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1976
+S22.00,XIX,XIX/S22.00.md,"Fracture d'une vertèbre dorsale - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2018
+S22.01,XIX,XIX/S22.01.md,"Fracture d'une vertèbre dorsale - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2019
 S22.10,XIX,XIX/S22.10.md,"Fractures multiples du rachis dorsal - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1946
 S22.11,XIX,XIX/S22.11.md,"Fractures multiples du rachis dorsal - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1947
 S22.20,XIX,XIX/S22.20.md,"Fracture du sternum - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1929
@@ -11776,8 +11776,8 @@ S22.30,XIX,XIX/S22.30.md,"Fracture de côte - "" Fracture fermée """,true,false
 S22.31,XIX,XIX/S22.31.md,"Fracture de côte - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1927
 S22.40,XIX,XIX/S22.40.md,"Fractures multiples de côtes - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1938
 S22.41,XIX,XIX/S22.41.md,"Fractures multiples de côtes - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1939
-S22.50,XIX,XIX/S22.50.md,"Volet costal - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1943
-S22.51,XIX,XIX/S22.51.md,"Volet costal - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1944
+S22.50,XIX,XIX/S22.50.md,"Volet costal - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1986
+S22.51,XIX,XIX/S22.51.md,"Volet costal - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1987
 S22.80,XIX,XIX/S22.80.md,"Fractures d'autres parties des os du thorax - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1953
 S22.81,XIX,XIX/S22.81.md,"Fractures d'autres parties des os du thorax - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1954
 S22.90,XIX,XIX/S22.90.md,"Fracture des os du thorax, partie non précisée - "" Fracture fermée """,true,false,true,false,false,false,false,false,1,interdit_dp_dr,OWL_ANS,emissible,1958
@@ -11864,8 +11864,8 @@ S31.4,XIX,XIX/S31.4.md,Plaie ouverte du vagin et de la vulve,true,false,true,fal
 S31.5,XIX,XIX/S31.5.md,"Plaie ouverte des organes génitaux externes, autres et non précisés",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1750
 S31.7,XIX,XIX/S31.7.md,"Plaies ouvertes multiples de l'abdomen, des lombes et du bassin",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1646
 S31.8,XIX,XIX/S31.8.md,Plaie ouverte de parties autres et non précisées de l'abdomen,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2151
-S32.00,XIX,XIX/S32.00.md,"Fracture d'une vertèbre lombaire - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1937
-S32.01,XIX,XIX/S32.01.md,"Fracture d'une vertèbre lombaire - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1938
+S32.00,XIX,XIX/S32.00.md,"Fracture d'une vertèbre lombaire - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1980
+S32.01,XIX,XIX/S32.01.md,"Fracture d'une vertèbre lombaire - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1981
 S32.10,XIX,XIX/S32.10.md,"Fracture du sacrum - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1891
 S32.11,XIX,XIX/S32.11.md,"Fracture du sacrum - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1892
 S32.20,XIX,XIX/S32.20.md,"Fracture du coccyx - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1891
@@ -11878,8 +11878,8 @@ S32.50,XIX,XIX/S32.50.md,"Fracture du pubis - "" Fracture fermée """,true,false
 S32.51,XIX,XIX/S32.51.md,"Fracture du pubis - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1891
 S32.70,XIX,XIX/S32.70.md,"Fractures multiples du rachis lombaire et du bassin - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1924
 S32.71,XIX,XIX/S32.71.md,"Fractures multiples du rachis lombaire et du bassin - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1925
-S32.80,XIX,XIX/S32.80.md,"Fracture de parties autres et non précisées du rachis lombaire et du bassin - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2016
-S32.81,XIX,XIX/S32.81.md,"Fracture de parties autres et non précisées du rachis lombaire et du bassin - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2017
+S32.80,XIX,XIX/S32.80.md,"Fracture de parties autres et non précisées du rachis lombaire et du bassin - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2059
+S32.81,XIX,XIX/S32.81.md,"Fracture de parties autres et non précisées du rachis lombaire et du bassin - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2060
 S33.0,XIX,XIX/S33.0.md,Rupture traumatique d'un disque intervertébral lombaire,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1769
 S33.1,XIX,XIX/S33.1.md,Luxation d'une vertèbre lombaire,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1865
 S33.2,XIX,XIX/S33.2.md,Luxation des articulations sacro-iliaque et sacrococcygienne,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1889
@@ -12245,22 +12245,22 @@ S81.8,XIX,XIX/S81.8.md,Plaie ouverte d'autres parties de la jambe,true,false,tru
 S81.9,XIX,XIX/S81.9.md,"Plaie ouverte de la jambe, partie non précisée",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1412
 S82.00,XIX,XIX/S82.00.md,"Fracture de la rotule - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1392
 S82.01,XIX,XIX/S82.01.md,"Fracture de la rotule - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1393
-S82.10,XIX,XIX/S82.10.md,"Fracture de l'extrémité supérieure du tibia - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1702
-S82.11,XIX,XIX/S82.11.md,"Fracture de l'extrémité supérieure du tibia - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1703
-S82.20,XIX,XIX/S82.20.md,"Fracture de la diaphyse du tibia - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1450
-S82.21,XIX,XIX/S82.21.md,"Fracture de la diaphyse du tibia - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1451
-S82.30,XIX,XIX/S82.30.md,"Fracture de l'extrémité inférieure du tibia - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1556
-S82.31,XIX,XIX/S82.31.md,"Fracture de l'extrémité inférieure du tibia - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1557
+S82.10,XIX,XIX/S82.10.md,"Fracture de l'extrémité supérieure du tibia - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1745
+S82.11,XIX,XIX/S82.11.md,"Fracture de l'extrémité supérieure du tibia - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1746
+S82.20,XIX,XIX/S82.20.md,"Fracture de la diaphyse du tibia - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1493
+S82.21,XIX,XIX/S82.21.md,"Fracture de la diaphyse du tibia - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1494
+S82.30,XIX,XIX/S82.30.md,"Fracture de l'extrémité inférieure du tibia - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1599
+S82.31,XIX,XIX/S82.31.md,"Fracture de l'extrémité inférieure du tibia - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1600
 S82.40,XIX,XIX/S82.40.md,"Fracture du péroné seul - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1489
 S82.41,XIX,XIX/S82.41.md,"Fracture du péroné seul - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1490
-S82.50,XIX,XIX/S82.50.md,"Fracture de la malléole interne - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1450
-S82.51,XIX,XIX/S82.51.md,"Fracture de la malléole interne - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1451
-S82.60,XIX,XIX/S82.60.md,"Fracture de la malléole externe - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1451
-S82.61,XIX,XIX/S82.61.md,"Fracture de la malléole externe - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1452
+S82.50,XIX,XIX/S82.50.md,"Fracture de la malléole interne - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1493
+S82.51,XIX,XIX/S82.51.md,"Fracture de la malléole interne - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1494
+S82.60,XIX,XIX/S82.60.md,"Fracture de la malléole externe - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1494
+S82.61,XIX,XIX/S82.61.md,"Fracture de la malléole externe - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1495
 S82.70,XIX,XIX/S82.70.md,"Fractures multiples de la jambe - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1588
 S82.71,XIX,XIX/S82.71.md,"Fractures multiples de la jambe - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1589
-S82.80,XIX,XIX/S82.80.md,"Fractures d'autres parties de la jambe - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1480
-S82.81,XIX,XIX/S82.81.md,"Fractures d'autres parties de la jambe - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1481
+S82.80,XIX,XIX/S82.80.md,"Fractures d'autres parties de la jambe - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1523
+S82.81,XIX,XIX/S82.81.md,"Fractures d'autres parties de la jambe - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1524
 S82.90,XIX,XIX/S82.90.md,"Fracture de la jambe, partie non précisée - "" Fracture fermée """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1412
 S82.91,XIX,XIX/S82.91.md,"Fracture de la jambe, partie non précisée - "" Fracture ouverte """,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1413
 S83.0,XIX,XIX/S83.0.md,Luxation de la rotule,true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,1495
@@ -12503,54 +12503,54 @@ T19.2,XIX,XIX/T19.2.md,Corps étranger dans la vulve et le vagin,false,false,tru
 T19.3,XIX,XIX/T19.3.md,Corps étranger dans l'utérus [toute partie],false,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1348
 T19.8,XIX,XIX/T19.8.md,Corps étranger de localisations autres et multiples dans les voies génito-urinaires,false,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1621
 T19.9,XIX,XIX/T19.9.md,"Corps étranger dans les voies génito-urinaires, partie non précisée",false,false,true,false,false,false,false,false,1,interdit_dp_dr,OWL_ANS,emissible,1345
-T20.0,XIX,XIX/T20.0.md,"Brulure de la tête et du cou, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2666
-T20.1,XIX,XIX/T20.1.md,Brulure du premier degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2664
-T20.2,XIX,XIX/T20.2.md,Brulure du deuxième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2665
-T20.3,XIX,XIX/T20.3.md,Brulure du troisième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2666
-T20.4,XIX,XIX/T20.4.md,"Corrosion de la tête et du cou, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2725
-T20.5,XIX,XIX/T20.5.md,Corrosion du premier degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2666
-T20.6,XIX,XIX/T20.6.md,Corrosion du deuxième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2667
-T20.7,XIX,XIX/T20.7.md,Corrosion du troisième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2668
-T21.0,XIX,XIX/T21.0.md,"Brulure du tronc, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2726
-T21.1,XIX,XIX/T21.1.md,Brulure du premier degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2724
-T21.2,XIX,XIX/T21.2.md,Brulure du deuxième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2725
-T21.3,XIX,XIX/T21.3.md,Brulure du troisième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2726
-T21.4,XIX,XIX/T21.4.md,"Corrosion du tronc, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2786
-T21.5,XIX,XIX/T21.5.md,Corrosion du premier degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2726
-T21.6,XIX,XIX/T21.6.md,Corrosion du deuxième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2727
-T21.7,XIX,XIX/T21.7.md,Corrosion du troisième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2728
-T22.0,XIX,XIX/T22.0.md,"Brulure de l'épaule et du membre supérieur, sauf poignet et main, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2544
-T22.1,XIX,XIX/T22.1.md,"Brulure du premier degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2542
-T22.2,XIX,XIX/T22.2.md,"Brulure du deuxième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2543
-T22.3,XIX,XIX/T22.3.md,"Brulure du troisième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2544
-T22.4,XIX,XIX/T22.4.md,"Corrosion de l'épaule et du membre supérieur, sauf poignet et main, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2546
-T22.5,XIX,XIX/T22.5.md,"Corrosion du premier degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2544
-T22.6,XIX,XIX/T22.6.md,"Corrosion du deuxième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2545
-T22.7,XIX,XIX/T22.7.md,"Corrosion du troisième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2546
-T23.0,XIX,XIX/T23.0.md,"Brulure du poignet et de la main, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2268
-T23.1,XIX,XIX/T23.1.md,Brulure du premier degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2266
-T23.2,XIX,XIX/T23.2.md,Brulure du deuxième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2267
-T23.3,XIX,XIX/T23.3.md,Brulure du troisième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2268
-T23.4,XIX,XIX/T23.4.md,"Corrosion du poignet et de la main, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2327
-T23.5,XIX,XIX/T23.5.md,Corrosion du premier degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2268
-T23.6,XIX,XIX/T23.6.md,Corrosion du deuxième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2269
-T23.7,XIX,XIX/T23.7.md,Corrosion du troisième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2270
-T24.0,XIX,XIX/T24.0.md,"Brulure de la hanche et du membre inférieur, sauf cheville et pied, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2407
-T24.1,XIX,XIX/T24.1.md,"Brulure du premier degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2405
-T24.2,XIX,XIX/T24.2.md,"Brulure du deuxième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2406
-T24.3,XIX,XIX/T24.3.md,"Brulure du troisième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2407
-T24.4,XIX,XIX/T24.4.md,"Corrosion de la hanche et du membre inférieur, sauf cheville et pied, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2409
-T24.5,XIX,XIX/T24.5.md,"Corrosion du premier degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2407
-T24.6,XIX,XIX/T24.6.md,"Corrosion du deuxième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2408
-T24.7,XIX,XIX/T24.7.md,"Corrosion du troisième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2409
-T25.0,XIX,XIX/T25.0.md,"Brulure de la cheville et du pied, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2205
-T25.1,XIX,XIX/T25.1.md,Brulure du premier degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2203
-T25.2,XIX,XIX/T25.2.md,Brulure du deuxième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2204
-T25.3,XIX,XIX/T25.3.md,Brulure du troisième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2205
-T25.4,XIX,XIX/T25.4.md,"Corrosion de la cheville et du pied, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2264
-T25.5,XIX,XIX/T25.5.md,Corrosion du premier degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2205
-T25.6,XIX,XIX/T25.6.md,Corrosion du deuxième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2206
-T25.7,XIX,XIX/T25.7.md,Corrosion du troisième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2207
+T20.0,XIX,XIX/T20.0.md,"Brulure de la tête et du cou, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2705
+T20.1,XIX,XIX/T20.1.md,Brulure du premier degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2703
+T20.2,XIX,XIX/T20.2.md,Brulure du deuxième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2704
+T20.3,XIX,XIX/T20.3.md,Brulure du troisième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2705
+T20.4,XIX,XIX/T20.4.md,"Corrosion de la tête et du cou, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2764
+T20.5,XIX,XIX/T20.5.md,Corrosion du premier degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2705
+T20.6,XIX,XIX/T20.6.md,Corrosion du deuxième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2706
+T20.7,XIX,XIX/T20.7.md,Corrosion du troisième degré de la tête et du cou,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2707
+T21.0,XIX,XIX/T21.0.md,"Brulure du tronc, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2765
+T21.1,XIX,XIX/T21.1.md,Brulure du premier degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2763
+T21.2,XIX,XIX/T21.2.md,Brulure du deuxième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2764
+T21.3,XIX,XIX/T21.3.md,Brulure du troisième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2765
+T21.4,XIX,XIX/T21.4.md,"Corrosion du tronc, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2825
+T21.5,XIX,XIX/T21.5.md,Corrosion du premier degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2765
+T21.6,XIX,XIX/T21.6.md,Corrosion du deuxième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2766
+T21.7,XIX,XIX/T21.7.md,Corrosion du troisième degré du tronc,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2767
+T22.0,XIX,XIX/T22.0.md,"Brulure de l'épaule et du membre supérieur, sauf poignet et main, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2583
+T22.1,XIX,XIX/T22.1.md,"Brulure du premier degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2581
+T22.2,XIX,XIX/T22.2.md,"Brulure du deuxième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2582
+T22.3,XIX,XIX/T22.3.md,"Brulure du troisième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2583
+T22.4,XIX,XIX/T22.4.md,"Corrosion de l'épaule et du membre supérieur, sauf poignet et main, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2585
+T22.5,XIX,XIX/T22.5.md,"Corrosion du premier degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2583
+T22.6,XIX,XIX/T22.6.md,"Corrosion du deuxième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2584
+T22.7,XIX,XIX/T22.7.md,"Corrosion du troisième degré de l'épaule et du membre supérieur, sauf poignet et main",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2585
+T23.0,XIX,XIX/T23.0.md,"Brulure du poignet et de la main, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2307
+T23.1,XIX,XIX/T23.1.md,Brulure du premier degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2305
+T23.2,XIX,XIX/T23.2.md,Brulure du deuxième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2306
+T23.3,XIX,XIX/T23.3.md,Brulure du troisième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2307
+T23.4,XIX,XIX/T23.4.md,"Corrosion du poignet et de la main, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2366
+T23.5,XIX,XIX/T23.5.md,Corrosion du premier degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2307
+T23.6,XIX,XIX/T23.6.md,Corrosion du deuxième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2308
+T23.7,XIX,XIX/T23.7.md,Corrosion du troisième degré du poignet et de la main,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2309
+T24.0,XIX,XIX/T24.0.md,"Brulure de la hanche et du membre inférieur, sauf cheville et pied, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2446
+T24.1,XIX,XIX/T24.1.md,"Brulure du premier degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2444
+T24.2,XIX,XIX/T24.2.md,"Brulure du deuxième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2445
+T24.3,XIX,XIX/T24.3.md,"Brulure du troisième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2446
+T24.4,XIX,XIX/T24.4.md,"Corrosion de la hanche et du membre inférieur, sauf cheville et pied, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2448
+T24.5,XIX,XIX/T24.5.md,"Corrosion du premier degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2446
+T24.6,XIX,XIX/T24.6.md,"Corrosion du deuxième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2447
+T24.7,XIX,XIX/T24.7.md,"Corrosion du troisième degré de la hanche et du membre inférieur, sauf cheville et pied",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2448
+T25.0,XIX,XIX/T25.0.md,"Brulure de la cheville et du pied, degré non précisé",true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2244
+T25.1,XIX,XIX/T25.1.md,Brulure du premier degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2242
+T25.2,XIX,XIX/T25.2.md,Brulure du deuxième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2243
+T25.3,XIX,XIX/T25.3.md,Brulure du troisième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2244
+T25.4,XIX,XIX/T25.4.md,"Corrosion de la cheville et du pied, degré non précisé",true,false,true,false,true,false,false,false,0,codable,OWL_ANS,emissible,2303
+T25.5,XIX,XIX/T25.5.md,Corrosion du premier degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2244
+T25.6,XIX,XIX/T25.6.md,Corrosion du deuxième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2245
+T25.7,XIX,XIX/T25.7.md,Corrosion du troisième degré de la cheville et du pied,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,2246
 T26.0,XIX,XIX/T26.0.md,Brulure de la paupière et de la région périoculaire,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1650
 T26.1,XIX,XIX/T26.1.md,Brulure de la cornée et du sac conjonctival,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1642
 T26.2,XIX,XIX/T26.2.md,Brulure provoquant la rupture et la destruction du globe oculaire,true,false,true,false,false,false,false,false,0,codable,OWL_ANS,emissible,1664
@@ -14417,71 +14417,71 @@ Y65.5,XX,XX/Y65.5.md,Exécution d'une intervention non appropriée,true,false,tr
 Y65.8,XX,XX/Y65.8.md,Autres accidents et complications précisés au cours d'actes médicaux et chirurgicaux,true,false,true,true,false,false,false,true,2,cause_externe,OWL_ANS,emissible,4088
 Y66,XX,XX/Y66.md,Non-administration de soins médicaux et chirurgicaux,true,false,true,true,false,false,false,true,2,cause_externe,OWL_ANS,emissible,3638
 Y69,XX,XX/Y69.md,"Accident et complication au cours d'un acte médical et chirurgical, sans précision",true,false,true,true,false,false,false,true,2,cause_externe,OWL_ANS,emissible,3595
-Y70.0,XX,XX/Y70.0.md,"Appareils d'anesthésiologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3867
-Y70.1,XX,XX/Y70.1.md,"Appareils d'anesthésiologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3886
-Y70.2,XX,XX/Y70.2.md,"Appareils d'anesthésiologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3881
-Y70.3,XX,XX/Y70.3.md,"Appareils d'anesthésiologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3901
-Y70.8,XX,XX/Y70.8.md,"Appareils d'anesthésiologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4419
-Y71.0,XX,XX/Y71.0.md,"Appareils cardiovasculaires, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3867
-Y71.1,XX,XX/Y71.1.md,"Appareils cardiovasculaires, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3886
-Y71.2,XX,XX/Y71.2.md,"Appareils cardiovasculaires, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3881
-Y71.3,XX,XX/Y71.3.md,"Appareils cardiovasculaires, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3901
-Y71.8,XX,XX/Y71.8.md,"Appareils cardiovasculaires, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4419
-Y72.0,XX,XX/Y72.0.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3875
-Y72.1,XX,XX/Y72.1.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3894
-Y72.2,XX,XX/Y72.2.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3889
-Y72.3,XX,XX/Y72.3.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3909
-Y72.8,XX,XX/Y72.8.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4459
-Y73.0,XX,XX/Y73.0.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3894
-Y73.1,XX,XX/Y73.1.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3913
-Y73.2,XX,XX/Y73.2.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3908
-Y73.3,XX,XX/Y73.3.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3928
-Y73.8,XX,XX/Y73.8.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4554
-Y74.0,XX,XX/Y74.0.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3884
-Y74.1,XX,XX/Y74.1.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3903
-Y74.2,XX,XX/Y74.2.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3898
-Y74.3,XX,XX/Y74.3.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3918
-Y74.8,XX,XX/Y74.8.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4504
-Y75.0,XX,XX/Y75.0.md,"Appareils utilisés en neurologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3872
-Y75.1,XX,XX/Y75.1.md,"Appareils utilisés en neurologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3891
-Y75.2,XX,XX/Y75.2.md,"Appareils utilisés en neurologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3886
-Y75.3,XX,XX/Y75.3.md,"Appareils utilisés en neurologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3906
-Y75.8,XX,XX/Y75.8.md,"Appareils utilisés en neurologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4444
-Y76.0,XX,XX/Y76.0.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3891
-Y76.1,XX,XX/Y76.1.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3910
-Y76.2,XX,XX/Y76.2.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3905
-Y76.3,XX,XX/Y76.3.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3925
-Y76.8,XX,XX/Y76.8.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4539
-Y77.0,XX,XX/Y77.0.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3875
-Y77.1,XX,XX/Y77.1.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3894
-Y77.2,XX,XX/Y77.2.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3889
-Y77.3,XX,XX/Y77.3.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3909
-Y77.8,XX,XX/Y77.8.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4459
-Y78.0,XX,XX/Y78.0.md,"Appareils utilisés en radiologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3872
-Y78.1,XX,XX/Y78.1.md,"Appareils utilisés en radiologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3891
-Y78.2,XX,XX/Y78.2.md,"Appareils utilisés en radiologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3886
-Y78.3,XX,XX/Y78.3.md,"Appareils utilisés en radiologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3906
-Y78.8,XX,XX/Y78.8.md,"Appareils utilisés en radiologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4444
-Y79.0,XX,XX/Y79.0.md,"Appareils orthopédiques, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3863
-Y79.1,XX,XX/Y79.1.md,"Appareils orthopédiques, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3882
-Y79.2,XX,XX/Y79.2.md,"Appareils orthopédiques, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3877
-Y79.3,XX,XX/Y79.3.md,"Appareils orthopédiques, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3897
-Y79.8,XX,XX/Y79.8.md,"Appareils orthopédiques, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4399
-Y80.0,XX,XX/Y80.0.md,"Appareils de médecine physique, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3870
-Y80.1,XX,XX/Y80.1.md,"Appareils de médecine physique, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3889
-Y80.2,XX,XX/Y80.2.md,"Appareils de médecine physique, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3884
-Y80.3,XX,XX/Y80.3.md,"Appareils de médecine physique, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3904
-Y80.8,XX,XX/Y80.8.md,"Appareils de médecine physique, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4434
-Y81.0,XX,XX/Y81.0.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3894
-Y81.1,XX,XX/Y81.1.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3913
-Y81.2,XX,XX/Y81.2.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3908
-Y81.3,XX,XX/Y81.3.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3928
-Y81.8,XX,XX/Y81.8.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4554
-Y82.0,XX,XX/Y82.0.md,"Appareils associés à des accidents, autres et sans précision - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3874
-Y82.1,XX,XX/Y82.1.md,"Appareils associés à des accidents, autres et sans précision - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3893
-Y82.2,XX,XX/Y82.2.md,"Appareils associés à des accidents, autres et sans précision - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3888
-Y82.3,XX,XX/Y82.3.md,"Appareils associés à des accidents, autres et sans précision - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3908
-Y82.8,XX,XX/Y82.8.md,"Appareils associés à des accidents, autres et sans précision - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4454
+Y70.0,XX,XX/Y70.0.md,"Appareils d'anesthésiologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3906
+Y70.1,XX,XX/Y70.1.md,"Appareils d'anesthésiologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3925
+Y70.2,XX,XX/Y70.2.md,"Appareils d'anesthésiologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3920
+Y70.3,XX,XX/Y70.3.md,"Appareils d'anesthésiologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3940
+Y70.8,XX,XX/Y70.8.md,"Appareils d'anesthésiologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4458
+Y71.0,XX,XX/Y71.0.md,"Appareils cardiovasculaires, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3906
+Y71.1,XX,XX/Y71.1.md,"Appareils cardiovasculaires, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3925
+Y71.2,XX,XX/Y71.2.md,"Appareils cardiovasculaires, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3920
+Y71.3,XX,XX/Y71.3.md,"Appareils cardiovasculaires, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3940
+Y71.8,XX,XX/Y71.8.md,"Appareils cardiovasculaires, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4458
+Y72.0,XX,XX/Y72.0.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3914
+Y72.1,XX,XX/Y72.1.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3933
+Y72.2,XX,XX/Y72.2.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3928
+Y72.3,XX,XX/Y72.3.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3948
+Y72.8,XX,XX/Y72.8.md,"Appareils oto-rhino-laryngologiques, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4498
+Y73.0,XX,XX/Y73.0.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3933
+Y73.1,XX,XX/Y73.1.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3952
+Y73.2,XX,XX/Y73.2.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3947
+Y73.3,XX,XX/Y73.3.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3967
+Y73.8,XX,XX/Y73.8.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4593
+Y74.0,XX,XX/Y74.0.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3923
+Y74.1,XX,XX/Y74.1.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3942
+Y74.2,XX,XX/Y74.2.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3937
+Y74.3,XX,XX/Y74.3.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3957
+Y74.8,XX,XX/Y74.8.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4543
+Y75.0,XX,XX/Y75.0.md,"Appareils utilisés en neurologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3911
+Y75.1,XX,XX/Y75.1.md,"Appareils utilisés en neurologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3930
+Y75.2,XX,XX/Y75.2.md,"Appareils utilisés en neurologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3925
+Y75.3,XX,XX/Y75.3.md,"Appareils utilisés en neurologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3945
+Y75.8,XX,XX/Y75.8.md,"Appareils utilisés en neurologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4483
+Y76.0,XX,XX/Y76.0.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3930
+Y76.1,XX,XX/Y76.1.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3949
+Y76.2,XX,XX/Y76.2.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3944
+Y76.3,XX,XX/Y76.3.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3964
+Y76.8,XX,XX/Y76.8.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4578
+Y77.0,XX,XX/Y77.0.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3914
+Y77.1,XX,XX/Y77.1.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3933
+Y77.2,XX,XX/Y77.2.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3928
+Y77.3,XX,XX/Y77.3.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3948
+Y77.8,XX,XX/Y77.8.md,"Appareils utilisés en ophtalmologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4498
+Y78.0,XX,XX/Y78.0.md,"Appareils utilisés en radiologie, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3911
+Y78.1,XX,XX/Y78.1.md,"Appareils utilisés en radiologie, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3930
+Y78.2,XX,XX/Y78.2.md,"Appareils utilisés en radiologie, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3925
+Y78.3,XX,XX/Y78.3.md,"Appareils utilisés en radiologie, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3945
+Y78.8,XX,XX/Y78.8.md,"Appareils utilisés en radiologie, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4483
+Y79.0,XX,XX/Y79.0.md,"Appareils orthopédiques, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3902
+Y79.1,XX,XX/Y79.1.md,"Appareils orthopédiques, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3921
+Y79.2,XX,XX/Y79.2.md,"Appareils orthopédiques, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3916
+Y79.3,XX,XX/Y79.3.md,"Appareils orthopédiques, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3936
+Y79.8,XX,XX/Y79.8.md,"Appareils orthopédiques, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4438
+Y80.0,XX,XX/Y80.0.md,"Appareils de médecine physique, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3909
+Y80.1,XX,XX/Y80.1.md,"Appareils de médecine physique, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3928
+Y80.2,XX,XX/Y80.2.md,"Appareils de médecine physique, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3923
+Y80.3,XX,XX/Y80.3.md,"Appareils de médecine physique, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3943
+Y80.8,XX,XX/Y80.8.md,"Appareils de médecine physique, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4473
+Y81.0,XX,XX/Y81.0.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3933
+Y81.1,XX,XX/Y81.1.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3952
+Y81.2,XX,XX/Y81.2.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3947
+Y81.3,XX,XX/Y81.3.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3967
+Y81.8,XX,XX/Y81.8.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4593
+Y82.0,XX,XX/Y82.0.md,"Appareils associés à des accidents, autres et sans précision - "" Appareil pour diagnostic et monitorage """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3913
+Y82.1,XX,XX/Y82.1.md,"Appareils associés à des accidents, autres et sans précision - "" Appareil pour traitement (non chirurgical) et rééducation """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3932
+Y82.2,XX,XX/Y82.2.md,"Appareils associés à des accidents, autres et sans précision - "" Prothèse et autres implants, matériel et accessoires """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3927
+Y82.3,XX,XX/Y82.3.md,"Appareils associés à des accidents, autres et sans précision - "" Instruments, matériaux et appareils chirurgicaux (y compris les sutures) """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,3947
+Y82.8,XX,XX/Y82.8.md,"Appareils associés à des accidents, autres et sans précision - "" Appareils divers, non classés ailleurs """,true,false,true,true,false,true,false,true,2,cause_externe,OWL_ANS,emissible,4493
 Y83.0,XX,XX/Y83.0.md,Intervention chirurgicale avec transplantation d'un organe entier,true,false,true,true,false,false,false,true,2,cause_externe,OWL_ANS,emissible,3646
 Y83.1,XX,XX/Y83.1.md,Intervention chirurgicale avec implantation d'une prothèse interne,true,false,true,true,false,false,false,true,2,cause_externe,OWL_ANS,emissible,3647
 Y83.2,XX,XX/Y83.2.md,"Intervention chirurgicale avec anastomose, pontage ou greffe",true,false,true,true,false,false,false,true,2,cause_externe,OWL_ANS,emissible,3641
@@ -14824,8 +14824,8 @@ Z48.9,XXI,XXI/Z48.9.md,"Soin de contrôle chirurgical, sans précision",false,fa
 Z49.0,XXI,XXI/Z49.0.md,Soins préparatoires en vue d'une dialyse,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,1986
 Z49.1,XXI,XXI/Z49.1.md,Dialyse extracorporelle,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,1775
 Z49.2,XXI,XXI/Z49.2.md,Autres dialyses,true,false,true,false,true,false,false,true,0,codable,OWL_ANS,emissible,1378
-Z49.20,XXI,XXI/Z49.20.md,Séance de dialyse péritonéale automatisée [DPA],true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,1715
-Z49.21,XXI,XXI/Z49.21.md,Séance de dialyse péritonéale continue ambulatoire [DPCA],true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,1647
+Z49.20,XXI,XXI/Z49.20.md,Séance de dialyse péritonéale automatisée [DPA],true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,1758
+Z49.21,XXI,XXI/Z49.21.md,Séance de dialyse péritonéale continue ambulatoire [DPCA],true,false,true,true,false,false,false,true,0,codable,OWL_ANS,emissible,1690
 Z50.0,XXI,XXI/Z50.0.md,Rééducation cardiaque,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,1601
 Z50.1,XXI,XXI/Z50.1.md,Autres thérapies physiques,true,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,1662
 Z50.2,XXI,XXI/Z50.2.md,Sevrage d'alcool,false,false,true,true,true,false,false,true,0,codable,OWL_ANS,emissible,1516

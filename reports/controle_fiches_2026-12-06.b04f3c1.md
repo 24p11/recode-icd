@@ -1,6 +1,6 @@
 # Contrôle des fiches — version 2026-12-06.b04f3c1
 
-Kit **atih-2025** · commit des intrants `b04f3c1` (2026-12-06T12:45:08+01:00) · verdict : **VERT** (0 écart(s) non arbitré(s)).
+Kit **atih-2025** · commit des intrants `b04f3c1` (2026-12-06T12:45:08+01:00) · verdict : **ROUGE** (7248 écart(s) non arbitré(s)).
 
 Produit par `recode-icd controle-fiches` : les fiches RENDUES, lues par l'index, confrontées aux données. Détail ligne à ligne : `controle_fiches_formulations.csv`, `controle_fiches_ecarts.csv`, `controle_fiches_sans_rendu.csv`.
 
@@ -11,8 +11,12 @@ Produit par `recode-icd controle-fiches` : les fiches RENDUES, lues par l'index,
 | zero formulation d origine inconnue | tenu |
 | zero formulation d origine non admise | tenu |
 | zero fiche sans rendu inexpliquee | tenu |
-| zero ecart non arbitre | tenu |
+| zero ecart non arbitre | **VIOLÉ** |
 | arbre propre | tenu |
+
+## Avertissements
+
+- rapport RE-PRODUIT le 2026-12-06 par l'outil étendu (contrôles du Périmètre clinique et des fiches catégories ajoutés après coup) : le rapport initial de cette version, vert, ne couvrait que les exclusions des fiches feuilles
 
 ## Chiffres des bibliothèques
 
@@ -190,7 +194,12 @@ Origine inconnue : **0** · origine non admise (R1 ou registre) : **0**.
 
 ## Volet B — écarts fiches ↔ données
 
-Zéro écart sur les contrôles consignes, statut MCO, exclusions héritées, index et tampon.
+| Contrôle / sens | Écarts | Arbitrés | Non arbitrés |
+|---|---|---|---|
+| exclusions/en_trop | 357 | 0 | 357 |
+| exclusions/manquante | 39 | 0 | 39 |
+| perimetre/en_trop | 3072 | 0 | 3072 |
+| perimetre/manquante | 3780 | 0 | 3780 |
 
 ## Delta contre la version précédente
 
@@ -198,6 +207,9 @@ Version précédente : **2026-12-06.25df55d**.
 
 | Indicateur | Avant | Après | Δ |
 |---|---|---|---|
-| ecarts.exclusions/en_trop.total | 4667 | 0 | -4667 |
+| ecarts.exclusions/en_trop.total | 4667 | 357 | -4310 |
+| ecarts.exclusions/manquante.total | 0 | 39 | +39 |
+| ecarts.perimetre/en_trop.total | 0 | 3072 | +3072 |
+| ecarts.perimetre/manquante.total | 0 | 3780 | +3780 |
 | ecarts.tampon/absente.total | 3 | 0 | -3 |
-| ecarts_non_arbitres | 4670 | 0 | -4670 |
+| ecarts_non_arbitres | 4670 | 7248 | +2578 |

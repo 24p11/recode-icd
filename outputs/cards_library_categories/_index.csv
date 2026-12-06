@@ -349,7 +349,7 @@ E05,IV,IV/E05.md,Thyréotoxicose [hyperthyroïdie],8,true,true,true,3,pere_inter
 E06,IV,IV/E06.md,Thyroïdite,7,true,true,true,3,pere_interdit,2892
 E07,IV,IV/E07.md,Autres affections de la thyroïde,4,true,true,true,3,pere_interdit,2451
 E10,IV,IV/E10.md,Diabète sucré de type 1,10,true,true,true,3,pere_interdit,4241
-E11,IV,IV/E11.md,Diabète sucré de type 2,10,true,true,true,3,pere_interdit,3825
+E11,IV,IV/E11.md,Diabète sucré de type 2,10,true,true,true,3,pere_interdit,4138
 E12,IV,IV/E12.md,Diabète sucré de malnutrition,10,true,true,true,3,pere_interdit,3790
 E13,IV,IV/E13.md,Autres diabètes sucrés précisés,10,true,true,true,3,pere_interdit,4393
 E14,IV,IV/E14.md,"Diabète sucré, sans précision",10,true,true,true,3,pere_interdit,4142
@@ -391,7 +391,7 @@ E61,IV,IV/E61.md,Carences en autres éléments nutritionnels,10,false,true,true,
 E63,IV,IV/E63.md,Autres carences nutritionnelles,4,true,true,true,3,pere_interdit,2257
 E64,IV,IV/E64.md,Séquelles de malnutrition et autres carences nutritionnelles,6,false,true,true,3,pere_interdit,1879
 E65,IV,IV/E65.md,Adiposité localisée,0,true,true,true,0,codable,975
-E66,IV,IV/E66.md,Obésité et surpoids,5,true,true,true,3,pere_interdit,1983
+E66,IV,IV/E66.md,Obésité et surpoids,5,true,true,true,3,pere_interdit,2073
 E67,IV,IV/E67.md,Autres excès d'apport,5,false,true,true,3,pere_interdit,1062
 E68,IV,IV/E68.md,Séquelles d'excès d'apport,0,false,true,true,4,interdit_dp,887
 E70,IV,IV/E70.md,Anomalies du métabolisme des acides aminés aromatiques,6,true,true,true,3,pere_interdit,2713
@@ -405,54 +405,54 @@ E77,IV,IV/E77.md,Anomalies du métabolisme des glycoprotéines,4,true,true,true,
 E78,IV,IV/E78.md,Anomalies du métabolisme des lipoprotéines et autres lipidémies,9,true,true,true,3,pere_interdit,4495
 E79,IV,IV/E79.md,Anomalies du métabolisme de la purine et de la pyrimidine,4,true,true,true,3,pere_interdit,2591
 E80,IV,IV/E80.md,Anomalies du métabolisme de la porphyrine et de la bilirubine,8,true,true,true,3,pere_interdit,2689
-E83,IV,IV/E83.md,Anomalies du métabolisme des minéraux,8,true,true,true,3,pere_interdit,3535
+E83,IV,IV/E83.md,Anomalies du métabolisme des minéraux,8,true,true,true,3,pere_interdit,3605
 E84,IV,IV/E84.md,Fibrose kystique du pancréas,4,true,true,true,3,pere_interdit,2319
 E85,IV,IV/E85.md,Amylose,7,true,true,true,3,pere_interdit,2427
 E86,IV,IV/E86.md,Hypovolémie,0,true,true,true,0,codable,2022
-E87,IV,IV/E87.md,Autres déséquilibres hydroélectrolytiques et acidobasiques,9,true,true,true,3,pere_interdit,3024
+E87,IV,IV/E87.md,Autres déséquilibres hydroélectrolytiques et acidobasiques,9,true,true,true,3,pere_interdit,3159
 E88,IV,IV/E88.md,Autres anomalies métaboliques,6,true,true,true,3,pere_interdit,2969
 E89,IV,IV/E89.md,"Anomalies endocriniennes et métaboliques après un acte à visée diagnostique et thérapeutique, non classées ailleurs",9,true,true,true,3,pere_interdit,3269
 E90,IV,IV/E90.md,Anomalies nutritionnelles et métaboliques au cours de maladies classées ailleurs,0,false,true,false,0,codable,1001
-F00,V,V/F00.md,Démence de la maladie d'Alzheimer,4,true,true,true,3,pere_interdit,2988
-F01,V,V/F01.md,Démence vasculaire,6,true,true,true,3,pere_interdit,2218
-F02,V,V/F02.md,Démence au cours d'autres maladies classées ailleurs,6,true,true,true,3,pere_interdit,4065
-F03,V,V/F03.md,"Démence, sans précision",0,true,true,true,0,codable,1732
+F00,V,V/F00.md,Démence de la maladie d'Alzheimer,4,true,true,true,3,pere_interdit,3078
+F01,V,V/F01.md,Démence vasculaire,6,true,true,true,3,pere_interdit,2263
+F02,V,V/F02.md,Démence au cours d'autres maladies classées ailleurs,6,true,true,true,3,pere_interdit,4155
+F03,V,V/F03.md,"Démence, sans précision",5,true,true,true,0,codable,2463
 F04,V,V/F04.md,"Syndrome amnésique organique, non induit par l'alcool et d'autres substances psychoactives",0,true,true,true,0,codable,2140
 F05,V,V/F05.md,"Délirium, non induit par l'alcool et d'autres substances psychoactives",4,true,true,true,3,pere_interdit,2815
-F06,V,V/F06.md,"Autres troubles mentaux dus à une lésion cérébrale et un dysfonctionnement cérébral, et à une affection somatique",10,true,true,true,3,pere_interdit,3960
+F06,V,V/F06.md,"Autres troubles mentaux dus à une lésion cérébrale et un dysfonctionnement cérébral, et à une affection somatique",10,true,true,true,3,pere_interdit,4030
 F07,V,V/F07.md,"Troubles de la personnalité et du comportement dus à une affection, une lésion et un dysfonctionnement cérébraux",5,true,true,true,3,pere_interdit,3176
 F09,V,V/F09.md,"Trouble mental organique ou symptomatique, sans précision",0,true,true,true,0,codable,1006
-F10,V,V/F10.md,Troubles mentaux et du comportement liés à l'utilisation d'alcool,10,true,true,true,3,pere_interdit,5326
-F11,V,V/F11.md,Troubles mentaux et du comportement liés à l'utilisation d'opiacés,10,true,true,true,3,pere_interdit,4807
-F12,V,V/F12.md,Troubles mentaux et du comportement liés à l'utilisation de dérivés du cannabis,10,true,true,true,3,pere_interdit,4885
-F13,V,V/F13.md,Troubles mentaux et du comportement liés à l'utilisation de sédatifs ou d'hypnotiques,10,true,true,true,3,pere_interdit,4978
-F14,V,V/F14.md,Troubles mentaux et du comportement liés à l'utilisation de cocaïne,10,true,true,true,3,pere_interdit,4688
-F15,V,V/F15.md,"Troubles mentaux et du comportement liés à l'utilisation d'autres stimulants, y compris la caféine",10,true,true,true,3,pere_interdit,4647
-F16,V,V/F16.md,Troubles mentaux et du comportement liés à l'utilisation d'hallucinogènes,10,true,true,true,3,pere_interdit,4304
-F17,V,V/F17.md,Troubles mentaux et du comportement liés à l'utilisation de tabac,10,true,true,true,3,pere_interdit,4728
-F18,V,V/F18.md,Troubles mentaux et du comportement liés à l'utilisation de solvants volatils,10,true,true,true,3,pere_interdit,4670
-F19,V,V/F19.md,Troubles mentaux et du comportement liés à l'utilisation de drogues multiples et troubles liés à l'utilisation d'autres substances psychoactives,10,true,true,true,3,pere_interdit,6344
-F20,V,V/F20.md,Schizophrénie,9,true,true,true,3,pere_interdit,5630
+F10,V,V/F10.md,Troubles mentaux et du comportement liés à l'utilisation d'alcool,10,true,true,true,3,pere_interdit,5466
+F11,V,V/F11.md,Troubles mentaux et du comportement liés à l'utilisation d'opiacés,10,true,true,true,3,pere_interdit,4947
+F12,V,V/F12.md,Troubles mentaux et du comportement liés à l'utilisation de dérivés du cannabis,10,true,true,true,3,pere_interdit,5025
+F13,V,V/F13.md,Troubles mentaux et du comportement liés à l'utilisation de sédatifs ou d'hypnotiques,10,true,true,true,3,pere_interdit,5118
+F14,V,V/F14.md,Troubles mentaux et du comportement liés à l'utilisation de cocaïne,10,true,true,true,3,pere_interdit,4828
+F15,V,V/F15.md,"Troubles mentaux et du comportement liés à l'utilisation d'autres stimulants, y compris la caféine",10,true,true,true,3,pere_interdit,4787
+F16,V,V/F16.md,Troubles mentaux et du comportement liés à l'utilisation d'hallucinogènes,10,true,true,true,3,pere_interdit,4444
+F17,V,V/F17.md,Troubles mentaux et du comportement liés à l'utilisation de tabac,10,true,true,true,3,pere_interdit,4868
+F18,V,V/F18.md,Troubles mentaux et du comportement liés à l'utilisation de solvants volatils,10,true,true,true,3,pere_interdit,4810
+F19,V,V/F19.md,Troubles mentaux et du comportement liés à l'utilisation de drogues multiples et troubles liés à l'utilisation d'autres substances psychoactives,10,true,true,true,3,pere_interdit,6484
+F20,V,V/F20.md,Schizophrénie,9,true,true,true,3,pere_interdit,6065
 F21,V,V/F21.md,Trouble schizotypique,0,true,true,true,0,codable,2313
 F22,V,V/F22.md,Troubles délirants persistants,3,true,true,true,3,pere_interdit,2487
-F23,V,V/F23.md,Troubles psychotiques aigus et transitoires,6,true,true,true,3,pere_interdit,4941
+F23,V,V/F23.md,Troubles psychotiques aigus et transitoires,6,true,true,true,3,pere_interdit,5121
 F24,V,V/F24.md,Trouble délirant induit,0,true,true,true,0,codable,1222
-F25,V,V/F25.md,Troubles schizoaffectifs,5,true,true,true,3,pere_interdit,2708
+F25,V,V/F25.md,Troubles schizoaffectifs,5,true,true,true,3,pere_interdit,2843
 F28,V,V/F28.md,Autres troubles psychotiques non organiques,0,true,true,true,0,codable,1773
 F29,V,V/F29.md,"Psychose non organique, sans précision",0,true,true,true,0,codable,1398
-F30,V,V/F30.md,Épisode maniaque,5,true,true,true,3,pere_interdit,2042
+F30,V,V/F30.md,Épisode maniaque,5,true,true,true,3,pere_interdit,2087
 F31,V,V/F31.md,Trouble affectif bipolaire,10,true,true,true,3,pere_interdit,3201
-F32,V,V/F32.md,Épisodes dépressifs,6,true,true,true,3,pere_interdit,4792
-F33,V,V/F33.md,Trouble dépressif récurrent,7,true,true,true,3,pere_interdit,5316
+F32,V,V/F32.md,Épisodes dépressifs,6,true,true,true,3,pere_interdit,4837
+F33,V,V/F33.md,Trouble dépressif récurrent,7,true,true,true,3,pere_interdit,5361
 F34,V,V/F34.md,Troubles de l'humeur [affectifs] persistants,4,true,true,true,3,pere_interdit,2555
 F38,V,V/F38.md,Autres troubles de l'humeur [affectifs],3,true,true,true,3,pere_interdit,1105
 F39,V,V/F39.md,"Trouble de l'humeur [affectif], sans précision",0,true,true,true,0,codable,948
 F40,V,V/F40.md,Troubles anxieux phobiques,5,true,true,true,3,pere_interdit,3049
 F41,V,V/F41.md,Autres troubles anxieux,6,true,true,true,3,pere_interdit,2810
 F42,V,V/F42.md,Trouble obsessionnel-compulsif,5,true,true,true,3,pere_interdit,3457
-F43,V,V/F43.md,"Réaction à un facteur de stress sévère, et troubles de l'adaptation",5,true,true,true,3,pere_interdit,4365
-F44,V,V/F44.md,Troubles dissociatifs [de conversion],10,true,true,true,3,pere_interdit,5546
-F45,V,V/F45.md,Troubles somatoformes,7,true,true,true,3,pere_interdit,5944
+F43,V,V/F43.md,"Réaction à un facteur de stress sévère, et troubles de l'adaptation",5,true,true,true,3,pere_interdit,4410
+F44,V,V/F44.md,Troubles dissociatifs [de conversion],10,true,true,true,3,pere_interdit,5591
+F45,V,V/F45.md,Troubles somatoformes,7,true,true,true,3,pere_interdit,6014
 F48,V,V/F48.md,Autres troubles névrotiques,4,true,true,true,3,pere_interdit,2115
 F50,V,V/F50.md,Troubles de l'alimentation,8,true,true,true,3,pere_interdit,2654
 F51,V,V/F51.md,Troubles du sommeil non organiques,8,true,true,true,3,pere_interdit,3437
@@ -486,10 +486,10 @@ F89,V,V/F89.md,"Trouble du développement psychologique, sans précision",0,true
 F90,V,V/F90.md,Troubles hyperkinétiques,4,true,true,true,3,pere_interdit,3327
 F91,V,V/F91.md,Troubles des conduites,6,true,true,true,3,pere_interdit,3854
 F92,V,V/F92.md,Troubles mixtes des conduites et troubles émotionnels,3,true,true,false,3,pere_interdit,1760
-F93,V,V/F93.md,Troubles émotionnels apparaissant spécifiquement dans l'enfance,6,true,true,true,3,pere_interdit,2489
+F93,V,V/F93.md,Troubles émotionnels apparaissant spécifiquement dans l'enfance,6,true,true,true,3,pere_interdit,2559
 F94,V,V/F94.md,Troubles du fonctionnement social apparaissant spécifiquement durant l'enfance et l'adolescence,5,true,true,true,3,pere_interdit,2634
 F95,V,V/F95.md,Tics,5,true,true,true,3,pere_interdit,2507
-F98,V,V/F98.md,Autres troubles du comportement et troubles émotionnels apparaissant habituellement durant l'enfance et l'adolescence,9,true,true,true,3,pere_interdit,5416
+F98,V,V/F98.md,Autres troubles du comportement et troubles émotionnels apparaissant habituellement durant l'enfance et l'adolescence,9,true,true,true,3,pere_interdit,5716
 F99,V,V/F99.md,"Trouble mental, sans autre indication",0,true,true,true,1,interdit_dp_dr,1414
 G00,VI,VI/G00.md,"Méningite bactérienne, non classée ailleurs",6,true,true,true,3,pere_interdit,2975
 G01,VI,VI/G01.md,Méningite au cours d'affections bactériennes classées ailleurs,0,true,true,true,0,codable,2174
@@ -547,7 +547,7 @@ G72,VI,VI/G72.md,Autres myopathies,7,true,true,true,3,pere_interdit,2693
 G73,VI,VI/G73.md,Affections musculaires et neuromusculaires au cours de maladies classées ailleurs,8,true,true,true,3,pere_interdit,3415
 G80,VI,VI/G80.md,Paralysie cérébrale,7,true,true,true,3,pere_interdit,2640
 G81,VI,VI/G81.md,Hémiplégie,3,true,true,true,3,pere_interdit,2496
-G82,VI,VI/G82.md,Paraplégie et tétraplégie,6,true,true,true,3,pere_interdit,2754
+G82,VI,VI/G82.md,Paraplégie et tétraplégie,6,true,true,true,3,pere_interdit,2799
 G83,VI,VI/G83.md,Autres syndromes paralytiques,9,true,true,true,3,pere_interdit,3502
 G90,VI,VI/G90.md,Affections du système nerveux autonome,9,true,true,true,3,pere_interdit,2495
 G91,VI,VI/G91.md,Hydrocéphalie,6,true,true,true,3,pere_interdit,2377
@@ -639,13 +639,13 @@ I07,IX,IX/I07.md,Maladies rhumatismales de la valvule tricuspide,5,true,true,tru
 I08,IX,IX/I08.md,Maladies de plusieurs valvules,6,true,true,true,3,pere_interdit,3216
 I09,IX,IX/I09.md,Autres cardiopathies rhumatismales,5,true,true,true,3,pere_interdit,3022
 I10,IX,IX/I10.md,Hypertension essentielle (primitive),0,true,true,true,0,codable,2444
-I11,IX,IX/I11.md,Cardiopathie hypertensive,2,true,true,true,3,pere_interdit,2749
+I11,IX,IX/I11.md,Cardiopathie hypertensive,2,true,true,true,3,pere_interdit,2792
 I12,IX,IX/I12.md,Néphropathie hypertensive,2,true,true,true,3,pere_interdit,3111
 I13,IX,IX/I13.md,Cardionéphropathie hypertensive,4,true,true,true,3,pere_interdit,2799
 I15,IX,IX/I15.md,Hypertension secondaire,5,false,true,true,3,pere_interdit,2607
 I20,IX,IX/I20.md,Angine de poitrine,4,true,true,true,3,pere_interdit,2986
-I21,IX,IX/I21.md,Infarctus aigu du myocarde,6,true,true,true,3,pere_interdit,3591
-I22,IX,IX/I22.md,Infarctus du myocarde à répétition,4,true,true,true,3,pere_interdit,2467
+I21,IX,IX/I21.md,Infarctus aigu du myocarde,6,true,true,true,3,pere_interdit,3859
+I22,IX,IX/I22.md,Infarctus du myocarde à répétition,4,true,true,true,3,pere_interdit,2600
 I23,IX,IX/I23.md,Certaines complications récentes d'un infarctus aigu du myocarde,8,true,true,true,3,pere_interdit,3094
 I24,IX,IX/I24.md,Autres cardiopathies ischémiques aigües,4,true,true,true,3,pere_interdit,3282
 I25,IX,IX/I25.md,Cardiopathie ischémique chronique,9,true,true,true,3,pere_interdit,3859
@@ -672,7 +672,7 @@ I46,IX,IX/I46.md,Arrêt cardiaque,3,false,true,true,3,pere_interdit,2603
 I47,IX,IX/I47.md,Tachycardie paroxystique,4,true,true,true,3,pere_interdit,3094
 I48,IX,IX/I48.md,Fibrillation et flutter auriculaires,6,true,true,true,3,pere_interdit,2209
 I49,IX,IX/I49.md,Autres arythmies cardiaques,8,true,true,true,3,pere_interdit,3519
-I50,IX,IX/I50.md,Insuffisance cardiaque,3,true,true,true,3,pere_interdit,3320
+I50,IX,IX/I50.md,Insuffisance cardiaque,3,true,true,true,3,pere_interdit,3365
 I51,IX,IX/I51.md,Complications de cardiopathies et maladies cardiaques mal définies,10,true,true,true,3,pere_interdit,4141
 I52,IX,IX/I52.md,Autres cardiopathies au cours de maladies classées ailleurs,3,true,true,false,3,pere_interdit,1852
 I60,IX,IX/I60.md,Hémorragie sousarachnoïdienne,10,true,true,true,3,pere_interdit,3925
@@ -685,7 +685,7 @@ I66,IX,IX/I66.md,"Occlusion et sténose des artères cérébrales, n'entraînant
 I67,IX,IX/I67.md,Autres maladies cérébrovasculaires,10,true,true,true,3,pere_interdit,3723
 I68,IX,IX/I68.md,Troubles cérébrovasculaires au cours de maladies classées ailleurs,4,true,true,true,3,pere_interdit,2516
 I69,IX,IX/I69.md,Séquelles de maladies cérébrovasculaires,6,true,true,true,3,pere_interdit,3101
-I70,IX,IX/I70.md,Athérosclérose,5,true,true,true,3,pere_interdit,3370
+I70,IX,IX/I70.md,Athérosclérose,5,true,true,true,3,pere_interdit,3507
 I71,IX,IX/I71.md,Anévrisme aortique et dissection,9,true,true,true,3,pere_interdit,2800
 I72,IX,IX/I72.md,Autres anévrismes et dissections,9,true,true,true,3,pere_interdit,3473
 I73,IX,IX/I73.md,Autres maladies vasculaires périphériques,4,true,true,true,3,pere_interdit,2945
@@ -915,30 +915,30 @@ L97,XII,XII/L97.md,"Ulcère du membre inférieur, non classé ailleurs",0,false,
 L98,XII,XII/L98.md,"Autres affections de la peau et du tissu cellulaire souscutané, non classées ailleurs",10,true,true,true,3,pere_interdit,3460
 L99,XII,XII/L99.md,Autres affections de la peau et du tissu cellulaire souscutané au cours de maladies classées ailleurs,2,true,true,true,3,pere_interdit,2188
 M00,XIII,XIII/M00.md,Arthrites à bactéries pyogènes,5,true,true,true,3,pere_interdit,2680
-M01,XIII,XIII/M01.md,Arthrites infectieuses directes au cours de maladies infectieuses et parasitaires classées ailleurs,8,true,true,true,3,pere_interdit,4019
+M01,XIII,XIII/M01.md,Arthrites infectieuses directes au cours de maladies infectieuses et parasitaires classées ailleurs,8,true,true,true,3,pere_interdit,4204
 M02,XIII,XIII/M02.md,Arthropathies réactionnelles,6,false,true,true,3,pere_interdit,2430
-M03,XIII,XIII/M03.md,Arthropathies postinfectieuses et réactionnelles au cours de maladies classées ailleurs,4,true,true,true,3,pere_interdit,3582
-M05,XIII,XIII/M05.md,Polyarthrite rhumatoïde séropositive,6,true,true,true,3,pere_interdit,3500
-M06,XIII,XIII/M06.md,Autres polyarthrites rhumatoïdes,7,false,true,true,3,pere_interdit,2463
+M03,XIII,XIII/M03.md,Arthropathies postinfectieuses et réactionnelles au cours de maladies classées ailleurs,4,true,true,true,3,pere_interdit,3882
+M05,XIII,XIII/M05.md,Polyarthrite rhumatoïde séropositive,6,true,true,true,3,pere_interdit,3545
+M06,XIII,XIII/M06.md,Autres polyarthrites rhumatoïdes,7,false,true,true,3,pere_interdit,2533
 M07,XIII,XIII/M07.md,Arthropathies psoriasiques et entéropathiques,7,false,true,true,3,pere_interdit,2579
-M08,XIII,XIII/M08.md,Polyarthrites juvéniles,7,true,true,true,3,pere_interdit,3217
+M08,XIII,XIII/M08.md,Polyarthrites juvéniles,7,true,true,true,3,pere_interdit,3492
 M09,XIII,XIII/M09.md,Polyarthrite juvénile au cours de maladies classées ailleurs,4,false,true,true,3,pere_interdit,2042
 M10,XIII,XIII/M10.md,Goutte,6,true,true,true,3,pere_interdit,2352
 M11,XIII,XIII/M11.md,Autres arthropathies dues à des microcristaux,5,true,true,true,3,pere_interdit,2440
-M12,XIII,XIII/M12.md,Autres arthropathies spécifiques,7,true,true,true,3,pere_interdit,2981
+M12,XIII,XIII/M12.md,Autres arthropathies spécifiques,7,true,true,true,3,pere_interdit,3051
 M13,XIII,XIII/M13.md,Autres arthrites,4,true,true,true,3,pere_interdit,2432
-M14,XIII,XIII/M14.md,Arthropathies au cours d'autres maladies classées ailleurs,8,true,true,true,3,pere_interdit,6344
-M15,XIII,XIII/M15.md,Polyarthrose,7,true,true,true,3,pere_interdit,3263
-M16,XIII,XIII/M16.md,Coxarthrose [arthrose de la hanche],9,true,true,true,3,pere_interdit,3810
-M17,XIII,XIII/M17.md,Gonarthrose [arthrose du genou],7,true,true,true,3,pere_interdit,3512
-M18,XIII,XIII/M18.md,Arthrose de la première articulation carpométacarpienne,7,true,true,true,3,pere_interdit,4081
-M19,XIII,XIII/M19.md,Autres arthroses,5,true,true,true,3,pere_interdit,2791
-M20,XIII,XIII/M20.md,Déformations des doigts et des orteils,7,true,true,true,3,pere_interdit,3547
-M21,XIII,XIII/M21.md,Autres déformations des membres,10,false,true,true,3,pere_interdit,3385
+M14,XIII,XIII/M14.md,Arthropathies au cours d'autres maladies classées ailleurs,8,true,true,true,3,pere_interdit,6594
+M15,XIII,XIII/M15.md,Polyarthrose,7,true,true,true,3,pere_interdit,3353
+M16,XIII,XIII/M16.md,Coxarthrose [arthrose de la hanche],9,true,true,true,3,pere_interdit,3945
+M17,XIII,XIII/M17.md,Gonarthrose [arthrose du genou],7,true,true,true,3,pere_interdit,3602
+M18,XIII,XIII/M18.md,Arthrose de la première articulation carpométacarpienne,7,true,true,true,3,pere_interdit,4171
+M19,XIII,XIII/M19.md,Autres arthroses,5,true,true,true,3,pere_interdit,2881
+M20,XIII,XIII/M20.md,Déformations des doigts et des orteils,7,true,true,true,3,pere_interdit,3707
+M21,XIII,XIII/M21.md,Autres déformations des membres,10,false,true,true,3,pere_interdit,3735
 M22,XIII,XIII/M22.md,Lésion de la rotule,7,true,true,true,3,pere_interdit,2709
-M23,XIII,XIII/M23.md,Lésion interne du genou,9,true,true,true,3,pere_interdit,3649
-M24,XIII,XIII/M24.md,Autres affections articulaires spécifiques,10,true,true,true,3,pere_interdit,5264
-M25,XIII,XIII/M25.md,"Autres affections articulaires, non classées ailleurs",10,true,true,true,3,pere_interdit,3488
+M23,XIII,XIII/M23.md,Lésion interne du genou,9,true,true,true,3,pere_interdit,3739
+M24,XIII,XIII/M24.md,Autres affections articulaires spécifiques,10,true,true,true,3,pere_interdit,5824
+M25,XIII,XIII/M25.md,"Autres affections articulaires, non classées ailleurs",10,true,true,true,3,pere_interdit,3698
 M30,XIII,XIII/M30.md,Périartérite noueuse et affections apparentées,5,true,true,true,3,pere_interdit,2699
 M31,XIII,XIII/M31.md,Autres vasculopathies nécrosantes,9,true,true,true,3,pere_interdit,3309
 M32,XIII,XIII/M32.md,Lupus érythémateux disséminé,4,true,true,true,3,pere_interdit,3133
@@ -946,58 +946,58 @@ M33,XIII,XIII/M33.md,Dermatopolymyosite,4,true,true,true,3,pere_interdit,2460
 M34,XIII,XIII/M34.md,Sclérodermie systémique,5,true,true,true,3,pere_interdit,3401
 M35,XIII,XIII/M35.md,Autres atteintes systémiques du tissu conjonctif,10,true,true,true,3,pere_interdit,4011
 M36,XIII,XIII/M36.md,Atteintes systémiques du tissu conjonctif au cours de maladies classées ailleurs,6,true,true,true,3,pere_interdit,4120
-M40,XIII,XIII/M40.md,Cyphose et lordose,6,true,true,true,3,pere_interdit,2553
-M41,XIII,XIII/M41.md,Scoliose,8,true,true,true,3,pere_interdit,3289
+M40,XIII,XIII/M40.md,Cyphose et lordose,6,true,true,true,3,pere_interdit,2623
+M41,XIII,XIII/M41.md,Scoliose,8,true,true,true,3,pere_interdit,3379
 M42,XIII,XIII/M42.md,Ostéochondrite vertébrale,3,true,true,true,3,pere_interdit,2215
-M43,XIII,XIII/M43.md,Autres dorsopathies avec déformation,9,true,true,true,3,pere_interdit,4216
-M45,XIII,XIII/M45.md,Spondylarthrite ankylosante,0,true,true,true,0,codable,2255
+M43,XIII,XIII/M43.md,Autres dorsopathies avec déformation,9,true,true,true,3,pere_interdit,4541
+M45,XIII,XIII/M45.md,Spondylarthrite ankylosante,10,true,true,true,0,codable,3130
 M46,XIII,XIII/M46.md,Autres spondylopathies inflammatoires,8,true,true,true,3,pere_interdit,2520
-M47,XIII,XIII/M47.md,Spondylarthrose,5,true,true,true,3,pere_interdit,3407
-M48,XIII,XIII/M48.md,Autres spondylopathies,8,true,true,true,3,pere_interdit,3236
-M49,XIII,XIII/M49.md,Spondylopathies au cours de maladies classées ailleurs,7,true,true,true,3,pere_interdit,3252
+M47,XIII,XIII/M47.md,Spondylarthrose,5,true,true,true,3,pere_interdit,3497
+M48,XIII,XIII/M48.md,Autres spondylopathies,8,true,true,true,3,pere_interdit,3461
+M49,XIII,XIII/M49.md,Spondylopathies au cours de maladies classées ailleurs,7,true,true,true,3,pere_interdit,3412
 M50,XIII,XIII/M50.md,Atteintes des disques cervicaux,6,true,true,true,3,pere_interdit,2575
 M51,XIII,XIII/M51.md,Atteintes d'autres disques intervertébraux,7,true,true,true,3,pere_interdit,2933
-M53,XIII,XIII/M53.md,"Autres dorsopathies, non classées ailleurs",6,true,true,true,3,pere_interdit,2933
-M54,XIII,XIII/M54.md,Dorsalgies,9,true,true,true,3,pere_interdit,4406
+M53,XIII,XIII/M53.md,"Autres dorsopathies, non classées ailleurs",6,true,true,true,3,pere_interdit,2978
+M54,XIII,XIII/M54.md,Dorsalgies,9,true,true,true,3,pere_interdit,4986
 M60,XIII,XIII/M60.md,Myosite,5,true,true,true,3,pere_interdit,2876
-M61,XIII,XIII/M61.md,Calcification et ossification de muscles,7,true,true,true,3,pere_interdit,3256
-M62,XIII,XIII/M62.md,Autres atteintes musculaires,9,true,true,true,3,pere_interdit,4869
-M63,XIII,XIII/M63.md,Atteintes musculaires au cours de maladies classées ailleurs,5,true,true,true,3,pere_interdit,3923
-M65,XIII,XIII/M65.md,Synovite et ténosynovite,7,true,true,true,3,pere_interdit,3202
-M66,XIII,XIII/M66.md,Déchirure spontanée de la synoviale et du tendon,6,true,true,true,3,pere_interdit,3421
-M67,XIII,XIII/M67.md,Autres atteintes de la synoviale et du tendon,7,true,true,true,3,pere_interdit,3816
+M61,XIII,XIII/M61.md,Calcification et ossification de muscles,7,true,true,true,3,pere_interdit,3346
+M62,XIII,XIII/M62.md,Autres atteintes musculaires,9,true,true,true,3,pere_interdit,5241
+M63,XIII,XIII/M63.md,Atteintes musculaires au cours de maladies classées ailleurs,5,true,true,true,3,pere_interdit,4013
+M65,XIII,XIII/M65.md,Synovite et ténosynovite,7,true,true,true,3,pere_interdit,3317
+M66,XIII,XIII/M66.md,Déchirure spontanée de la synoviale et du tendon,6,true,true,true,3,pere_interdit,3581
+M67,XIII,XIII/M67.md,Autres atteintes de la synoviale et du tendon,7,true,true,true,3,pere_interdit,4141
 M68,XIII,XIII/M68.md,Atteintes de la synoviale et du tendon au cours de maladies classées ailleurs,2,true,true,true,3,pere_interdit,2714
-M70,XIII,XIII/M70.md,Affections des tissus mous par sollicitation excessive de l'articulation,10,true,true,true,3,pere_interdit,2982
-M71,XIII,XIII/M71.md,Autres bursopathies,8,true,true,true,3,pere_interdit,3132
-M72,XIII,XIII/M72.md,Affections fibroblastiques,7,true,true,true,3,pere_interdit,3628
+M70,XIII,XIII/M70.md,Affections des tissus mous par sollicitation excessive de l'articulation,10,true,true,true,3,pere_interdit,3072
+M71,XIII,XIII/M71.md,Autres bursopathies,8,true,true,true,3,pere_interdit,3457
+M72,XIII,XIII/M72.md,Affections fibroblastiques,7,true,true,true,3,pere_interdit,3833
 M73,XIII,XIII/M73.md,Affections des tissus mous au cours de maladies classées ailleurs,3,false,true,true,3,pere_interdit,1586
-M75,XIII,XIII/M75.md,Lésions de l'épaule,9,true,true,true,3,pere_interdit,3800
-M76,XIII,XIII/M76.md,"Enthésopathies du membre inférieur, sauf le pied",10,true,true,true,3,pere_interdit,3396
-M77,XIII,XIII/M77.md,Autres enthésopathies,8,true,true,true,3,pere_interdit,3223
-M79,XIII,XIII/M79.md,"Autres affections des tissus mous, non classées ailleurs",10,true,true,true,3,pere_interdit,4216
+M75,XIII,XIII/M75.md,Lésions de l'épaule,9,true,true,true,3,pere_interdit,3845
+M76,XIII,XIII/M76.md,"Enthésopathies du membre inférieur, sauf le pied",10,true,true,true,3,pere_interdit,3441
+M77,XIII,XIII/M77.md,Autres enthésopathies,8,true,true,true,3,pere_interdit,3428
+M79,XIII,XIII/M79.md,"Autres affections des tissus mous, non classées ailleurs",10,true,true,true,3,pere_interdit,4566
 M80,XIII,XIII/M80.md,Ostéoporose avec fracture pathologique,8,true,true,true,3,pere_interdit,3199
-M81,XIII,XIII/M81.md,Ostéoporose sans fracture pathologique,9,true,true,true,3,pere_interdit,2819
+M81,XIII,XIII/M81.md,Ostéoporose sans fracture pathologique,9,true,true,true,3,pere_interdit,2994
 M82,XIII,XIII/M82.md,Ostéoporose au cours de maladies classées ailleurs,3,false,true,true,3,pere_interdit,1915
 M83,XIII,XIII/M83.md,Ostéomalacie de l'adulte,8,true,true,true,3,pere_interdit,3628
-M84,XIII,XIII/M84.md,Anomalie de la continuité osseuse,7,true,true,true,3,pere_interdit,3292
-M85,XIII,XIII/M85.md,Autres anomalies de la densité et de la structure osseuses,9,true,true,true,3,pere_interdit,3871
-M86,XIII,XIII/M86.md,Ostéomyélite,9,true,true,true,3,pere_interdit,2979
+M84,XIII,XIII/M84.md,Anomalie de la continuité osseuse,7,true,true,true,3,pere_interdit,3522
+M85,XIII,XIII/M85.md,Autres anomalies de la densité et de la structure osseuses,9,true,true,true,3,pere_interdit,4266
+M86,XIII,XIII/M86.md,Ostéomyélite,9,true,true,true,3,pere_interdit,3024
 M87,XIII,XIII/M87.md,Ostéonécrose,6,true,true,true,3,pere_interdit,2752
 M88,XIII,XIII/M88.md,Maladie osseuse de Paget [ostéite déformante],3,false,true,true,3,pere_interdit,2113
-M89,XIII,XIII/M89.md,Autres maladies osseuses,9,true,true,true,3,pere_interdit,3481
-M90,XIII,XIII/M90.md,Ostéopathie au cours de maladies classées ailleurs,9,true,true,true,3,pere_interdit,4123
-M91,XIII,XIII/M91.md,Ostéochondrite juvénile de la hanche et du bassin,6,true,true,true,3,pere_interdit,3690
-M92,XIII,XIII/M92.md,Autres ostéochondrites juvéniles,10,true,true,true,3,pere_interdit,6799
-M93,XIII,XIII/M93.md,Autres ostéochondropathies,5,true,true,true,3,pere_interdit,4274
+M89,XIII,XIII/M89.md,Autres maladies osseuses,9,true,true,true,3,pere_interdit,3641
+M90,XIII,XIII/M90.md,Ostéopathie au cours de maladies classées ailleurs,9,true,true,true,3,pere_interdit,4328
+M91,XIII,XIII/M91.md,Ostéochondrite juvénile de la hanche et du bassin,6,true,true,true,3,pere_interdit,3780
+M92,XIII,XIII/M92.md,Autres ostéochondrites juvéniles,10,true,true,true,3,pere_interdit,7159
+M93,XIII,XIII/M93.md,Autres ostéochondropathies,5,true,true,true,3,pere_interdit,4319
 M94,XIII,XIII/M94.md,Autres affections du cartilage,6,true,true,true,3,pere_interdit,2620
-M95,XIII,XIII/M95.md,"Autres déformations du système ostéoarticulaire, des muscles et du tissu conjonctif",8,true,true,true,3,pere_interdit,4012
-M96,XIII,XIII/M96.md,"Affections du système ostéoarticulaire et des muscles après un acte à visée diagnostique et thérapeutique, non classées ailleurs",9,true,true,true,3,pere_interdit,4073
+M95,XIII,XIII/M95.md,"Autres déformations du système ostéoarticulaire, des muscles et du tissu conjonctif",8,true,true,true,3,pere_interdit,4152
+M96,XIII,XIII/M96.md,"Affections du système ostéoarticulaire et des muscles après un acte à visée diagnostique et thérapeutique, non classées ailleurs",9,true,true,true,3,pere_interdit,4143
 M99,XIII,XIII/M99.md,"Lésions biomécaniques, non classées ailleurs",10,true,true,true,3,pere_interdit,2312
 N00,XIV,XIV/N00.md,Syndrome néphritique aigu,10,true,true,true,3,pere_interdit,3699
-N01,XIV,XIV/N01.md,Syndrome néphritique d'évolution rapide,10,true,true,true,3,pere_interdit,3868
-N02,XIV,XIV/N02.md,Hématurie récidivante et persistante,10,true,true,true,3,pere_interdit,4097
-N03,XIV,XIV/N03.md,Syndrome néphritique chronique,10,true,true,true,3,pere_interdit,4401
-N04,XIV,XIV/N04.md,Syndrome néphrotique,10,true,true,true,3,pere_interdit,3720
+N01,XIV,XIV/N01.md,Syndrome néphritique d'évolution rapide,10,true,true,true,3,pere_interdit,3913
+N02,XIV,XIV/N02.md,Hématurie récidivante et persistante,10,true,true,true,3,pere_interdit,4187
+N03,XIV,XIV/N03.md,Syndrome néphritique chronique,10,true,true,true,3,pere_interdit,4491
+N04,XIV,XIV/N04.md,Syndrome néphrotique,10,true,true,true,3,pere_interdit,3765
 N05,XIV,XIV/N05.md,"Syndrome néphritique, sans précision",10,true,true,true,3,pere_interdit,4399
 N06,XIV,XIV/N06.md,Protéinurie isolée avec lésions morphologiques précisées,10,true,true,true,3,pere_interdit,3550
 N07,XIV,XIV/N07.md,"Néphropathie héréditaire, non classée ailleurs",10,true,true,true,3,pere_interdit,3787
@@ -1128,7 +1128,7 @@ O68,XV,XV/O68.md,Travail et accouchement compliqués d'une détresse fœtale,6,t
 O69,XV,XV/O69.md,Travail et accouchement compliqués d'anomalies du cordon ombilical,8,true,true,true,3,pere_interdit,2905
 O70,XV,XV/O70.md,Déchirure obstétricale du périnée,5,true,true,true,3,pere_interdit,4799
 O71,XV,XV/O71.md,Autres traumatismes obstétricaux,10,true,true,true,3,pere_interdit,3226
-O72,XV,XV/O72.md,Hémorragie du postpartum,4,true,true,true,3,pere_interdit,3726
+O72,XV,XV/O72.md,Hémorragie du postpartum,4,true,true,true,3,pere_interdit,3861
 O73,XV,XV/O73.md,"Rétention du placenta et des membranes, sans hémorragie",2,true,true,true,3,pere_interdit,1693
 O74,XV,XV/O74.md,Complications de l'anesthésie au cours du travail et de l'accouchement,10,true,true,true,3,pere_interdit,3747
 O75,XV,XV/O75.md,"Autres complications du travail et de l'accouchement, non classées ailleurs",10,true,true,true,3,pere_interdit,4225
@@ -1332,14 +1332,14 @@ R34,XVIII,XVIII/R34.md,Anurie et oligurie,0,false,true,true,0,codable,1312
 R35,XVIII,XVIII/R35.md,Polyurie,0,true,true,true,0,codable,1105
 R36,XVIII,XVIII/R36.md,Écoulement urétral,0,true,true,true,0,codable,791
 R39,XVIII,XVIII/R39.md,Autres symptômes et signes relatifs à l'appareil urinaire,4,true,true,true,3,pere_interdit,1805
-R40,XVIII,XVIII/R40.md,"Somnolence, stupeur et coma",3,true,true,true,3,pere_interdit,1651
+R40,XVIII,XVIII/R40.md,"Somnolence, stupeur et coma",3,true,true,true,3,pere_interdit,1721
 R41,XVIII,XVIII/R41.md,Autres symptômes et signes relatifs aux fonctions cognitives et à la conscience,5,true,true,true,3,pere_interdit,2266
 R42,XVIII,XVIII/R42.md,Étourdissements et éblouissements,0,true,true,true,0,codable,1189
 R43,XVIII,XVIII/R43.md,Troubles de l'odorat et du gout,4,true,true,true,3,pere_interdit,1197
 R44,XVIII,XVIII/R44.md,Autres symptômes et signes relatifs aux sensations et aux perceptions générales,5,false,true,true,3,pere_interdit,1887
 R45,XVIII,XVIII/R45.md,Symptômes et signes relatifs à l'humeur,9,true,true,true,3,pere_interdit,1936
 R46,XVIII,XVIII/R46.md,Symptômes et signes relatifs à l'apparence et au comportement,9,true,true,true,3,pere_interdit,2192
-R47,XVIII,XVIII/R47.md,"Troubles du langage, non classés ailleurs",3,true,true,true,3,pere_interdit,1771
+R47,XVIII,XVIII/R47.md,"Troubles du langage, non classés ailleurs",3,true,true,true,3,pere_interdit,1839
 R48,XVIII,XVIII/R48.md,"Dyslexie et autres troubles de la fonction symbolique, non classés ailleurs",4,true,true,true,3,pere_interdit,1665
 R49,XVIII,XVIII/R49.md,Troubles de la voix,4,true,true,true,3,pere_interdit,1377
 R50,XVIII,XVIII/R50.md,Fièvre d'origine autre et inconnue,3,true,true,true,3,pere_interdit,1994
@@ -1390,17 +1390,17 @@ R98,XVIII,XVIII/R98.md,Décès sans témoin,0,true,true,true,0,codable,1619
 R99,XVIII,XVIII/R99.md,Autres causes de mortalité mal définies et non précisées,0,true,true,true,0,codable,994
 S00,XIX,XIX/S00.md,Lésion traumatique superficielle de la tête,9,true,true,true,3,pere_interdit,3680
 S01,XIX,XIX/S01.md,Plaie ouverte de la tête,9,true,true,true,3,pere_interdit,3445
-S02,XIX,XIX/S02.md,Fracture du crâne et des os de la face,10,true,true,false,3,pere_interdit,3059
+S02,XIX,XIX/S02.md,Fracture du crâne et des os de la face,10,true,true,false,3,pere_interdit,3424
 S03,XIX,XIX/S03.md,"Luxation, entorse et foulure d'articulations et de ligaments de la tête",6,true,true,true,3,pere_interdit,2820
 S04,XIX,XIX/S04.md,Lésion traumatique des nerfs crâniens,10,true,true,true,3,pere_interdit,3002
 S05,XIX,XIX/S05.md,Lésion traumatique de l'œil et de l'orbite,10,true,true,true,3,pere_interdit,4415
-S06,XIX,XIX/S06.md,Lésion traumatique intracrânienne,10,true,true,true,3,pere_interdit,4345
+S06,XIX,XIX/S06.md,Lésion traumatique intracrânienne,10,true,true,true,3,pere_interdit,4570
 S07,XIX,XIX/S07.md,Écrasement de la tête,4,true,true,false,3,pere_interdit,1898
 S08,XIX,XIX/S08.md,Amputation traumatique d'une partie de la tête,4,true,true,false,3,pere_interdit,2034
 S09,XIX,XIX/S09.md,"Lésions traumatiques de la tête, autres et sans précision",6,true,true,true,3,pere_interdit,2776
 S10,XIX,XIX/S10.md,Lésion traumatique superficielle du cou,5,true,true,true,3,pere_interdit,2058
 S11,XIX,XIX/S11.md,Plaie ouverte du cou,6,true,true,true,3,pere_interdit,2205
-S12,XIX,XIX/S12.md,Fracture du cou,6,true,true,false,3,pere_interdit,2215
+S12,XIX,XIX/S12.md,Fracture du cou,6,true,true,false,3,pere_interdit,2393
 S13,XIX,XIX/S13.md,"Luxation, entorse et foulure des articulations et des ligaments au niveau du cou",7,true,true,true,3,pere_interdit,2941
 S14,XIX,XIX/S14.md,Lésion traumatique des nerfs et de la moelle épinière au niveau du cou,7,true,true,false,3,pere_interdit,1876
 S15,XIX,XIX/S15.md,Lésion traumatique des vaisseaux sanguins au niveau du cou,7,true,true,false,3,pere_interdit,1862
@@ -1410,7 +1410,7 @@ S18,XIX,XIX/S18.md,Amputation traumatique au niveau du cou,0,true,true,false,0,c
 S19,XIX,XIX/S19.md,"Lésions traumatiques du cou, autres et sans précision",3,true,true,false,3,pere_interdit,1714
 S20,XIX,XIX/S20.md,Lésion traumatique superficielle du thorax,7,true,true,true,3,pere_interdit,2099
 S21,XIX,XIX/S21.md,Plaie ouverte du thorax,6,true,true,true,3,pere_interdit,2204
-S22,XIX,XIX/S22.md,"Fracture de côte(s), du sternum et du rachis dorsal",8,true,true,false,3,pere_interdit,2265
+S22,XIX,XIX/S22.md,"Fracture de côte(s), du sternum et du rachis dorsal",8,true,true,false,3,pere_interdit,2353
 S23,XIX,XIX/S23.md,"Luxation, entorse et foulure des articulations et des ligaments du thorax",6,true,true,true,3,pere_interdit,2318
 S24,XIX,XIX/S24.md,Lésion traumatique des nerfs et de la moelle épinière au niveau du thorax,7,true,true,false,3,pere_interdit,2320
 S25,XIX,XIX/S25.md,Lésion traumatique de vaisseaux sanguins du thorax,9,true,true,false,3,pere_interdit,2145
@@ -1420,17 +1420,17 @@ S28,XIX,XIX/S28.md,Écrasement du thorax et amputation traumatique d'une partie 
 S29,XIX,XIX/S29.md,"Lésions traumatiques du thorax, autres et sans précision",4,true,true,false,3,pere_interdit,1947
 S30,XIX,XIX/S30.md,"Lésion traumatique superficielle de l'abdomen, des lombes et du bassin",6,true,true,true,3,pere_interdit,3021
 S31,XIX,XIX/S31.md,"Plaie ouverte de l'abdomen, des lombes et du bassin",8,true,true,true,3,pere_interdit,2765
-S32,XIX,XIX/S32.md,Fracture du rachis lombaire et du bassin,8,true,true,false,3,pere_interdit,2285
+S32,XIX,XIX/S32.md,Fracture du rachis lombaire et du bassin,8,true,true,false,3,pere_interdit,2373
 S33,XIX,XIX/S33.md,"Luxation, entorse et foulure des articulations et des ligaments du rachis lombaire et du bassin",8,true,true,true,3,pere_interdit,2771
 S34,XIX,XIX/S34.md,"Lésion traumatique des nerfs et de la moelle épinière lombaire au niveau de l'abdomen, des lombes et du bassin",8,true,true,false,3,pere_interdit,2333
 S35,XIX,XIX/S35.md,"Lésion traumatique de vaisseaux sanguins au niveau de l'abdomen, des lombes et du bassin",9,true,true,false,3,pere_interdit,2841
-S36,XIX,XIX/S36.md,Lésion traumatique d'organes intraabdominaux,10,true,true,true,3,pere_interdit,2230
-S37,XIX,XIX/S37.md,Lésion traumatique des organes urinaires et pelviens,10,true,true,false,3,pere_interdit,2262
+S36,XIX,XIX/S36.md,Lésion traumatique d'organes intraabdominaux,10,true,true,true,3,pere_interdit,2275
+S37,XIX,XIX/S37.md,Lésion traumatique des organes urinaires et pelviens,10,true,true,false,3,pere_interdit,2332
 S38,XIX,XIX/S38.md,"Écrasement et amputation traumatique d'une partie de l'abdomen, des lombes et du bassin",4,true,true,true,3,pere_interdit,2106
 S39,XIX,XIX/S39.md,"Lésions traumatiques de l'abdomen, des lombes et du bassin, autres et sans précision",5,true,true,false,3,pere_interdit,2228
 S40,XIX,XIX/S40.md,Lésion traumatique superficielle de l'épaule et du bras,4,true,true,true,3,pere_interdit,1702
 S41,XIX,XIX/S41.md,Plaie ouverte de l'épaule et du bras,4,true,true,true,3,pere_interdit,1666
-S42,XIX,XIX/S42.md,Fracture de l'épaule et du bras,8,true,true,false,3,pere_interdit,2151
+S42,XIX,XIX/S42.md,Fracture de l'épaule et du bras,8,true,true,false,3,pere_interdit,2376
 S43,XIX,XIX/S43.md,"Luxation, entorse et foulure des articulations et des ligaments de la ceinture scapulaire",8,true,true,true,3,pere_interdit,2993
 S44,XIX,XIX/S44.md,Lésion traumatique de nerfs au niveau de l'épaule et du bras,9,true,true,false,3,pere_interdit,2143
 S45,XIX,XIX/S45.md,Lésion des vaisseaux sanguins au niveau de l'épaule et du bras,7,true,true,false,3,pere_interdit,2065
@@ -1440,7 +1440,7 @@ S48,XIX,XIX/S48.md,Amputation traumatique de l'épaule et du bras,3,true,true,fa
 S49,XIX,XIX/S49.md,"Lésions traumatiques de l'épaule et du bras, autres et sans précision",3,true,true,false,3,pere_interdit,1689
 S50,XIX,XIX/S50.md,Lésion traumatique superficielle de l'avant-bras,5,true,true,true,3,pere_interdit,1767
 S51,XIX,XIX/S51.md,Plaie ouverte de l'avant-bras,4,false,true,true,3,pere_interdit,1609
-S52,XIX,XIX/S52.md,Fracture de l'avant-bras,10,true,true,false,3,pere_interdit,2044
+S52,XIX,XIX/S52.md,Fracture de l'avant-bras,10,true,true,false,3,pere_interdit,2249
 S53,XIX,XIX/S53.md,"Luxation, entorse et foulure des articulations et des ligaments du coude",5,true,true,true,3,pere_interdit,1861
 S54,XIX,XIX/S54.md,Lésion traumatique de nerfs au niveau de l'avant-bras,7,true,true,false,3,pere_interdit,1934
 S55,XIX,XIX/S55.md,Lésion traumatique de vaisseaux sanguins au niveau de l'avant-bras,6,false,true,false,3,pere_interdit,1878
@@ -1450,7 +1450,7 @@ S58,XIX,XIX/S58.md,Amputation traumatique de l'avant-bras,3,false,true,false,3,p
 S59,XIX,XIX/S59.md,"Lésions traumatiques de l'avant-bras, autres et sans précision",3,true,true,false,3,pere_interdit,1759
 S60,XIX,XIX/S60.md,Lésion traumatique superficielle du poignet et de la main,6,true,true,true,3,pere_interdit,1735
 S61,XIX,XIX/S61.md,Plaie ouverte du poignet et de la main,5,true,true,true,3,pere_interdit,1826
-S62,XIX,XIX/S62.md,Fracture au niveau du poignet et de la main,9,true,true,false,3,pere_interdit,1698
+S62,XIX,XIX/S62.md,Fracture au niveau du poignet et de la main,9,true,true,false,3,pere_interdit,1743
 S63,XIX,XIX/S63.md,"Luxation, entorse et foulure d'articulations et de ligaments au niveau du poignet et de la main",8,true,true,true,3,pere_interdit,3553
 S64,XIX,XIX/S64.md,Lésion traumatique de nerfs au niveau du poignet et de la main,8,false,true,false,3,pere_interdit,1620
 S65,XIX,XIX/S65.md,Lésion traumatique de vaisseaux sanguins au niveau du poignet et de la main,9,false,true,false,3,pere_interdit,1730
@@ -1460,7 +1460,7 @@ S68,XIX,XIX/S68.md,Amputation traumatique du poignet et de la main,7,false,true,
 S69,XIX,XIX/S69.md,"Lésions traumatiques du poignet et de la main, autres et sans précision",3,true,true,false,3,pere_interdit,1484
 S70,XIX,XIX/S70.md,Lésion traumatique superficielle de la hanche et de la cuisse,5,false,true,true,3,pere_interdit,1476
 S71,XIX,XIX/S71.md,Plaie ouverte de la hanche et de la cuisse,4,false,true,true,3,pere_interdit,1436
-S72,XIX,XIX/S72.md,Fracture du fémur,8,true,true,false,3,pere_interdit,1463
+S72,XIX,XIX/S72.md,Fracture du fémur,8,true,true,false,3,pere_interdit,1508
 S73,XIX,XIX/S73.md,"Luxation, entorse et foulure de l'articulation et des ligaments de la hanche",2,false,true,true,3,pere_interdit,1426
 S74,XIX,XIX/S74.md,Lésion traumatique de nerfs au niveau de la hanche et de la cuisse,6,false,true,false,3,pere_interdit,1548
 S75,XIX,XIX/S75.md,Lésion traumatique de vaisseaux sanguins au niveau de la hanche et de la cuisse,6,false,true,false,3,pere_interdit,1763
@@ -1470,7 +1470,7 @@ S78,XIX,XIX/S78.md,Amputation traumatique de la hanche et de la cuisse,3,false,t
 S79,XIX,XIX/S79.md,"Lésions traumatiques de la hanche et de la cuisse, autres et sans précision",3,true,true,false,3,pere_interdit,1508
 S80,XIX,XIX/S80.md,Lésion traumatique superficielle de la jambe,5,true,true,true,3,pere_interdit,1794
 S81,XIX,XIX/S81.md,Plaie ouverte de la jambe,4,true,true,true,3,pere_interdit,1752
-S82,XIX,XIX/S82.md,"Fracture de la jambe, y compris la cheville",10,true,true,false,3,pere_interdit,2449
+S82,XIX,XIX/S82.md,"Fracture de la jambe, y compris la cheville",10,true,true,false,3,pere_interdit,2974
 S83,XIX,XIX/S83.md,"Luxation, entorse et foulure des articulations et des ligaments du genou",8,true,true,true,3,pere_interdit,2926
 S84,XIX,XIX/S84.md,Lésion traumatique des nerfs au niveau de la jambe,6,true,true,false,3,pere_interdit,1900
 S85,XIX,XIX/S85.md,Lésion traumatique de vaisseaux sanguins au niveau de la jambe,9,true,true,false,3,pere_interdit,2171
@@ -1480,7 +1480,7 @@ S88,XIX,XIX/S88.md,Amputation traumatique de la jambe,3,true,true,false,3,pere_i
 S89,XIX,XIX/S89.md,"Lésions traumatiques de la jambe, autres et sans précision",3,true,true,false,3,pere_interdit,1869
 S90,XIX,XIX/S90.md,Lésion traumatique superficielle de la cheville et du pied,7,true,true,true,3,pere_interdit,1781
 S91,XIX,XIX/S91.md,Plaie ouverte de la cheville et du pied,5,true,true,true,3,pere_interdit,1744
-S92,XIX,XIX/S92.md,"Fracture du pied, sauf la cheville",8,true,true,false,3,pere_interdit,1589
+S92,XIX,XIX/S92.md,"Fracture du pied, sauf la cheville",8,true,true,false,3,pere_interdit,1634
 S93,XIX,XIX/S93.md,"Luxation, entorse et foulure des articulations et des ligaments au niveau de la cheville et du pied",7,true,true,true,3,pere_interdit,3281
 S94,XIX,XIX/S94.md,Lésion traumatique des nerfs au niveau de la cheville et du pied,7,true,true,false,3,pere_interdit,1715
 S95,XIX,XIX/S95.md,Lésion traumatique de vaisseaux sanguins au niveau de la cheville et du pied,6,false,true,false,3,pere_interdit,1791
@@ -1490,30 +1490,30 @@ S98,XIX,XIX/S98.md,Amputation traumatique de la cheville et du pied,5,true,true,
 S99,XIX,XIX/S99.md,"Lésions traumatiques de la cheville et du pied, autres et sans précision",3,true,true,false,3,pere_interdit,1540
 T00,XIX,XIX/T00.md,Lésions traumatiques superficielles de plusieurs parties du corps,7,true,true,false,3,pere_interdit,3498
 T01,XIX,XIX/T01.md,Plaies ouvertes de plusieurs parties du corps,7,true,true,true,3,pere_interdit,3336
-T02,XIX,XIX/T02.md,Fractures de plusieurs parties du corps,10,true,true,false,3,pere_interdit,3432
+T02,XIX,XIX/T02.md,Fractures de plusieurs parties du corps,10,true,true,false,3,pere_interdit,4077
 T03,XIX,XIX/T03.md,"Luxations, entorses et foulures de plusieurs parties du corps",7,true,true,true,3,pere_interdit,3103
 T04,XIX,XIX/T04.md,Écrasements de plusieurs parties du corps,8,true,true,false,3,pere_interdit,3193
 T05,XIX,XIX/T05.md,Amputations traumatiques de plusieurs parties du corps,9,true,true,true,3,pere_interdit,2999
 T06,XIX,XIX/T06.md,"Autres lésions traumatiques de plusieurs parties du corps, non classées ailleurs",7,true,true,false,3,pere_interdit,2446
 T07,XIX,XIX/T07.md,"Lésions traumatiques multiples, sans précision",0,true,true,false,1,interdit_dp_dr,1495
-T08,XIX,XIX/T08.md,"Fracture du rachis, niveau non précisé",0,false,false,false,3,pere_interdit,373
+T08,XIX,XIX/T08.md,"Fracture du rachis, niveau non précisé",2,false,true,false,3,pere_interdit,1229
 T09,XIX,XIX/T09.md,"Autres lésions traumatiques du rachis et du tronc, niveau non précisé",9,false,true,true,3,pere_interdit,2279
-T10,XIX,XIX/T10.md,"Fracture du membre supérieur, niveau non précisé",0,false,false,false,3,pere_interdit,383
+T10,XIX,XIX/T10.md,"Fracture du membre supérieur, niveau non précisé",2,false,true,false,3,pere_interdit,1257
 T11,XIX,XIX/T11.md,"Autres lésions traumatiques du membre supérieur, niveau non précisé",9,false,true,false,3,pere_interdit,2241
-T12,XIX,XIX/T12.md,"Fracture d'un membre inférieur, niveau non précisé",0,false,false,false,3,pere_interdit,385
+T12,XIX,XIX/T12.md,"Fracture d'un membre inférieur, niveau non précisé",2,false,true,false,3,pere_interdit,1275
 T13,XIX,XIX/T13.md,"Autres lésions traumatiques du membre inférieur, niveau non précisé",9,false,true,false,3,pere_interdit,2265
-T14,XIX,XIX/T14.md,Lésions traumatiques d'une partie du corps non précisée,10,true,true,true,3,pere_interdit,6807
+T14,XIX,XIX/T14.md,Lésions traumatiques d'une partie du corps non précisée,10,true,true,true,3,pere_interdit,6877
 T15,XIX,XIX/T15.md,Corps étranger dans la partie externe de l'œil,4,true,true,true,3,pere_interdit,2023
 T16,XIX,XIX/T16.md,Corps étranger dans l'oreille,0,true,true,false,0,codable,1113
 T17,XIX,XIX/T17.md,Corps étranger dans les voies respiratoires,8,true,true,true,3,pere_interdit,2157
 T18,XIX,XIX/T18.md,Corps étranger dans les voies digestives,8,true,true,true,3,pere_interdit,2286
 T19,XIX,XIX/T19.md,Corps étranger dans les voies génito-urinaires,6,false,true,false,3,pere_interdit,1871
-T20,XIX,XIX/T20.md,Brulure et corrosion de la tête et du cou,8,true,true,true,3,pere_interdit,3147
-T21,XIX,XIX/T21.md,Brulure et corrosion du tronc,8,true,true,true,3,pere_interdit,3112
-T22,XIX,XIX/T22.md,"Brulure et corrosion de l'épaule et du membre supérieur, sauf poignet et main",8,true,true,false,3,pere_interdit,3248
-T23,XIX,XIX/T23.md,Brulure et corrosion du poignet et de la main,8,true,true,true,3,pere_interdit,2781
-T24,XIX,XIX/T24.md,"Brulure et corrosion de la hanche et du membre inférieur, sauf cheville et pied",8,true,true,false,3,pere_interdit,3127
-T25,XIX,XIX/T25.md,Brulure et corrosion de la cheville et du pied,8,true,true,true,3,pere_interdit,2726
+T20,XIX,XIX/T20.md,Brulure et corrosion de la tête et du cou,8,true,true,true,3,pere_interdit,3186
+T21,XIX,XIX/T21.md,Brulure et corrosion du tronc,8,true,true,true,3,pere_interdit,3151
+T22,XIX,XIX/T22.md,"Brulure et corrosion de l'épaule et du membre supérieur, sauf poignet et main",8,true,true,false,3,pere_interdit,3287
+T23,XIX,XIX/T23.md,Brulure et corrosion du poignet et de la main,8,true,true,true,3,pere_interdit,2820
+T24,XIX,XIX/T24.md,"Brulure et corrosion de la hanche et du membre inférieur, sauf cheville et pied",8,true,true,false,3,pere_interdit,3166
+T25,XIX,XIX/T25.md,Brulure et corrosion de la cheville et du pied,8,true,true,true,3,pere_interdit,2765
 T26,XIX,XIX/T26.md,Brulure et corrosion limitées à l'œil et ses annexes,10,true,true,true,3,pere_interdit,2522
 T27,XIX,XIX/T27.md,Brulure et corrosion des voies respiratoires,8,true,true,true,3,pere_interdit,2425
 T28,XIX,XIX/T28.md,Brulure et corrosion d'autres organes internes,10,true,true,true,3,pere_interdit,2631
@@ -1567,7 +1567,7 @@ T76,XIX,XIX/T76.md,Effets non précisés de causes externes,0,false,true,false,2
 T78,XIX,XIX/T78.md,"Effets indésirables, non classés ailleurs",7,true,true,true,3,pere_interdit,3444
 T79,XIX,XIX/T79.md,"Certaines complications précoces des traumatismes, non classées ailleurs",10,true,true,true,3,pere_interdit,4119
 T80,XIX,XIX/T80.md,"Complications consécutives à une injection thérapeutique, une perfusion et une transfusion",9,true,true,true,3,pere_interdit,5560
-T81,XIX,XIX/T81.md,"Complications d'actes à visée diagnostique et thérapeutique, non classées ailleurs",10,true,true,true,3,pere_interdit,10760
+T81,XIX,XIX/T81.md,"Complications d'actes à visée diagnostique et thérapeutique, non classées ailleurs",10,true,true,true,3,pere_interdit,10830
 T82,XIX,XIX/T82.md,"Complications de prothèses, implants et greffes cardiaques et vasculaires",10,true,true,true,3,pere_interdit,6692
 T83,XIX,XIX/T83.md,"Complications de prothèses, implants et greffes génito-urinaires",9,true,true,true,3,pere_interdit,4607
 T84,XIX,XIX/T84.md,"Complications de prothèses, implants et greffes orthopédiques internes",10,true,true,true,3,pere_interdit,4097
@@ -1591,18 +1591,18 @@ U09,XXII,XXII/U09.md,Affection post-COVID-19,1,false,false,false,3,pere_interdit
 U10,XXII,XXII/U10.md,Syndrome inflammatoire multisystémique associé à la COVID-19,1,true,true,true,3,pere_interdit,1168
 U11,XXII,XXII/U11.md,Nécessité d’une vaccination contre la COVID-19,1,false,true,true,3,pere_interdit,583
 U12,XXII,XXII/U12.md,Vaccins contre la COVID-19 ayant provoqué des effets indésirables au cours de leur usage thérapeutique,1,false,false,false,3,pere_interdit,520
-U82,XXII,XXII/U82.md,Résistance aux antibiotiques bétalactamines [bétalactames],5,true,false,true,3,pere_interdit,1440
-U83,XXII,XXII/U83.md,Résistance aux autres antibiotiques,6,true,true,true,3,pere_interdit,1452
+U82,XXII,XXII/U82.md,Résistance aux antibiotiques bétalactamines [bétalactames],5,true,false,true,3,pere_interdit,1485
+U83,XXII,XXII/U83.md,Résistance aux autres antibiotiques,6,true,true,true,3,pere_interdit,1497
 U84,XXII,XXII/U84.md,Résistance aux autres antimicrobiens,7,true,true,true,3,pere_interdit,1570
 U85,XXII,XXII/U85.md,Résistance aux médicaments antinéoplasiques,0,true,false,true,1,interdit_dp_dr,493
 U90,XXII,XXII/U90.md,Autres formes de pharmacorésistance,2,false,true,true,3,pere_interdit,871
-V01,XX,XX/V01.md,Piéton blessé dans une collision avec un cycle,3,false,true,false,3,pere_interdit,1460
-V02,XX,XX/V02.md,Piéton blessé dans une collision avec un véhicule à moteur à deux ou trois roues,3,false,true,false,3,pere_interdit,1596
-V03,XX,XX/V03.md,Piéton blessé dans une collision avec une automobile ou une camionnette,3,false,true,false,3,pere_interdit,1560
-V04,XX,XX/V04.md,Piéton blessé dans une collision avec un véhicule lourd ou un autobus,3,false,true,false,3,pere_interdit,1552
-V05,XX,XX/V05.md,Piéton blessé dans une collision avec un train ou un véhicule ferroviaire,3,false,true,false,3,pere_interdit,1568
-V06,XX,XX/V06.md,Piéton blessé dans une collision avec un autre véhicule sans moteur,3,true,true,false,3,pere_interdit,1687
-V09,XX,XX/V09.md,"Piéton blessé dans des accidents de transport, autres et sans précision",5,true,true,false,3,pere_interdit,1802
+V01,XX,XX/V01.md,Piéton blessé dans une collision avec un cycle,3,false,true,false,3,pere_interdit,1524
+V02,XX,XX/V02.md,Piéton blessé dans une collision avec un véhicule à moteur à deux ou trois roues,3,false,true,false,3,pere_interdit,1660
+V03,XX,XX/V03.md,Piéton blessé dans une collision avec une automobile ou une camionnette,3,false,true,false,3,pere_interdit,1624
+V04,XX,XX/V04.md,Piéton blessé dans une collision avec un véhicule lourd ou un autobus,3,false,true,false,3,pere_interdit,1616
+V05,XX,XX/V05.md,Piéton blessé dans une collision avec un train ou un véhicule ferroviaire,3,false,true,false,3,pere_interdit,1632
+V06,XX,XX/V06.md,Piéton blessé dans une collision avec un autre véhicule sans moteur,3,true,true,false,3,pere_interdit,1751
+V09,XX,XX/V09.md,"Piéton blessé dans des accidents de transport, autres et sans précision",5,true,true,false,3,pere_interdit,1866
 V10,XX,XX/V10.md,Cycliste blessé dans une collision avec un piéton ou un animal,7,false,true,false,3,pere_interdit,2202
 V11,XX,XX/V11.md,Cycliste blessé dans une collision avec un autre cycle,7,false,true,false,3,pere_interdit,1983
 V12,XX,XX/V12.md,Cycliste blessé dans une collision avec un véhicule à moteur à deux ou trois roues,7,false,true,false,3,pere_interdit,2207
@@ -1613,26 +1613,26 @@ V16,XX,XX/V16.md,Cycliste blessé dans une collision avec un autre véhicule san
 V17,XX,XX/V17.md,Cycliste blessé dans une collision avec un objet fixe ou stationnaire,7,false,true,false,3,pere_interdit,2103
 V18,XX,XX/V18.md,"Cycliste blessé dans un accident de transport, sans collision",7,true,true,false,3,pere_interdit,2320
 V19,XX,XX/V19.md,"Cycliste blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,2724
-V20,XX,XX/V20.md,Motocycliste blessé dans une collision avec un piéton ou un animal,7,true,true,false,3,pere_interdit,2477
-V21,XX,XX/V21.md,Motocycliste blessé dans une collision avec un cycle,7,true,true,false,3,pere_interdit,2224
-V22,XX,XX/V22.md,Motocycliste blessé dans une collision avec un véhicule à moteur à deux ou trois roues,7,true,true,false,3,pere_interdit,2496
-V23,XX,XX/V23.md,Motocycliste blessé dans une collision avec une automobile ou une camionnette,7,true,true,false,3,pere_interdit,2424
-V24,XX,XX/V24.md,Motocycliste blessé dans une collision avec un véhicule lourd ou un autobus,7,true,true,false,3,pere_interdit,2408
-V25,XX,XX/V25.md,Motocycliste blessé dans une collision avec un train ou un véhicule ferroviaire,7,true,true,false,3,pere_interdit,2440
-V26,XX,XX/V26.md,Motocycliste blessé dans une collision avec un autre véhicule sans moteur,7,true,true,false,3,pere_interdit,2512
-V27,XX,XX/V27.md,Motocycliste blessé dans une collision avec un objet fixe ou stationnaire,7,true,true,false,3,pere_interdit,2392
-V28,XX,XX/V28.md,"Motocycliste blessé dans un accident de transport, sans collision",7,true,true,false,3,pere_interdit,2582
-V29,XX,XX/V29.md,"Motocycliste blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3077
-V30,XX,XX/V30.md,"Occupant d'un véhicule à moteur à trois roues, blessé dans une collision avec un piéton ou un animal",9,true,true,false,3,pere_interdit,3191
-V31,XX,XX/V31.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un cycle,9,true,true,false,3,pere_interdit,2900
-V32,XX,XX/V32.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,true,true,false,3,pere_interdit,3240
-V33,XX,XX/V33.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec une automobile ou une camionnette,9,true,true,false,3,pere_interdit,3150
-V34,XX,XX/V34.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un véhicule lourd ou un autobus,9,true,true,false,3,pere_interdit,3130
-V35,XX,XX/V35.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un train ou un véhicule ferroviaire,9,true,true,false,3,pere_interdit,3170
-V36,XX,XX/V36.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un autre véhicule sans moteur,9,true,true,false,3,pere_interdit,3230
-V37,XX,XX/V37.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un objet fixe ou stationnaire,9,true,true,false,3,pere_interdit,3110
-V38,XX,XX/V38.md,"Occupant d'un véhicule à moteur à trois roues blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,3263
-V39,XX,XX/V39.md,"Occupant d'un véhicule à moteur à trois roues blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3463
+V20,XX,XX/V20.md,Motocycliste blessé dans une collision avec un piéton ou un animal,7,true,true,false,3,pere_interdit,2541
+V21,XX,XX/V21.md,Motocycliste blessé dans une collision avec un cycle,7,true,true,false,3,pere_interdit,2288
+V22,XX,XX/V22.md,Motocycliste blessé dans une collision avec un véhicule à moteur à deux ou trois roues,7,true,true,false,3,pere_interdit,2560
+V23,XX,XX/V23.md,Motocycliste blessé dans une collision avec une automobile ou une camionnette,7,true,true,false,3,pere_interdit,2488
+V24,XX,XX/V24.md,Motocycliste blessé dans une collision avec un véhicule lourd ou un autobus,7,true,true,false,3,pere_interdit,2472
+V25,XX,XX/V25.md,Motocycliste blessé dans une collision avec un train ou un véhicule ferroviaire,7,true,true,false,3,pere_interdit,2504
+V26,XX,XX/V26.md,Motocycliste blessé dans une collision avec un autre véhicule sans moteur,7,true,true,false,3,pere_interdit,2576
+V27,XX,XX/V27.md,Motocycliste blessé dans une collision avec un objet fixe ou stationnaire,7,true,true,false,3,pere_interdit,2456
+V28,XX,XX/V28.md,"Motocycliste blessé dans un accident de transport, sans collision",7,true,true,false,3,pere_interdit,2646
+V29,XX,XX/V29.md,"Motocycliste blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3141
+V30,XX,XX/V30.md,"Occupant d'un véhicule à moteur à trois roues, blessé dans une collision avec un piéton ou un animal",9,true,true,false,3,pere_interdit,3255
+V31,XX,XX/V31.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un cycle,9,true,true,false,3,pere_interdit,2964
+V32,XX,XX/V32.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,true,true,false,3,pere_interdit,3304
+V33,XX,XX/V33.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec une automobile ou une camionnette,9,true,true,false,3,pere_interdit,3214
+V34,XX,XX/V34.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un véhicule lourd ou un autobus,9,true,true,false,3,pere_interdit,3194
+V35,XX,XX/V35.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un train ou un véhicule ferroviaire,9,true,true,false,3,pere_interdit,3234
+V36,XX,XX/V36.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un autre véhicule sans moteur,9,true,true,false,3,pere_interdit,3294
+V37,XX,XX/V37.md,Occupant d'un véhicule à moteur à trois roues blessé dans une collision avec un objet fixe ou stationnaire,9,true,true,false,3,pere_interdit,3174
+V38,XX,XX/V38.md,"Occupant d'un véhicule à moteur à trois roues blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,3327
+V39,XX,XX/V39.md,"Occupant d'un véhicule à moteur à trois roues blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3527
 V40,XX,XX/V40.md,Occupant d'une automobile blessé dans une collision avec un piéton ou un animal,9,true,true,false,3,pere_interdit,2808
 V41,XX,XX/V41.md,Occupant d'une automobile blessé dans une collision avec un cycle,9,true,true,false,3,pere_interdit,2527
 V42,XX,XX/V42.md,Occupant d'une automobile blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,true,true,false,3,pere_interdit,2867
@@ -1643,16 +1643,16 @@ V46,XX,XX/V46.md,Occupant d'une automobile blessé dans une collision avec un au
 V47,XX,XX/V47.md,Occupant d'une automobile blessé dans une collision avec un objet fixe ou stationnaire,9,true,true,false,3,pere_interdit,2737
 V48,XX,XX/V48.md,"Occupant d'une automobile blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,2778
 V49,XX,XX/V49.md,"Occupant d'une automobile blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,2968
-V50,XX,XX/V50.md,Occupant d'une camionnette blessé dans une collision avec un piéton ou un animal,9,false,true,false,3,pere_interdit,2772
-V51,XX,XX/V51.md,Occupant d'une camionnette blessé dans une collision avec un cycle,9,false,true,false,3,pere_interdit,2491
-V52,XX,XX/V52.md,Occupant d'une camionnette blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,false,true,false,3,pere_interdit,2831
-V53,XX,XX/V53.md,Occupant d'une camionnette blessé dans une collision avec une automobile ou une camionnette,9,false,true,false,3,pere_interdit,2741
-V54,XX,XX/V54.md,Occupant d'une camionnette blessé dans une collision avec un véhicule lourd ou un autobus,9,false,true,false,3,pere_interdit,2721
-V55,XX,XX/V55.md,Occupant d'une camionnette blessé dans une collision avec un train ou un véhicule ferroviaire,9,false,true,false,3,pere_interdit,2761
-V56,XX,XX/V56.md,Occupant d'une camionnette blessé dans une collision avec un autre véhicule sans moteur,9,true,true,false,3,pere_interdit,2844
-V57,XX,XX/V57.md,Occupant d'une camionnette blessé dans une collision avec un objet fixe ou stationnaire,9,false,true,false,3,pere_interdit,2701
-V58,XX,XX/V58.md,"Occupant d'une camionnette blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,2765
-V59,XX,XX/V59.md,"Occupant d'une camionnette blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3036
+V50,XX,XX/V50.md,Occupant d'une camionnette blessé dans une collision avec un piéton ou un animal,9,false,true,false,3,pere_interdit,2836
+V51,XX,XX/V51.md,Occupant d'une camionnette blessé dans une collision avec un cycle,9,false,true,false,3,pere_interdit,2555
+V52,XX,XX/V52.md,Occupant d'une camionnette blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,false,true,false,3,pere_interdit,2895
+V53,XX,XX/V53.md,Occupant d'une camionnette blessé dans une collision avec une automobile ou une camionnette,9,false,true,false,3,pere_interdit,2805
+V54,XX,XX/V54.md,Occupant d'une camionnette blessé dans une collision avec un véhicule lourd ou un autobus,9,false,true,false,3,pere_interdit,2785
+V55,XX,XX/V55.md,Occupant d'une camionnette blessé dans une collision avec un train ou un véhicule ferroviaire,9,false,true,false,3,pere_interdit,2825
+V56,XX,XX/V56.md,Occupant d'une camionnette blessé dans une collision avec un autre véhicule sans moteur,9,true,true,false,3,pere_interdit,2908
+V57,XX,XX/V57.md,Occupant d'une camionnette blessé dans une collision avec un objet fixe ou stationnaire,9,false,true,false,3,pere_interdit,2765
+V58,XX,XX/V58.md,"Occupant d'une camionnette blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,2829
+V59,XX,XX/V59.md,"Occupant d'une camionnette blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3100
 V60,XX,XX/V60.md,Occupant d'un véhicule lourd blessé dans une collision avec un piéton ou un animal,9,false,true,false,3,pere_interdit,2773
 V61,XX,XX/V61.md,Occupant d'un véhicule lourd blessé dans une collision avec un cycle,9,false,true,false,3,pere_interdit,2492
 V62,XX,XX/V62.md,Occupant d'un véhicule lourd blessé dans une collision avec un véhicule à moteur à deux ou à trois roues,9,false,true,false,3,pere_interdit,2852
@@ -1663,16 +1663,16 @@ V66,XX,XX/V66.md,Occupant d'un véhicule lourd blessé dans une collision avec u
 V67,XX,XX/V67.md,Occupant d'un véhicule lourd blessé dans une collision avec un objet fixe ou stationnaire,9,false,true,false,3,pere_interdit,2702
 V68,XX,XX/V68.md,"Occupant d'un véhicule lourd blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,2766
 V69,XX,XX/V69.md,"Occupant d'un véhicule lourd blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,3052
-V70,XX,XX/V70.md,Occupant d'un autobus blessé dans une collision avec un piéton ou un animal,9,false,true,false,3,pere_interdit,2701
-V71,XX,XX/V71.md,Occupant d'un autobus blessé dans une collision avec un cycle,9,false,true,false,3,pere_interdit,2420
-V72,XX,XX/V72.md,Occupant d'un autobus blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,false,true,false,3,pere_interdit,2760
-V73,XX,XX/V73.md,Occupant d'un autobus blessé dans une collision avec une automobile ou une camionnette,9,false,true,false,3,pere_interdit,2670
-V74,XX,XX/V74.md,Occupant d'un autobus blessé dans une collision avec un véhicule lourd ou un autobus,9,false,true,false,3,pere_interdit,2650
-V75,XX,XX/V75.md,Occupant d'un autobus blessé dans une collision avec un train ou un véhicule ferroviaire,9,false,true,false,3,pere_interdit,2690
-V76,XX,XX/V76.md,Occupant d'un autobus blessé dans une collision avec un autre véhicule sans moteur,9,true,true,false,3,pere_interdit,2773
-V77,XX,XX/V77.md,Occupant d'un autobus blessé dans une collision avec un objet fixe ou stationnaire,9,false,true,false,3,pere_interdit,2630
-V78,XX,XX/V78.md,"Occupant d'un autobus blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,2694
-V79,XX,XX/V79.md,"Occupant d'un autobus blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,2886
+V70,XX,XX/V70.md,Occupant d'un autobus blessé dans une collision avec un piéton ou un animal,9,false,true,false,3,pere_interdit,2765
+V71,XX,XX/V71.md,Occupant d'un autobus blessé dans une collision avec un cycle,9,false,true,false,3,pere_interdit,2484
+V72,XX,XX/V72.md,Occupant d'un autobus blessé dans une collision avec un véhicule à moteur à deux ou trois roues,9,false,true,false,3,pere_interdit,2824
+V73,XX,XX/V73.md,Occupant d'un autobus blessé dans une collision avec une automobile ou une camionnette,9,false,true,false,3,pere_interdit,2734
+V74,XX,XX/V74.md,Occupant d'un autobus blessé dans une collision avec un véhicule lourd ou un autobus,9,false,true,false,3,pere_interdit,2714
+V75,XX,XX/V75.md,Occupant d'un autobus blessé dans une collision avec un train ou un véhicule ferroviaire,9,false,true,false,3,pere_interdit,2754
+V76,XX,XX/V76.md,Occupant d'un autobus blessé dans une collision avec un autre véhicule sans moteur,9,true,true,false,3,pere_interdit,2837
+V77,XX,XX/V77.md,Occupant d'un autobus blessé dans une collision avec un objet fixe ou stationnaire,9,false,true,false,3,pere_interdit,2694
+V78,XX,XX/V78.md,"Occupant d'un autobus blessé dans un accident de transport, sans collision",9,true,true,false,3,pere_interdit,2758
+V79,XX,XX/V79.md,"Occupant d'un autobus blessé dans des accidents de transport, autres et sans précision",9,true,true,false,3,pere_interdit,2950
 V80,XX,XX/V80.md,Personne montant un animal ou occupant un véhicule à traction animale blessée dans un accident de transport,10,true,true,false,3,pere_interdit,3232
 V81,XX,XX/V81.md,Occupant d'un train ou d'un véhicule ferroviaire blessé dans un accident de transport,10,true,true,false,3,pere_interdit,3022
 V82,XX,XX/V82.md,Occupant d'un tramway blessé dans un accident de transport,10,true,true,false,3,pere_interdit,2389
@@ -1691,8 +1691,8 @@ V94,XX,XX/V94.md,"Accidents de transport par eau, autres et sans précision",10,
 V95,XX,XX/V95.md,Accident d'aéronef à moteur dans lequel un occupant est blessé,7,true,true,false,3,pere_interdit,2412
 V96,XX,XX/V96.md,Accident d'aéronef sans moteur dans lequel un occupant est blessé,5,true,true,false,3,pere_interdit,2206
 V97,XX,XX/V97.md,Autres accidents de transport aérien précisés,5,true,true,false,3,pere_interdit,2248
-V98,XX,XX/V98.md,Autres accidents de transport précisés,0,true,true,false,2,cause_externe,2052
-V99,XX,XX/V99.md,"Accident de transport, sans précision",0,false,true,false,2,cause_externe,1079
+V98,XX,XX/V98.md,Autres accidents de transport précisés,0,true,true,false,2,cause_externe,2116
+V99,XX,XX/V99.md,"Accident de transport, sans précision",0,false,true,false,2,cause_externe,1143
 W00,XX,XX/W00.md,Chute de plain-pied due à la glace et la neige,0,false,true,false,3,pere_interdit,906
 W01,XX,XX/W01.md,"Chute de plain-pied résultant de glissade, faux-pas et trébuchement",0,false,true,false,3,pere_interdit,877
 W02,XX,XX/W02.md,"Chute impliquant des patins à glace, des skis, des patins à roulettes ou une planche à roulettes",0,false,true,false,3,pere_interdit,824
@@ -1915,49 +1915,49 @@ Y33,XX,XX/Y33.md,"Autres événements précisés, intention non déterminée",0,
 Y34,XX,XX/Y34.md,"Evénement sans précision, intention non déterminée",0,false,false,false,3,pere_interdit,304
 Y35,XX,XX/Y35.md,Intervention de la force publique,8,true,false,false,3,pere_interdit,4014
 Y36,XX,XX/Y36.md,Faits de guerre,10,true,false,false,3,pere_interdit,5897
-Y40,XX,XX/Y40.md,Effets indésirables des antibiotiques systémiques,10,true,true,false,3,pere_interdit,2970
-Y41,XX,XX/Y41.md,Effets indésirables des autres anti-infectieux et antiparasitaires systémiques,8,true,true,false,3,pere_interdit,2988
-Y42,XX,XX/Y42.md,"Effets indésirables des hormones et leurs substituts synthétiques et antagonistes, non classés ailleurs",10,true,true,false,3,pere_interdit,3611
-Y43,XX,XX/Y43.md,Effets indésirables des substances d'action pharmacologique essentiellement systémique,9,true,true,false,3,pere_interdit,3107
-Y44,XX,XX/Y44.md,Effets indésirables des substances agissant essentiellement sur les constituants du sang,9,true,true,false,3,pere_interdit,3012
-Y45,XX,XX/Y45.md,"Effets indésirables des médicaments analgésiques, antipyrétiques et anti-inflammatoires",8,true,true,false,3,pere_interdit,2775
-Y46,XX,XX/Y46.md,Effets indésirables des anti-épileptiques et  antiparkinsoniens,9,true,true,false,3,pere_interdit,2860
-Y47,XX,XX/Y47.md,"Effets indésirables des sédatifs, hypnotiques et tranquillisants",8,true,true,false,3,pere_interdit,2722
-Y48,XX,XX/Y48.md,Effets indésirables des anesthésiques et gaz thérapeutiques,6,true,true,false,3,pere_interdit,2338
-Y49,XX,XX/Y49.md,"Effets indésirables des médicaments psychotropes, non classés ailleurs",10,true,true,false,3,pere_interdit,3335
-Y50,XX,XX/Y50.md,"Effets indésirables des stimulants du système nerveux central, non classés ailleurs",5,true,true,false,3,pere_interdit,2418
-Y51,XX,XX/Y51.md,Effets indésirables des médicaments agissant essentiellement sur le système nerveux autonome,10,true,true,false,3,pere_interdit,3464
-Y52,XX,XX/Y52.md,Effets indésirables des substances agissant essentiellement sur le système cardio-vasculaire,10,true,true,false,3,pere_interdit,3479
-Y53,XX,XX/Y53.md,Effets indésirables des substances agissant essentiellement sur le tractus gastro-intestinal,10,true,true,false,3,pere_interdit,3013
-Y54,XX,XX/Y54.md,"Effets indésirables des médicaments agissant essentiellement sur le métabolisme de l'eau, des sels minéraux et de l'acide urique",10,true,true,false,3,pere_interdit,3155
-Y55,XX,XX/Y55.md,Effets indésirables des substances agissant essentiellement sur les muscles lisses et striés et l'appareil respiratoire,8,true,true,false,3,pere_interdit,3103
-Y56,XX,XX/Y56.md,"Effets indésirables des substances à usage topique agissant essentiellement sur la peau et les muqueuses, médicaments à usage ophtalmologique, oto-rhino-laryngologique et dentaire",10,true,true,false,3,pere_interdit,3259
-Y57,XX,XX/Y57.md,"Effets indésirables des substances médicamenteuses, autres et sans précision",10,true,true,false,3,pere_interdit,2908
-Y58,XX,XX/Y58.md,Effets indésirables des vaccins bactériens,9,true,true,false,3,pere_interdit,2317
-Y59,XX,XX/Y59.md,"Effets indésirables des vaccins et substances biologiques, autres et sans précision",6,true,true,false,3,pere_interdit,2129
-Y60,XX,XX/Y60.md,"Coupure, piqure, perforation ou hémorragie accidentelles au cours d'actes médicaux et chirurgicaux",10,true,true,false,3,pere_interdit,3109
-Y61,XX,XX/Y61.md,Corps étranger accidentellement laissé dans l'organisme au cours d'actes médicaux et chirurgicaux,10,true,true,false,3,pere_interdit,3116
-Y62,XX,XX/Y62.md,Asepsie insuffisante au cours d'actes médicaux et chirurgicaux,9,true,true,false,3,pere_interdit,2639
-Y63,XX,XX/Y63.md,Erreur de dosage au cours d'actes médicaux et chirurgicaux,9,true,true,false,3,pere_interdit,2907
-Y64,XX,XX/Y64.md,Substances médicales ou biologiques contaminées,4,true,true,false,3,pere_interdit,2489
-Y65,XX,XX/Y65.md,Autres accidents et complications au cours d'actes médicaux et chirurgicaux,7,true,true,false,3,pere_interdit,2493
-Y66,XX,XX/Y66.md,Non-administration de soins médicaux et chirurgicaux,0,true,true,false,2,cause_externe,1996
-Y69,XX,XX/Y69.md,"Accident et complication au cours d'un acte médical et chirurgical, sans précision",0,true,true,false,2,cause_externe,1945
-Y70,XX,XX/Y70.md,"Appareils d'anesthésiologie, associés à des accidents",5,true,true,false,3,pere_interdit,2676
-Y71,XX,XX/Y71.md,"Appareils cardiovasculaires, associés à des accidents",5,true,true,false,3,pere_interdit,2676
-Y72,XX,XX/Y72.md,"Appareils oto-rhino-laryngologiques, associés à des accidents",5,true,true,false,3,pere_interdit,2724
-Y73,XX,XX/Y73.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents",5,true,true,false,3,pere_interdit,2838
-Y74,XX,XX/Y74.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents",5,true,true,false,3,pere_interdit,2778
-Y75,XX,XX/Y75.md,"Appareils utilisés en neurologie, associés à des accidents",5,true,true,false,3,pere_interdit,2706
-Y76,XX,XX/Y76.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents",5,true,true,false,3,pere_interdit,2820
-Y77,XX,XX/Y77.md,"Appareils utilisés en ophtalmologie, associés à des accidents",5,true,true,false,3,pere_interdit,2724
-Y78,XX,XX/Y78.md,"Appareils utilisés en radiologie, associés à des accidents",5,true,true,false,3,pere_interdit,2706
-Y79,XX,XX/Y79.md,"Appareils orthopédiques, associés à des accidents",5,true,true,false,3,pere_interdit,2652
-Y80,XX,XX/Y80.md,"Appareils de médecine physique, associés à des accidents",5,true,true,false,3,pere_interdit,2694
-Y81,XX,XX/Y81.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents",5,true,true,false,3,pere_interdit,2838
-Y82,XX,XX/Y82.md,"Appareils associés à des accidents, autres et sans précision",5,true,true,false,3,pere_interdit,2718
-Y83,XX,XX/Y83.md,"Opération et autre acte chirurgical à l'origine de réactions anormales du patient ou de complications ultérieures, sans mention d'accident au cours de l'intervention",9,true,true,false,3,pere_interdit,2650
-Y84,XX,XX/Y84.md,"Autres actes médicaux à l'origine de réactions anormales du patient ou de complications ultérieures, sans mention d'accident au cours de l'intervention",10,true,true,false,3,pere_interdit,2457
+Y40,XX,XX/Y40.md,Effets indésirables des antibiotiques systémiques,10,true,true,false,3,pere_interdit,3034
+Y41,XX,XX/Y41.md,Effets indésirables des autres anti-infectieux et antiparasitaires systémiques,8,true,true,false,3,pere_interdit,3052
+Y42,XX,XX/Y42.md,"Effets indésirables des hormones et leurs substituts synthétiques et antagonistes, non classés ailleurs",10,true,true,false,3,pere_interdit,3675
+Y43,XX,XX/Y43.md,Effets indésirables des substances d'action pharmacologique essentiellement systémique,9,true,true,false,3,pere_interdit,3171
+Y44,XX,XX/Y44.md,Effets indésirables des substances agissant essentiellement sur les constituants du sang,9,true,true,false,3,pere_interdit,3076
+Y45,XX,XX/Y45.md,"Effets indésirables des médicaments analgésiques, antipyrétiques et anti-inflammatoires",8,true,true,false,3,pere_interdit,2839
+Y46,XX,XX/Y46.md,Effets indésirables des anti-épileptiques et  antiparkinsoniens,9,true,true,false,3,pere_interdit,2924
+Y47,XX,XX/Y47.md,"Effets indésirables des sédatifs, hypnotiques et tranquillisants",8,true,true,false,3,pere_interdit,2786
+Y48,XX,XX/Y48.md,Effets indésirables des anesthésiques et gaz thérapeutiques,6,true,true,false,3,pere_interdit,2402
+Y49,XX,XX/Y49.md,"Effets indésirables des médicaments psychotropes, non classés ailleurs",10,true,true,false,3,pere_interdit,3399
+Y50,XX,XX/Y50.md,"Effets indésirables des stimulants du système nerveux central, non classés ailleurs",5,true,true,false,3,pere_interdit,2482
+Y51,XX,XX/Y51.md,Effets indésirables des médicaments agissant essentiellement sur le système nerveux autonome,10,true,true,false,3,pere_interdit,3528
+Y52,XX,XX/Y52.md,Effets indésirables des substances agissant essentiellement sur le système cardio-vasculaire,10,true,true,false,3,pere_interdit,3543
+Y53,XX,XX/Y53.md,Effets indésirables des substances agissant essentiellement sur le tractus gastro-intestinal,10,true,true,false,3,pere_interdit,3077
+Y54,XX,XX/Y54.md,"Effets indésirables des médicaments agissant essentiellement sur le métabolisme de l'eau, des sels minéraux et de l'acide urique",10,true,true,false,3,pere_interdit,3219
+Y55,XX,XX/Y55.md,Effets indésirables des substances agissant essentiellement sur les muscles lisses et striés et l'appareil respiratoire,8,true,true,false,3,pere_interdit,3167
+Y56,XX,XX/Y56.md,"Effets indésirables des substances à usage topique agissant essentiellement sur la peau et les muqueuses, médicaments à usage ophtalmologique, oto-rhino-laryngologique et dentaire",10,true,true,false,3,pere_interdit,3323
+Y57,XX,XX/Y57.md,"Effets indésirables des substances médicamenteuses, autres et sans précision",10,true,true,false,3,pere_interdit,2972
+Y58,XX,XX/Y58.md,Effets indésirables des vaccins bactériens,9,true,true,false,3,pere_interdit,2381
+Y59,XX,XX/Y59.md,"Effets indésirables des vaccins et substances biologiques, autres et sans précision",6,true,true,false,3,pere_interdit,2193
+Y60,XX,XX/Y60.md,"Coupure, piqure, perforation ou hémorragie accidentelles au cours d'actes médicaux et chirurgicaux",10,true,true,false,3,pere_interdit,3173
+Y61,XX,XX/Y61.md,Corps étranger accidentellement laissé dans l'organisme au cours d'actes médicaux et chirurgicaux,10,true,true,false,3,pere_interdit,3180
+Y62,XX,XX/Y62.md,Asepsie insuffisante au cours d'actes médicaux et chirurgicaux,9,true,true,false,3,pere_interdit,2703
+Y63,XX,XX/Y63.md,Erreur de dosage au cours d'actes médicaux et chirurgicaux,9,true,true,false,3,pere_interdit,2971
+Y64,XX,XX/Y64.md,Substances médicales ou biologiques contaminées,4,true,true,false,3,pere_interdit,2553
+Y65,XX,XX/Y65.md,Autres accidents et complications au cours d'actes médicaux et chirurgicaux,7,true,true,false,3,pere_interdit,2557
+Y66,XX,XX/Y66.md,Non-administration de soins médicaux et chirurgicaux,0,true,true,false,2,cause_externe,2060
+Y69,XX,XX/Y69.md,"Accident et complication au cours d'un acte médical et chirurgical, sans précision",0,true,true,false,2,cause_externe,2009
+Y70,XX,XX/Y70.md,"Appareils d'anesthésiologie, associés à des accidents",5,true,true,false,3,pere_interdit,2779
+Y71,XX,XX/Y71.md,"Appareils cardiovasculaires, associés à des accidents",5,true,true,false,3,pere_interdit,2779
+Y72,XX,XX/Y72.md,"Appareils oto-rhino-laryngologiques, associés à des accidents",5,true,true,false,3,pere_interdit,2827
+Y73,XX,XX/Y73.md,"Appareils utilisés en gastroentérologie et en urologie, associés à des accidents",5,true,true,false,3,pere_interdit,2941
+Y74,XX,XX/Y74.md,"Appareillage hospitalier et d'usage personnel, associé à des accidents",5,true,true,false,3,pere_interdit,2881
+Y75,XX,XX/Y75.md,"Appareils utilisés en neurologie, associés à des accidents",5,true,true,false,3,pere_interdit,2809
+Y76,XX,XX/Y76.md,"Appareils utilisés en obstétrique et en gynécologie, associés à des accidents",5,true,true,false,3,pere_interdit,2923
+Y77,XX,XX/Y77.md,"Appareils utilisés en ophtalmologie, associés à des accidents",5,true,true,false,3,pere_interdit,2827
+Y78,XX,XX/Y78.md,"Appareils utilisés en radiologie, associés à des accidents",5,true,true,false,3,pere_interdit,2809
+Y79,XX,XX/Y79.md,"Appareils orthopédiques, associés à des accidents",5,true,true,false,3,pere_interdit,2755
+Y80,XX,XX/Y80.md,"Appareils de médecine physique, associés à des accidents",5,true,true,false,3,pere_interdit,2797
+Y81,XX,XX/Y81.md,"Appareils utilisés en chirurgie générale et esthétique, associés à des accidents",5,true,true,false,3,pere_interdit,2941
+Y82,XX,XX/Y82.md,"Appareils associés à des accidents, autres et sans précision",5,true,true,false,3,pere_interdit,2821
+Y83,XX,XX/Y83.md,"Opération et autre acte chirurgical à l'origine de réactions anormales du patient ou de complications ultérieures, sans mention d'accident au cours de l'intervention",9,true,true,false,3,pere_interdit,2714
+Y84,XX,XX/Y84.md,"Autres actes médicaux à l'origine de réactions anormales du patient ou de complications ultérieures, sans mention d'accident au cours de l'intervention",10,true,true,false,3,pere_interdit,2521
 Y85,XX,XX/Y85.md,Séquelles d'un accident de transport,2,false,false,false,3,pere_interdit,451
 Y86,XX,XX/Y86.md,Séquelles d'autres accidents,0,false,false,false,2,cause_externe,291
 Y87,XX,XX/Y87.md,"Séquelles d'une lésion auto-infligée, d'une agression ou d'un événement, d'intention non déterminée",3,false,false,false,3,pere_interdit,533
@@ -2009,9 +2009,9 @@ Z45,XXI,XXI/Z45.md,Ajustement et entretien d'une prothèse interne,6,true,true,t
 Z46,XXI,XXI/Z46.md,Mise en place et ajustement d'autres appareils,10,true,true,true,3,pere_interdit,2959
 Z47,XXI,XXI/Z47.md,Autres soins de contrôle orthopédiques,3,true,true,true,3,pere_interdit,1959
 Z48,XXI,XXI/Z48.md,Autres soins de contrôle chirurgicaux,3,true,true,true,3,pere_interdit,1638
-Z49,XXI,XXI/Z49.md,Surveillance d'une dialyse,3,true,true,true,3,pere_interdit,1342
+Z49,XXI,XXI/Z49.md,Surveillance d'une dialyse,3,true,true,true,3,pere_interdit,1387
 Z50,XXI,XXI/Z50.md,Soins impliquant une rééducation,10,true,true,true,3,pere_interdit,2212
-Z51,XXI,XXI/Z51.md,Autres soins médicaux,9,true,true,true,3,pere_interdit,1756
+Z51,XXI,XXI/Z51.md,Autres soins médicaux,9,true,true,true,3,pere_interdit,1826
 Z52,XXI,XXI/Z52.md,Donneurs d'organes et de tissus,10,true,true,true,3,pere_interdit,1438
 Z53,XXI,XXI/Z53.md,"Sujets ayant recours aux services de santé pour des actes médicaux spécifiques, non effectués",5,false,true,true,3,pere_interdit,1367
 Z54,XXI,XXI/Z54.md,Convalescence,8,true,true,true,3,pere_interdit,1366
@@ -2019,7 +2019,7 @@ Z55,XXI,XXI/Z55.md,Difficultés liées à l'éducation et l'alphabétisation,7,t
 Z56,XXI,XXI/Z56.md,Difficultés liées à l'emploi et au chômage,8,true,true,true,3,pere_interdit,1260
 Z57,XXI,XXI/Z57.md,Exposition professionnelle à des facteurs de risque,10,true,false,false,3,pere_interdit,1167
 Z58,XXI,XXI/Z58.md,Difficultés liées à l'environnement physique,10,true,true,true,3,pere_interdit,1545
-Z59,XXI,XXI/Z59.md,Difficultés liées au logement et aux conditions économiques,10,true,true,true,3,pere_interdit,2309
+Z59,XXI,XXI/Z59.md,Difficultés liées au logement et aux conditions économiques,10,true,true,true,3,pere_interdit,2379
 Z60,XXI,XXI/Z60.md,Difficultés liées à l'environnement social,8,true,true,true,3,pere_interdit,2029
 Z61,XXI,XXI/Z61.md,Difficultés liées à une enfance malheureuse,10,false,true,false,3,pere_interdit,1398
 Z62,XXI,XXI/Z62.md,Autres difficultés liées à l'éducation,9,true,true,true,3,pere_interdit,1280
@@ -2033,14 +2033,14 @@ Z73,XXI,XXI/Z73.md,Difficultés liées à l'orientation de son mode de vie,9,tru
 Z74,XXI,XXI/Z74.md,Difficultés liées à une dépendance envers la personne qui donne les soins,6,true,true,true,3,pere_interdit,1462
 Z75,XXI,XXI/Z75.md,Difficultés liées aux installations médicales et autres soins de santé,8,false,true,true,3,pere_interdit,1311
 Z76,XXI,XXI/Z76.md,Sujet ayant recours aux services de santé dans d'autres circonstances,8,true,true,true,3,pere_interdit,2887
-Z80,XXI,XXI/Z80.md,Antécédents familiaux de tumeur maligne,10,true,true,false,3,pere_interdit,2915
+Z80,XXI,XXI/Z80.md,Antécédents familiaux de tumeur maligne,10,true,true,false,3,pere_interdit,3005
 Z81,XXI,XXI/Z81.md,Antécédents familiaux de troubles mentaux et du comportement,6,true,true,false,3,pere_interdit,1565
 Z82,XXI,XXI/Z82.md,Antécédents familiaux de certaines incapacités et maladies chroniques conduisant à l'invalidité,9,true,true,false,3,pere_interdit,2209
-Z83,XXI,XXI/Z83.md,Antécédents familiaux d'autres maladies spécifiques,8,true,true,false,3,pere_interdit,2873
+Z83,XXI,XXI/Z83.md,Antécédents familiaux d'autres maladies spécifiques,8,true,true,false,3,pere_interdit,2918
 Z84,XXI,XXI/Z84.md,Antécédents familiaux d'autres affections,5,true,true,true,3,pere_interdit,1725
-Z85,XXI,XXI/Z85.md,Antécédents personnels de tumeur maligne,10,true,true,false,3,pere_interdit,3307
-Z86,XXI,XXI/Z86.md,Antécédents personnels de certaines autres maladies,8,true,true,false,3,pere_interdit,3178
-Z87,XXI,XXI/Z87.md,Antécédents personnels d'autres maladies,9,true,true,false,3,pere_interdit,3074
+Z85,XXI,XXI/Z85.md,Antécédents personnels de tumeur maligne,10,true,true,false,3,pere_interdit,3397
+Z86,XXI,XXI/Z86.md,Antécédents personnels de certaines autres maladies,8,true,true,false,3,pere_interdit,3338
+Z87,XXI,XXI/Z87.md,Antécédents personnels d'autres maladies,9,true,true,false,3,pere_interdit,3279
 Z88,XXI,XXI/Z88.md,Antécédents personnels d'allergie à des médicaments et des substances biologiques,10,false,true,false,3,pere_interdit,1573
 Z89,XXI,XXI/Z89.md,Absence acquise d'un membre,10,true,true,true,3,pere_interdit,2379
 Z90,XXI,XXI/Z90.md,"Absence acquise d'organes, non classée ailleurs",9,true,true,true,3,pere_interdit,2500
@@ -2052,7 +2052,7 @@ Z95,XXI,XXI/Z95.md,Présence d'implants et de greffes cardiaques et vasculaires,
 Z96,XXI,XXI/Z96.md,Présence d'autres implants fonctionnels,10,true,true,true,3,pere_interdit,2654
 Z97,XXI,XXI/Z97.md,Présence d'autres appareils,7,false,true,true,3,pere_interdit,1969
 Z98,XXI,XXI/Z98.md,Autres états postchirurgicaux,4,true,true,true,3,pere_interdit,1618
-Z99,XXI,XXI/Z99.md,"Dépendance envers des machines et appareils auxiliaires, non classée ailleurs",7,true,true,true,3,pere_interdit,2349
+Z99,XXI,XXI/Z99.md,"Dépendance envers des machines et appareils auxiliaires, non classée ailleurs",7,true,true,true,3,pere_interdit,2394
 B90-B94,I,I/B90-B94.md,Séquelles de maladies infectieuses et parasitaires,0,false,false,false,,inconnu_atih,952
 B95-B98,I,I/B95-B98.md,"Agents d'infections bactériennes, virales et autres",0,false,false,false,,inconnu_atih,511
 D00-D09,II,II/D00-D09.md,Tumeurs in situ,0,false,false,false,,inconnu_atih,933

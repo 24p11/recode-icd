@@ -3,16 +3,33 @@
   "hash": "b04f3c1",
   "kit": "atih-2025",
   "horodatage_commit": "2026-12-06T12:45:08+01:00",
-  "vert": true,
+  "vert": false,
   "invariants": {
     "zero_formulation_d_origine_inconnue": true,
     "zero_formulation_d_origine_non_admise": true,
     "zero_fiche_sans_rendu_inexpliquee": true,
-    "zero_ecart_non_arbitre": true,
+    "zero_ecart_non_arbitre": false,
     "arbre_propre": true
   },
-  "ecarts_non_arbitres": 0,
-  "ecarts": {},
+  "ecarts_non_arbitres": 7248,
+  "ecarts": {
+    "exclusions/en_trop": {
+      "total": 357,
+      "arbitres": 0
+    },
+    "exclusions/manquante": {
+      "total": 39,
+      "arbitres": 0
+    },
+    "perimetre/en_trop": {
+      "total": 3072,
+      "arbitres": 0
+    },
+    "perimetre/manquante": {
+      "total": 3780,
+      "arbitres": 0
+    }
+  },
   "bibliotheques": {
     "generation": {
       "fiches": 15282,
@@ -735,5 +752,7 @@
       }
     }
   },
-  "avertissements": []
+  "avertissements": [
+    "rapport RE-PRODUIT le 2026-12-06 par l'outil étendu (contrôles du Périmètre clinique et des fiches catégories ajoutés après coup) : le rapport initial de cette version, vert, ne couvrait que les exclusions des fiches feuilles"
+  ]
 }
