@@ -1297,8 +1297,11 @@ parseur propre (`lecture.py`) qui n'emprunte rien à `cards.py`.
   étage) ; une cause par fiche à synonymes vérifiés au CSV sans rendu
   (`controle_fiches_sans_rendu.csv`).
 - **Volet B — complétude** (`completude.py`) : consignes du guide
-  (deux sens), ligne de statut MCO, exclusions héritées (deux sens),
-  index véridique (`has_*`, `nb_chars`, fichier présent).
+  (deux sens), ligne de statut MCO, **toute provenance d'héritage
+  affichée** (deux sens : exclusions ET Périmètre clinique, fiches
+  feuilles ET fiches catégories — sur une catégorie, les nœuds
+  légitimes sont ses ancêtres, elle-même et ses nœuds internes), index
+  véridique (`has_*`, `nb_chars`, fichier présent).
 - **Tampon** : chaque fiche porte la version des intrants courants —
   une bibliothèque périmée est un écart, fiche par fiche (remplace le
   « rebuild si doute »).
@@ -1362,7 +1365,18 @@ horodatage de build (le double build reste identique à l'octet).
    peut compter plusieurs ancêtres (blocs imbriqués, catégorie puis
    sous-catégorie). Le premier contrôle (2026-12-06) a relevé 1 278
    fiches où les exclusions de `E83.5` étaient rendues sous l'amorce de
-   `E83` ; corrigé dans `cards._section_exclusions`.
+   `E83` ; le même défaut vivait dans le Périmètre clinique et les
+   fiches catégories. Un seul découpage, `cards._par_ancetre`, sert les
+   quatre rendus : tout nouveau bloc d'héritage passe par lui.
+7. **Une feuille n'est pas toujours `<catégorie>.<x>`.** Les extensions
+   PMSI collées (`T08+0`, `F03+0`, `M45+0`) sont des descendants de la
+   catégorie : `_category_leaf_codes` et `_category_direct_children`
+   reconnaissent les deux préfixes. Avant le 2026-12-06 les fiches
+   catégories T08, T10 et T12 étaient vides.
+8. **Un contrôle ajouté après coup re-produit le rapport de la version
+   précédente**, avec un avertissement en tête — sinon le delta compare
+   un contrôle à son absence et annonce une régression qui n'en est pas
+   une (rapport `…b04f3c1`, re-produit le 2026-12-06).
 
 ### Commandes
 
