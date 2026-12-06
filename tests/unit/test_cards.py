@@ -465,3 +465,19 @@ def test_exclusions_une_amorce_par_ancetre(ctx: ExplorationContext) -> None:
     sous_e835 = card[card.index(e835) :]
     assert "maladies de la glande parathyroïde" in sous_e83
     assert "chondrocalcinose" not in sous_e83 and "chondrocalcinose" in sous_e835
+
+
+def test_perimetre_une_amorce_par_ancetre(ctx: ExplorationContext) -> None:
+    """E11.00 hérite de E11 ET de E11.0 : deux amorces, chacune ses lignes.
+
+    Même défaut que les exclusions (chantier amorces, 2026-12-06) : le
+    coma de E11.0 était annoncé « hérité de la catégorie E11 ».
+    """
+    card = build_card("E11.00", ctx, random.Random(DEFAULT_SEED))
+    e11 = "Inclusions héritées de la catégorie E11 :"
+    e110 = "Inclusions héritées de la catégorie E11.0 :"
+    assert e11 in card and e110 in card and card.index(e11) < card.index(e110)
+    sous_e11 = card[card.index(e11) : card.index(e110)]
+    sous_e110 = card[card.index(e110) : card.index("## ", card.index(e110))]
+    assert "type II" in sous_e11 and "Coma" not in sous_e11
+    assert "Coma" in sous_e110 and "type II" not in sous_e110

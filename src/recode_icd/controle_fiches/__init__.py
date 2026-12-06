@@ -128,6 +128,7 @@ def execute(
 ) -> Resultat:
     """Fait tourner tous les contrôles ; n'écrit rien (cf. `ecrit`)."""
     sources = provenance.lignes_source(flat, outils)
+    codes_csv = frozenset(flat["code"].unique().to_list())
     bibs: list[Bibliotheque] = []
     lignes: list[dict[str, Any]] = []
     causes: list[dict[str, Any]] = []
@@ -145,10 +146,12 @@ def execute(
         ecarts += controle_tampon(bib, version)
         ecarts += completude.controle_index(bib)
         if bib.est_categories:
+            ecarts += completude.controle_heritage_categories(bib, merged, codes_csv)
             continue
         causes += provenance.causes_sans_rendu(bib, prov, sources, outils)
         ecarts += completude.controle_statut(bib, atih)
         ecarts += completude.controle_exclusions(bib, merged)
+        ecarts += completude.controle_perimetre(bib, merged)
         if rec_codes is not None and recs is not None:
             ecarts += completude.controle_consignes(bib, rec_codes, recs)
         else:

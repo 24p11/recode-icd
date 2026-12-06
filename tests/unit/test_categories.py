@@ -225,3 +225,41 @@ def test_build_categories_library_chapter_filter(ctx: ExplorationContext, tmp_pa
     chap_dir = tmp_path / "cat" / "XXII"
     assert chap_dir.is_dir()
     assert len(list(chap_dir.glob("*.md"))) == summary.n_written
+
+
+# ----------------------------------------------------------------------
+# Une amorce par ancêtre, extensions « + » (chantier amorces, 2026-12-06)
+# ----------------------------------------------------------------------
+
+
+def test_category_card_e83_une_amorce_par_ancetre(ctx: ExplorationContext) -> None:
+    """E83 agrège E83.5 : ses notes sont annoncées sous E83.5, pas sous E83."""
+    card = build_category_card("E83", ctx, random.Random(DEFAULT_SEED))
+    e83 = "Affections relevant d'autres codes (hérité de la catégorie E83) :"
+    e835 = "Affections relevant d'autres codes (hérité de la catégorie E83.5) :"
+    assert e83 in card and e835 in card and card.index(e83) < card.index(e835)
+    sous_e83 = card[card.index(e83) : card.index(e835)]
+    sous_e835 = card[card.index(e835) : card.index("Affections relevant d'autres codes :")]
+    assert "maladies de la glande parathyroïde" in sous_e83
+    assert "chondrocalcinose" not in sous_e83 and "chondrocalcinose" in sous_e835
+    perimetre = card[card.index("## Périmètre clinique") :]
+    amorce = "Inclusions héritées de la catégorie E83.5 :"
+    assert amorce in perimetre
+    sous = perimetre[perimetre.index(amorce) : perimetre.index("Au niveau des codes :")]
+    assert "Hypercalcémie hypocalciurique familiale" in sous
+
+
+def test_category_feuilles_a_extension_plus(ctx: ExplorationContext) -> None:
+    """T08 n'a que des feuilles « collées » (T08+0, T08+1) : la fiche les voit.
+
+    Avant le 2026-12-06 seul le préfixe `T08.` était reconnu : fiches
+    T08, T10 et T12 sans enfants ni exclusions héritées.
+    """
+    assert ctx.flat is not None and ctx.merged is not None
+    flat = ctx.flat.collect() if hasattr(ctx.flat, "collect") else ctx.flat
+    merged = ctx.merged.collect() if hasattr(ctx.merged, "collect") else ctx.merged
+    assert {"T08+0", "T08+1"} <= set(_category_leaf_codes("T08", flat))
+    assert [c for c, _ in _category_direct_children("T08", merged)] == ["T08+0", "T08+1"]
+    card = build_category_card("T08", ctx, random.Random(DEFAULT_SEED))
+    assert "- T08+0 — " in card
+    assert "Affections relevant d'autres codes (hérité du bloc T08-T14) :" in card

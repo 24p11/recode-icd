@@ -80,10 +80,21 @@ Affections relevant d'autres codes (hérité de la catégorie E83.5) :
 chondrocalcinose (M11.1-M11.2)"""
 
 
+_PERIMETRE_E835 = """\
+## Périmètre clinique du code
+
+Inclusions héritées de la catégorie E83 :
+- trouble du métabolisme des minéraux
+
+Inclusions héritées de la catégorie E83.5 :
+- Hypercalcémie hypocalciurique familiale"""
+
+
 def _fiche(
     code: str,
     *,
     statut: str | None = _STATUT,
+    perimetre: str = "",
     exclusions: str = "",
     consignes: str = "",
     formulations: tuple[str, ...] = (),
@@ -92,6 +103,8 @@ def _fiche(
     blocs = [f"# {code} — libellé"]
     if statut:
         blocs.append(statut)
+    if perimetre:
+        blocs.append(perimetre)
     if exclusions:
         blocs.append(exclusions)
     if consignes:
@@ -114,8 +127,8 @@ _SAINES: dict[str, tuple[str, str]] = {
             consignes="## Consignes de codage (guide méthodologique 2026)\n\n- [HTA-01] Coder I10.",
         ),
     ),
-    # volet B3 : exclusions de deux ancêtres de même niveau
-    "E83.50": ("IV", _fiche("E83.50", exclusions=_EXCLUSIONS_E835)),
+    # volet B3 : exclusions et inclusions de deux ancêtres de même niveau
+    "E83.50": ("IV", _fiche("E83.50", perimetre=_PERIMETRE_E835, exclusions=_EXCLUSIONS_E835)),
     # R1 : chapitre XXI, sources externes exclues — l'Index reste admis
     "Z00.0": ("XXI", _fiche("Z00.0", formulations=("bilan de santé",))),
     # R1 : chapitre XVIII, génération LLM interdite
@@ -214,6 +227,15 @@ def _donnees() -> dict[str, Any]:
                 "XVIII",
                 "XVIII/R50.9",
             ],
+            "type": ["chapter", "category", "category", "category", "chapter", "category"]
+            + ["chapter", "category"] * 2,
+            "inclusions": [
+                [],
+                ["trouble du métabolisme des minéraux"],
+                ["Hypercalcémie hypocalciurique familiale"],
+                *[[]] * 7,
+            ],
+            "inclusions_per_source": [[], ["OFS"], ["OWL_ANS"], *[[]] * 7],
             "exclusions": [
                 [],
                 ["carence en vitamine D (E55.-)", "carence vitaminique"],
@@ -293,7 +315,7 @@ def _avec(code: str, **modifs: Any) -> dict[str, tuple[str, str]]:
             "formulations": ("HTA", "poussée fébrile", "hypertension", "tension élevée"),
             "consignes": "## Consignes de codage (guide méthodologique 2026)\n\n- [HTA-01] Coder I10.",
         },
-        "E83.50": {"exclusions": _EXCLUSIONS_E835},
+        "E83.50": {"perimetre": _PERIMETRE_E835, "exclusions": _EXCLUSIONS_E835},
         "Z00.0": {"formulations": ("bilan de santé",)},
         "R50.9": {},
     }
@@ -657,3 +679,152 @@ def test_rapport_ecrit_deterministe_et_delta(tmp_path: Path, outils: cards.Polit
     controle_fiches.ecrit(second, reports)
     texte = (reports / "controle_fiches_2026-12-07.fedcba9.md").read_text(encoding="utf-8")
     assert "VERT" in texte and "Version précédente : **2026-12-06.abc1234**" in texte
+
+
+# ----------------------------------------------------------------------
+# Périmètre clinique et fiches catégories (chantier amorces, 2026-12-06)
+# ----------------------------------------------------------------------
+
+
+def test_inclusion_sous_le_mauvais_ancetre_detectee(
+    tmp_path: Path, outils: cards.PolitiqueFiches
+) -> None:
+    """Le même défaut d'amorce, côté Périmètre : E83.5 rendu sous E83."""
+    fusionne = (
+        "## Périmètre clinique du code\n\n"
+        "Inclusions héritées de la catégorie E83 :\n"
+        "- trouble du métabolisme des minéraux\n"
+        "- Hypercalcémie hypocalciurique familiale"
+    )
+    resultat = _controle(tmp_path, outils, _avec("E83.50", perimetre=fusionne))
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|generation|E83.50|en_trop|E83:- Hypercalcémie hypocalciurique familiale"
+    ]
+
+
+def test_inclusion_d_ancetre_manquante_detectee(
+    tmp_path: Path, outils: cards.PolitiqueFiches
+) -> None:
+    ampute = _PERIMETRE_E835.split("\n\nInclusions héritées de la catégorie E83.5")[0]
+    resultat = _controle(tmp_path, outils, _avec("E83.50", perimetre=ampute))
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|generation|E83.50|manquante|E83.5:Hypercalcémie hypocalciurique familiale"
+    ]
+
+
+def test_amorce_d_un_noeud_etranger_detectee(tmp_path: Path, outils: cards.PolitiqueFiches) -> None:
+    etranger = _PERIMETRE_E835.replace("catégorie E83.5 :", "catégorie I10 :")
+    resultat = _controle(tmp_path, outils, _avec("E83.50", perimetre=etranger))
+    assert "perimetre|generation|E83.50|en_trop|I10:amorce" in _identites(resultat, "perimetre")
+
+
+_ENTETES_CATEGORIES = [
+    "code",
+    "chapter",
+    "fichier",
+    "libelle",
+    "n_enfants",
+    "has_perimetre",
+    "has_exclusions",
+    "has_formulations",
+    "type_mco",
+    "statut_mco",
+    "nb_chars",
+    "format_version",
+    "version",
+]
+
+
+def _controle_categorie(
+    tmp_path: Path, outils: cards.PolitiqueFiches, perimetre: str, exclusions: str
+) -> controle_fiches.Resultat:
+    """Une bibliothèque de catégories à une fiche : E83, qui agrège E83.50."""
+    texte = (
+        '<fiche_category code="E83" version="abc1234" kit="atih-2025">\n\n# E83 — libellé\n\n'
+        + exclusions
+        + "\n\n"
+        + perimetre.replace("Périmètre clinique du code", "Périmètre clinique")
+        + "\n\n</fiche_category>\n"
+    )
+    dossier = tmp_path / "cat"
+    (dossier / "IV").mkdir(parents=True)
+    (dossier / "IV" / "E83.md").write_text(texte, encoding="utf-8")
+    ligne = {
+        "code": "E83",
+        "chapter": "IV",
+        "fichier": "IV/E83.md",
+        "libelle": "libellé",
+        "n_enfants": "1",
+        "has_perimetre": "true",
+        "has_exclusions": "true",
+        "has_formulations": "false",
+        "type_mco": "3",
+        "statut_mco": "pere_interdit",
+        "nb_chars": str(len(texte)),
+        "format_version": "1",
+        "version": VERSION.longue,
+    }
+    pl.DataFrame([ligne], schema=dict.fromkeys(_ENTETES_CATEGORIES, pl.String)).write_csv(
+        dossier / "index.csv"
+    )
+    donnees = _donnees()
+    # E83.50 est au CSV : c'est ce qui fait de E83.5 un nœud interne de E83.
+    donnees["flat"] = pl.concat(
+        [
+            donnees["flat"],
+            pl.DataFrame({"code": ["E83.50"], "source": ["ANS"], "texte": ["x"]}),
+        ]
+    )
+    return controle_fiches.execute(
+        version=VERSION,
+        racine=tmp_path,
+        outils=outils,
+        bibliotheques={"categories": "cat"},
+        arbitrages_path=tmp_path / "arbitrages.yaml",
+        **donnees,
+    )
+
+
+def test_fiche_categorie_saine_verte(tmp_path: Path, outils: cards.PolitiqueFiches) -> None:
+    """La catégorie et son nœud interne sont des provenances légitimes."""
+    resultat = _controle_categorie(tmp_path, outils, _PERIMETRE_E835, _EXCLUSIONS_E835)
+    assert resultat.ecarts == []
+
+
+def test_fiche_categorie_amorce_fusionnee_detectee(
+    tmp_path: Path, outils: cards.PolitiqueFiches
+) -> None:
+    """Le défaut d'amorce sur une fiche catégorie, dans les deux sections."""
+    perimetre = (
+        "## Périmètre clinique\n\nInclusions héritées de la catégorie E83 :\n"
+        "- trouble du métabolisme des minéraux\n- Hypercalcémie hypocalciurique familiale"
+    )
+    exclusions = (
+        "## À ne pas décrire\n\n"
+        "Affections relevant d'autres codes (hérité de la catégorie E83) :\n\n"
+        "carence en vitamine D (E55.-)\nchondrocalcinose (M11.1-M11.2)"
+    )
+    resultat = _controle_categorie(tmp_path, outils, perimetre, exclusions)
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|categories|E83|en_trop|E83:- Hypercalcémie hypocalciurique familiale"
+    ]
+    assert _identites(resultat, "exclusions") == [
+        "exclusions|categories|E83|en_trop|E83:chondrocalcinose (M11.1-M11.2)"
+    ]
+
+
+def test_fiche_categorie_note_de_noeud_interne_manquante_detectee(
+    tmp_path: Path, outils: cards.PolitiqueFiches
+) -> None:
+    """Sens 1 : ce que porte un nœud interne (E83.5) doit figurer sur la fiche."""
+    perimetre = _PERIMETRE_E835.split("\n\nInclusions héritées de la catégorie E83.5")[0]
+    exclusions = _EXCLUSIONS_E835.split(
+        "\n\nAffections relevant d'autres codes (hérité de la catégorie E83.5)"
+    )[0]
+    resultat = _controle_categorie(tmp_path, outils, perimetre, exclusions)
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|categories|E83|manquante|E83.5:Hypercalcémie hypocalciurique familiale"
+    ]
+    assert _identites(resultat, "exclusions") == [
+        "exclusions|categories|E83|manquante|E83.5:chondrocalcinose (M11.1-M11.2)"
+    ]

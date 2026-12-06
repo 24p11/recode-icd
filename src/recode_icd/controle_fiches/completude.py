@@ -15,7 +15,10 @@ ici depuis les données, sans appeler le code qui écrit les fiches :
 - exclusions : l'attendu vient des notes PROPRES à chaque ancêtre
   (`merged_codes`), en amont de la propagation et de l'export — pas des
   lignes déjà propagées du CSV de la feuille, sinon le contrôle
-  comparerait la propagation à elle-même.
+  comparerait la propagation à elle-même. Même doctrine pour les
+  inclusions héritées du Périmètre clinique et pour les fiches
+  catégories : TOUT ce qui affiche une provenance d'héritage est
+  contrôlé, sinon le contrôle est asymétrique (verdict RF 2026-12-06).
 
 Un contrôle qui appellerait le rendu partagerait ses défauts (leçon des
 défauts symétriques, 2026-08-31). Si le rendu change ses règles, ce
@@ -202,18 +205,20 @@ def _cles(ligne: str) -> set[str]:
     return cles
 
 
-def blocs_exclusions(corps: str) -> dict[str, list[str]]:
-    """`ancêtre affiché → lignes rendues` ; `""` = niveau du code ; frères ignorés."""
+def _blocs_herites(
+    corps: str, re_heritee: re.Pattern[str], amorces_code: tuple[str, ...]
+) -> dict[str, list[str]]:
+    """`ancêtre affiché → lignes rendues` ; `""` = niveau du code."""
     blocs: dict[str, list[str]] = {}
     courant: str | None = None
     for ligne in corps.splitlines():
         if not ligne.strip():
             continue
-        m = _RE_AMORCE_HERITEE.match(ligne)
+        m = re_heritee.match(ligne)
         if m:
             courant = m.group(1)
             blocs.setdefault(courant, [])
-        elif ligne == _AMORCE_CODE:
+        elif ligne in amorces_code:
             courant = ""
             blocs.setdefault(courant, [])
         elif _RE_AMORCE_FRERES.match(ligne):
@@ -223,24 +228,189 @@ def blocs_exclusions(corps: str) -> dict[str, list[str]]:
     return blocs
 
 
-def _exclusions_propres(
-    merged: pl.DataFrame,
+def blocs_exclusions(corps: str) -> dict[str, list[str]]:
+    """Blocs de « À ne pas décrire » ; frères synthétisés ignorés."""
+    return _blocs_herites(corps, _RE_AMORCE_HERITEE, (_AMORCE_CODE,))
+
+
+_RE_AMORCE_PERIMETRE = re.compile(
+    r"^Inclusions héritées (?:du chapitre|du bloc|de la catégorie) (.+) :$"
+)
+_AMORCES_PERIMETRE_CODE = ("Au niveau du code :", "Au niveau des codes :")
+
+
+def blocs_perimetre(corps: str) -> dict[str, list[str]]:
+    """Blocs du « Périmètre clinique » (fiches feuilles et catégories)."""
+    return _blocs_herites(corps, _RE_AMORCE_PERIMETRE, _AMORCES_PERIMETRE_CODE)
+
+
+def _notes_propres(
+    merged: pl.DataFrame, colonne: str
 ) -> tuple[dict[str, dict[str, list[str]]], dict[str, list[str]]]:
-    """`code → {source → lignes}` et `code → ancêtres` depuis `merged_codes`."""
+    """`code → {source → lignes}` et `code → ancêtres` depuis `merged_codes`.
+
+    `colonne` : `exclusions` ou `inclusions` — les notes PROPRES du nœud,
+    en amont de la propagation.
+    """
     propres: dict[str, dict[str, list[str]]] = {}
     ancetres: dict[str, list[str]] = {}
-    for code, path, exclusions, par_source in merged.select(
-        "code", "path", "exclusions", "exclusions_per_source"
+    for code, path, textes, par_source in merged.select(
+        "code", "path", colonne, f"{colonne}_per_source"
     ).iter_rows():
         ancetres[code] = [a for a in str(path).split("/") if a != code]
         lignes: dict[str, list[str]] = {}
-        for texte, source in zip(exclusions or [], par_source or [], strict=False):
+        for texte, source in zip(textes or [], par_source or [], strict=False):
             for ligne in str(texte).splitlines():
                 if ligne.strip():
                     lignes.setdefault(str(source), []).append(ligne)
         if lignes:
             propres[code] = lignes
     return propres, ancetres
+
+
+def _toutes(par_source: dict[str, list[str]]) -> list[str]:
+    return [ligne for lignes in par_source.values() for ligne in lignes]
+
+
+def _compare_blocs(
+    controle: str,
+    bib: Bibliotheque,
+    code: str,
+    rendus: dict[str, list[str]],
+    attendues_par_noeud: dict[str, list[str]],
+    admises_par_noeud: dict[str, list[str]] | None = None,
+) -> list[Ecart]:
+    """Deux sens, par nœud affiché.
+
+    Sens 1 — chaque ligne ATTENDUE d'un nœud est rendue quelque part
+    dans la section. Sens 2 — chaque ligne rendue SOUS l'amorce d'un
+    nœud appartient à ce nœud (`admises_par_noeud` si l'ensemble toléré
+    est plus large que l'attendu), et tout nœud affiché est de la
+    famille (`attendues_par_noeud` en liste tous les nœuds légitimes).
+    """
+    ecarts: list[Ecart] = []
+    admises_par_noeud = admises_par_noeud or attendues_par_noeud
+    toutes_rendues = {c for lignes in rendus.values() for ligne in lignes for c in _cles(ligne)}
+    for noeud, attendues in attendues_par_noeud.items():
+        for ligne in attendues:
+            if not (_cles(ligne) & toutes_rendues):
+                ecarts.append(
+                    _ecart(
+                        controle,
+                        bib,
+                        code,
+                        "manquante",
+                        f"{noeud}:{ligne[:80]}",
+                        "portée par ce nœud, absente de la fiche",
+                    )
+                )
+    for affiche, lignes in rendus.items():
+        if not affiche:
+            continue  # niveau du code : hors héritage
+        if affiche not in admises_par_noeud:
+            ecarts.append(
+                _ecart(
+                    controle,
+                    bib,
+                    code,
+                    "en_trop",
+                    f"{affiche}:amorce",
+                    "nœud affiché étranger à la hiérarchie de la fiche",
+                )
+            )
+            continue
+        cles_admises = {c for ligne in admises_par_noeud[affiche] for c in _cles(ligne)}
+        for ligne in lignes:
+            if not (_cles(ligne) & cles_admises):
+                ecarts.append(
+                    _ecart(
+                        controle,
+                        bib,
+                        code,
+                        "en_trop",
+                        f"{affiche}:{ligne[:80]}",
+                        "rendue sous ce nœud, absente de ses données",
+                    )
+                )
+    return ecarts
+
+
+def controle_perimetre(bib: Bibliotheque, merged: pl.DataFrame) -> list[Ecart]:
+    """Inclusions héritées du « Périmètre clinique » des fiches feuilles.
+
+    Toutes sources confondues (pas de règle « ANS primaire » pour les
+    inclusions) : chaque inclusion d'un ancêtre est rendue, chaque
+    inclusion rendue sous un ancêtre lui appartient.
+    """
+    propres, ancetres = _notes_propres(merged, "inclusions")
+    ecarts: list[Ecart] = []
+    for code, fiche in bib.fiches.items():
+        if code not in ancetres:
+            continue
+        corps = fiche.section(TITRES_FEUILLE["has_perimetre"])
+        rendus = blocs_perimetre(corps) if corps else {}
+        attendues = {a: _toutes(propres.get(a, {})) for a in ancetres[code]}
+        ecarts += _compare_blocs("perimetre", bib, code, rendus, attendues)
+    return ecarts
+
+
+def controle_heritage_categories(
+    bib: Bibliotheque, merged: pl.DataFrame, codes_csv: frozenset[str]
+) -> list[Ecart]:
+    """Provenances d'héritage des fiches CATÉGORIES — exclusions et périmètre.
+
+    Une fiche catégorie agrège ses feuilles : les nœuds légitimes sous
+    une amorce d'héritage sont les ancêtres de la catégorie, la
+    catégorie elle-même et ses descendants qui ont eux-mêmes des
+    descendants au CSV (`codes_csv` ne sert qu'à cette appartenance —
+    jamais ses lignes propagées). Le niveau « codes » agrégé n'affiche
+    pas de provenance d'héritage : hors de ce contrôle.
+
+    Exclusions : règle du rendu réécrite — ANS primaire PAR NIVEAU, repli
+    OFS si le niveau n'a aucune ligne ANS ; le sens 2 admet les deux
+    sources du nœud.
+    """
+    excl, ancetres = _notes_propres(merged, "exclusions")
+    incl, _ = _notes_propres(merged, "inclusions")
+    types = dict(merged.select("code", "type").iter_rows())
+    descendants: dict[str, set[str]] = {}
+    for code in codes_csv:
+        for a in ancetres.get(code, []):
+            descendants.setdefault(a, set()).add(code)
+    ecarts: list[Ecart] = []
+    for code, fiche in bib.fiches.items():
+        if code not in ancetres or types.get(code) != "category":
+            continue  # fiches de bloc / chapitre : notes seules
+        feuilles = descendants.get(code, set()) | ({code} & codes_csv)
+        internes = {
+            a
+            for f in feuilles
+            for a in ancetres.get(f, [])
+            if a == code or code in ancetres.get(a, [])
+        }
+        noeuds = [*ancetres[code], *sorted(internes)]
+        if not feuilles:
+            noeuds = []
+
+        def _niveau(noeud: str) -> str:
+            return str(types.get(noeud))
+
+        # -- périmètre : toutes sources
+        corps = fiche.section(TITRES_CATEGORIE["has_perimetre"])
+        rendus = blocs_perimetre(corps) if corps else {}
+        attendues = {n: _toutes(incl.get(n, {})) for n in noeuds}
+        ecarts += _compare_blocs("perimetre", bib, code, rendus, attendues)
+
+        # -- exclusions : ANS primaire par niveau
+        corps = fiche.section(TITRES_CATEGORIE["has_exclusions"])
+        rendus = blocs_exclusions(corps) if corps else {}
+        niveaux_ans = {_niveau(n) for n in noeuds if _ANS in excl.get(n, {})}
+        attendues = {
+            n: excl.get(n, {}).get(_ANS if _niveau(n) in niveaux_ans else _OFS, []) for n in noeuds
+        }
+        admises = {n: _toutes(excl.get(n, {})) for n in noeuds}
+        ecarts += _compare_blocs("exclusions", bib, code, rendus, attendues, admises)
+    return ecarts
 
 
 def controle_exclusions(bib: Bibliotheque, merged: pl.DataFrame) -> list[Ecart]:
@@ -250,7 +420,7 @@ def controle_exclusions(bib: Bibliotheque, merged: pl.DataFrame) -> list[Ecart]:
     exclusion ANS existe sur le code ou l'un de ses ancêtres, seules les
     lignes ANS se rendent ; sinon les lignes OFS.
     """
-    propres, ancetres = _exclusions_propres(merged)
+    propres, ancetres = _notes_propres(merged, "exclusions")
     ecarts: list[Ecart] = []
     for code, fiche in bib.fiches.items():
         if code not in ancetres:
@@ -364,6 +534,8 @@ __all__ = (
     "blocs_exclusions",
     "controle_consignes",
     "controle_exclusions",
+    "controle_heritage_categories",
     "controle_index",
+    "controle_perimetre",
     "controle_statut",
 )

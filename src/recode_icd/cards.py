@@ -388,19 +388,62 @@ def _dedup_tolerant_preserve_order(texts: list[str]) -> list[str]:
     return out
 
 
-def _perimeter_heritage_block(sub: pl.DataFrame, level: str) -> str | None:
-    """Bloc d'inclusions héritées d'un niveau (chapter/block/category)."""
+_PROFONDEURS: dict[int, dict[str, int]] = {}
+
+
+def _profondeur_des_noeuds(ctx: ExplorationContext) -> dict[str, int]:
+    """`nœud → profondeur` dans le nested set (chapitre = 1), mémoïsé."""
+    merged = _eager(ctx.merged)
+    cache = _PROFONDEURS.get(id(merged))
+    if cache is None:
+        cache = {
+            code: len(str(path).split("/"))
+            for code, path in merged.select("code", "path").iter_rows()
+        }
+        _PROFONDEURS.clear()
+        _PROFONDEURS[id(merged)] = cache
+    return cache
+
+
+def _par_ancetre(
+    rows: pl.DataFrame, ctx: ExplorationContext
+) -> list[tuple[str | None, pl.DataFrame]]:
+    """Découpe les lignes d'UN niveau par ancêtre, du plus large au plus proche.
+
+    Un même niveau peut compter plusieurs ancêtres (blocs imbriqués,
+    catégorie puis sous-catégorie ; sur une fiche catégorie, la
+    catégorie et ses sous-catégories). Les fondre sous l'amorce du
+    premier attribue à l'un les notes de l'autre — défaut relevé par
+    `controle-fiches` le 2026-12-06, d'abord sur les exclusions des
+    feuilles, puis sur le Périmètre clinique et les fiches catégories.
+    Toute section qui AFFICHE une provenance d'héritage passe par ici.
+    """
+    profondeur = _profondeur_des_noeuds(ctx)
+    parents = rows["inherited_from_code"].unique(maintain_order=True).to_list()
+    parents.sort(key=lambda p: (profondeur.get(p, 99), p or ""))
+    return [(p, rows.filter(pl.col("inherited_from_code").eq_missing(p))) for p in parents]
+
+
+def _perimeter_heritage_block(sub: pl.DataFrame, level: str, ctx: ExplorationContext) -> str | None:
+    """Blocs d'inclusions héritées d'un niveau — un par ancêtre.
+
+    ⚠ COMMENTAIRE CROISÉ — attendu recalculé indépendamment par
+    `controle_fiches.completude.controle_perimetre`.
+    """
     rows = sub.filter((pl.col("type") == "inclusion") & (pl.col("source_level") == level))
-    if rows.is_empty():
-        return None
-    parents = rows["inherited_from_code"].drop_nulls().to_list()
-    parent = parents[0] if parents else "?"
-    # Certains textes (notamment ANS) finissent par un \n qui casse
-    # l'espacement déterministe ; on rstripe avant toute manipulation.
-    texts = _dedup_tolerant_preserve_order([t.rstrip() for t in rows["texte"].to_list() if t])
-    texts.sort(key=lambda t: normalize_for_match(t) or "")
-    amorce = _AMORCE_PERIMETRE_HERITAGE[level].format(parent=parent)
-    return amorce + "\n" + "\n".join(f"- {t}" for t in texts)
+    blocs: list[str] = []
+    for parent, du_parent in _par_ancetre(rows, ctx):
+        # Certains textes (notamment ANS) finissent par un \n qui casse
+        # l'espacement déterministe ; on rstripe avant toute manipulation.
+        texts = _dedup_tolerant_preserve_order(
+            [t.rstrip() for t in du_parent["texte"].to_list() if t]
+        )
+        if not texts:
+            continue
+        texts.sort(key=lambda t: normalize_for_match(t) or "")
+        amorce = _AMORCE_PERIMETRE_HERITAGE[level].format(parent=parent or "?")
+        blocs.append(amorce + "\n" + "\n".join(f"- {t}" for t in texts))
+    return "\n\n".join(blocs) if blocs else None
 
 
 def _perimeter_code_level_block(sub: pl.DataFrame) -> str | None:
@@ -443,7 +486,7 @@ def _section_perimeter(code: str, ctx: ExplorationContext) -> str | None:
 
     parts: list[str] = []
     for level in ("chapter", "block", "category"):
-        block = _perimeter_heritage_block(sub, level)
+        block = _perimeter_heritage_block(sub, level, ctx)
         if block:
             parts.append(block)
     code_block = _perimeter_code_level_block(sub)
@@ -502,15 +545,6 @@ def _block_for_level(group: pl.DataFrame, level: str) -> str | None:
     return f"{amorce}\n\n" + "\n".join(texts)
 
 
-def _ordre_ancetres(code: str, ctx: ExplorationContext) -> dict[str, int]:
-    """`ancêtre → rang` dans le chemin du code (chapitre = 0)."""
-    merged = _eager(ctx.merged)
-    ligne = merged.filter(pl.col("code") == code)
-    if ligne.is_empty():
-        return {}
-    return {a: rang for rang, a in enumerate(str(ligne["path"][0]).split("/"))}
-
-
 def _sibling_label(text: str) -> str:
     """Retire `(Jxx.x)` final du libellé d'un frère synthétisé."""
     return _SIBLING_CODE_RE.sub("", text)
@@ -566,14 +600,10 @@ def _section_exclusions(code: str, ctx: ExplorationContext) -> str | None:
     # puis sous-catégorie) : les regrouper sous l'amorce du premier
     # attribuait à E83 les exclusions de E83.5 — défaut relevé par
     # `controle-fiches` le 2026-12-06 (1 278 fiches de génération).
-    ordre = _ordre_ancetres(code, ctx)
     parts: list[str] = []
     for level in _LEVEL_ORDER:
         group = primary.filter(pl.col("source_level") == level)
-        parents = group["inherited_from_code"].unique(maintain_order=True).to_list()
-        parents.sort(key=lambda p: (ordre.get(p, len(ordre)), p or ""))
-        for parent in parents:
-            du_parent = group.filter(pl.col("inherited_from_code").eq_missing(parent))
+        for _parent, du_parent in _par_ancetre(group, ctx):
             block = _block_for_level(du_parent, level)
             if block:
                 parts.append(block)
@@ -1541,7 +1571,11 @@ def _category_direct_children(category_code: str, merged: pl.DataFrame) -> list[
     expected_len = len(category_code) + 2
     enfants = (
         merged.filter(
-            pl.col("code").str.starts_with(f"{category_code}.")
+            (
+                pl.col("code").str.starts_with(f"{category_code}.")
+                # extension PMSI collée : `T08+0`, `F03+1`, `M45+0`…
+                | pl.col("code").str.starts_with(f"{category_code}+")
+            )
             & (pl.col("code").str.len_chars() == expected_len)
         )
         .select("code", "label")
@@ -1557,8 +1591,14 @@ def _category_leaf_codes(category_code: str, csv: pl.DataFrame) -> list[str]:
     Ordre croissant alpha (déterminisme : la dédup tolérante garde le
     premier rencontré, donc le code le plus court / le plus petit).
     """
+    # Deux formes de descendant : pointée (`A18.1`) et à extension PMSI
+    # collée (`T08+0`). La seconde était oubliée : les fiches catégories
+    # T08, T10 et T12 sortaient vides (relevé par `controle-fiches`,
+    # 2026-12-06).
     sub = csv.filter(
-        (pl.col("code") == category_code) | pl.col("code").str.starts_with(f"{category_code}.")
+        (pl.col("code") == category_code)
+        | pl.col("code").str.starts_with(f"{category_code}.")
+        | pl.col("code").str.starts_with(f"{category_code}+")
     )
     return sorted(sub["code"].unique().to_list())
 
@@ -1591,20 +1631,24 @@ def _category_section_children(category_code: str, ctx: ExplorationContext) -> s
 
 
 def _agg_heritage_block(
-    sub: pl.DataFrame, level: str, amorce_template: dict[str, str]
+    sub: pl.DataFrame, level: str, amorce_template: dict[str, str], ctx: ExplorationContext
 ) -> str | None:
-    """Bloc d'inclusions/exclusions héritées agrégées (dédup tolérante,
-    sans mention de source). Format identique à `_perimeter_heritage_block`
-    mais sans filtre par type (passé via sub déjà filtré)."""
+    """Blocs d'inclusions héritées agrégées — un par ancêtre (dédup
+    tolérante, sans mention de source). Format identique à
+    `_perimeter_heritage_block` mais sans filtre par type (passé via sub
+    déjà filtré)."""
     rows = sub.filter(pl.col("source_level") == level)
-    if rows.is_empty():
-        return None
-    parents = rows["inherited_from_code"].drop_nulls().to_list()
-    parent = parents[0] if parents else "?"
-    texts = _dedup_tolerant_preserve_order([t.rstrip() for t in rows["texte"].to_list() if t])
-    texts.sort(key=lambda t: normalize_for_match(t) or "")
-    amorce = amorce_template[level].format(parent=parent)
-    return amorce + "\n" + "\n".join(f"- {t}" for t in texts)
+    blocs: list[str] = []
+    for parent, du_parent in _par_ancetre(rows, ctx):
+        texts = _dedup_tolerant_preserve_order(
+            [t.rstrip() for t in du_parent["texte"].to_list() if t]
+        )
+        if not texts:
+            continue
+        texts.sort(key=lambda t: normalize_for_match(t) or "")
+        amorce = amorce_template[level].format(parent=parent or "?")
+        blocs.append(amorce + "\n" + "\n".join(f"- {t}" for t in texts))
+    return "\n\n".join(blocs) if blocs else None
 
 
 def _category_section_perimeter(category_code: str, ctx: ExplorationContext) -> str | None:
@@ -1629,7 +1673,7 @@ def _category_section_perimeter(category_code: str, ctx: ExplorationContext) -> 
     incl = sub.filter(pl.col("type") == "inclusion")
     parts: list[str] = []
     for level in ("chapter", "block", "category"):
-        block = _agg_heritage_block(incl, level, _AMORCE_PERIMETRE_HERITAGE)
+        block = _agg_heritage_block(incl, level, _AMORCE_PERIMETRE_HERITAGE, ctx)
         if block:
             parts.append(block)
 
@@ -1717,24 +1761,29 @@ def _category_section_exclusions(category_code: str, ctx: ExplorationContext) ->
             )
         if primary_at_level.is_empty():
             continue
-        parents = primary_at_level["inherited_from_code"].drop_nulls().to_list()
-        parent = parents[0] if parents else None
-        texts = _dedup_tolerant_preserve_order(
-            [(t or "").rstrip() for t in primary_at_level["texte"].to_list() if t]
+        # Niveau code : un seul bloc agrégé. Niveaux hérités : un bloc
+        # PAR ANCÊTRE (cf. `_par_ancetre`).
+        groupes = (
+            [(None, primary_at_level)] if level == "code" else _par_ancetre(primary_at_level, ctx)
         )
-        texts = [t for t in texts if t]
-        if not texts:
-            continue
-        amorce = _amorce_for(level, parent)
-        if level == "code":
-            # Niveau code : texte agrégé sans tri spécifique (les exclusions
-            # niveau code sont souvent des textes courts ; tri alpha).
-            texts.sort(key=lambda t: normalize_for_match(t) or "")
-            parts.append(f"{amorce}\n\n" + "\n".join(f"- {t}" for t in texts))
-        else:
-            # Niveaux hérités : bloc multi-ligne ANS rendu tel quel,
-            # joint par \n.
-            parts.append(f"{amorce}\n\n" + "\n".join(texts))
+        for parent, du_parent in groupes:
+            texts = _dedup_tolerant_preserve_order(
+                [(t or "").rstrip() for t in du_parent["texte"].to_list() if t]
+            )
+            texts = [t for t in texts if t]
+            if not texts:
+                continue
+            amorce = _amorce_for(level, parent)
+            if level == "code":
+                # Niveau code : texte agrégé sans tri spécifique (les
+                # exclusions niveau code sont souvent des textes courts ;
+                # tri alpha).
+                texts.sort(key=lambda t: normalize_for_match(t) or "")
+                parts.append(f"{amorce}\n\n" + "\n".join(f"- {t}" for t in texts))
+            else:
+                # Niveaux hérités : bloc multi-ligne ANS rendu tel quel,
+                # joint par \n.
+                parts.append(f"{amorce}\n\n" + "\n".join(texts))
 
     if not parts:
         return None
