@@ -105,3 +105,69 @@ propres. `cards tout` : 11 min 10 s.
 - Index des trois bibliothèques (colonne `version`, `nb_chars`,
   `has_*` des fiches T08/T10/T12), rapports `…b04f3c1` (re-produit) et
   `…c7e1ef8`.
+
+---
+
+## Suite — inclusions ANS de niveau code (verdict RF, même jour)
+
+Verdicts RF : corriger le rendu (pas d'arbitrage de classe), puis, sur
+mesure d'effet, **absorption ligne à ligne** plutôt que restitution
+stricte. Commits : `0715ee4` (règle, contrôle, tests, script de mesure),
+puis build et doc.
+
+Version courante : **`2026-12-06.0715ee4`** — rapport **VERT**.
+
+### Mesure d'effet (avant correctif)
+
+La règle telle que d'abord formulée (« rendre les inclusions ANS de
+niveau code quand OFS n'apporte rien ») aurait touché 3 673 fiches,
+dont 3 148 au chapitre XIII où ces inclusions sont les localisations
+anatomiques (déjà rendues en section Localisations, ou en synonymes
+ANS), et 58 fiches ailleurs où le bloc redit exactement les synonymes
+déjà rendus (`D68.6`). La dédup tolérante, qui compare des textes
+entiers, n'absorbe pas un bloc contre ses atomes. Soumis à RF.
+
+### La règle retenue
+
+Une inclusion ANS de niveau code se rend en repli quand OFS n'apporte
+rien, par bloc entier — écarté si toutes ses lignes sont déjà rendues
+sur la fiche (synonymes, héritage, Localisations), rendu entier sinon,
+jamais amputé.
+
+Confirmation **constatée** avant rebuild (Périmètre re-rendu en mémoire
+pour les 16 994 fiches, comparé au disque) : **440 fiches** changent
+(438 en `generation`), 363 en F10–F19, 77 ailleurs sur 18 chapitres,
+**zéro au chapitre XIII**, aucune section raccourcie, les 350 fiches en
+écart couvertes.
+
+### Contrôle
+
+`controle_perimetre_niveau_code` réécrit la règle indépendamment
+(commentaires croisés avec `cards._perimeter_code_level_block`).
+Comparaison en multiensemble de lignes : un bloc amputé perd des
+lignes, un bloc rendu à tort les double. Sur les fiches `c7e1ef8` il
+relève exactement les 440 fiches du correctif ; le rapport `…c7e1ef8`
+a été re-produit avec lui (avertissement en tête).
+
+### Delta c7e1ef8 → 0715ee4
+
+| Contrôle | c7e1ef8 | 0715ee4 |
+|---|---|---|
+| Périmètre — inclusion d'ancêtre manquante | 3 780 | **0** |
+| Périmètre — ligne d'inclusion ANS de niveau code manquante | 4 328 | **0** |
+| Total non arbitré | 8 108 | **0** |
+
+Volet A inchangé (43 968 formulations, 0 d'origine inconnue). Registre
+d'arbitrages toujours vide. Tests : **1 022 verts**. `cards tout` :
+11 min 41 s.
+
+### Hors chantier
+
+Backlog `inclusions_ans_muettes_quand_ofs_prime.md` : 1 503 fiches où
+OFS prime et une inclusion ANS sans équivalent exact reste muette —
+majorant non qualifié, et angle mort du contrôle.
+
+### Incident de session
+
+Un `ruff format scripts/explore/` trop large a reformaté onze anciens
+scripts d'exploration ; restaurés par `git restore` avant tout commit.

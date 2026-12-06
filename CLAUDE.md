@@ -1300,8 +1300,9 @@ parseur propre (`lecture.py`) qui n'emprunte rien à `cards.py`.
   (deux sens), ligne de statut MCO, **toute provenance d'héritage
   affichée** (deux sens : exclusions ET Périmètre clinique, fiches
   feuilles ET fiches catégories — sur une catégorie, les nœuds
-  légitimes sont ses ancêtres, elle-même et ses nœuds internes), index
-  véridique (`has_*`, `nb_chars`, fichier présent).
+  légitimes sont ses ancêtres, elle-même et ses nœuds internes), le
+  **repli ANS du niveau code** (règle d'absorption réécrite, cf.
+  pitfall 9), index véridique (`has_*`, `nb_chars`, fichier présent).
 - **Tampon** : chaque fiche porte la version des intrants courants —
   une bibliothèque périmée est un écart, fiche par fiche (remplace le
   « rebuild si doute »).
@@ -1376,7 +1377,27 @@ horodatage de build (le double build reste identique à l'octet).
 8. **Un contrôle ajouté après coup re-produit le rapport de la version
    précédente**, avec un avertissement en tête — sinon le delta compare
    un contrôle à son absence et annonce une régression qui n'en est pas
-   une (rapport `…b04f3c1`, re-produit le 2026-12-06).
+   une (rapports `…b04f3c1` et `…c7e1ef8`, re-produits le 2026-12-06).
+9. **Périmètre clinique, niveau du code : une inclusion ANS se rend en
+   repli, par bloc entier** (verdict RF, 2026-12-06). Une inclusion ANS
+   de niveau code se rend en repli quand OFS n'apporte rien, par bloc
+   entier — écarté si toutes ses lignes sont déjà rendues sur la fiche
+   (synonymes, héritage, Localisations), rendu entier sinon, jamais
+   amputé. Les deux côtés : sur `D68.6` les trois synonymes ANS sont
+   les trois lignes du bloc d'inclusion, qui est **écarté** ; au
+   chapitre XIII ces inclusions sont les localisations (« péroné »,
+   « tibia »), déjà rendues en section Localisations ou en synonymes —
+   **zéro fiche du chapitre XIII** ne change ; sur `F10.00` le bloc de
+   `F10.0` (« Intoxication pathologique », « Ivresse »…) n'existe
+   qu'à ce niveau après la dédup de l'export, il est **rendu entier**
+   (350 fiches F10–F19 l'avaient perdu ; 440 fiches enrichies au
+   total). La dédup tolérante ne suffit pas : elle compare des textes
+   entiers, jamais un bloc à ses atomes. Règle dans
+   `cards._perimeter_code_level_block`, réécrite indépendamment dans
+   `completude.controle_perimetre_niveau_code` (commentaires croisés).
+   Angle mort connu : quand OFS prime, une inclusion ANS sans
+   équivalent exact reste muette et le contrôle ne le dit pas —
+   backlog `inclusions_ans_muettes_quand_ofs_prime.md`.
 
 ### Commandes
 
