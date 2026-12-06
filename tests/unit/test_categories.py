@@ -95,7 +95,8 @@ def test_build_category_card_smoke_a18(ctx: ExplorationContext) -> None:
     """A18 produit un markdown bien formé avec sections attendues."""
     rng = random.Random(DEFAULT_SEED)
     card = build_category_card("A18", ctx, rng)
-    assert card.startswith('<fiche_category code="A18">')
+    # L'enveloppe peut gagner des attributs : lecture par attribut.
+    assert card.startswith("<fiche_category ") and 'code="A18"' in card.partition("\n")[0]
     assert card.endswith("</fiche_category>\n")
     assert "# A18 — Tuberculose" in card
     assert "## Codes enfants directs" in card
@@ -198,6 +199,7 @@ def test_build_categories_library_with_limit(ctx: ExplorationContext, tmp_path) 
         "chapter",
         "fichier",
         "format_version",
+        "version",
         "libelle",
         "n_enfants",
         "has_perimetre",

@@ -41,6 +41,7 @@ from recode_icd.registre_formulations import (
     load_registre,
 )
 from recode_icd.utils.loaders_dev import ExplorationContext, load_exploration_context
+from recode_icd.version import Version, kit_atih, version_du_depot
 
 log = logging.getLogger(__name__)
 
@@ -98,6 +99,7 @@ def _ecrit_index(
     index_rows: list[dict[str, object]],
     ordered_cols: list[str],
     schema_overrides: dict[str, Any],
+    version: Version | None = None,
 ) -> Path:
     """Écrit l'index canonique `index.csv` et la copie dépréciée `_index.csv`.
 
@@ -111,6 +113,11 @@ def _ecrit_index(
     canonique = df.rename({"filepath": "fichier"}).with_columns(
         pl.lit(FORMAT_VERSION).alias("format_version")
     )
+    if version is not None:
+        # Colonne INFORMATIVE (hors noyau garanti, `format_version`
+        # inchangée) : la forme longue du tampon, lue par des humains.
+        # Placée en dernier — aucune colonne existante ne bouge.
+        canonique = canonique.with_columns(pl.lit(version.longue).alias("version"))
     chemin = output_dir / "index.csv"
     canonique.write_csv(chemin)
     return chemin
@@ -495,6 +502,15 @@ def _block_for_level(group: pl.DataFrame, level: str) -> str | None:
     return f"{amorce}\n\n" + "\n".join(texts)
 
 
+def _ordre_ancetres(code: str, ctx: ExplorationContext) -> dict[str, int]:
+    """`ancêtre → rang` dans le chemin du code (chapitre = 0)."""
+    merged = _eager(ctx.merged)
+    ligne = merged.filter(pl.col("code") == code)
+    if ligne.is_empty():
+        return {}
+    return {a: rang for rang, a in enumerate(str(ligne["path"][0]).split("/"))}
+
+
 def _sibling_label(text: str) -> str:
     """Retire `(Jxx.x)` final du libellé d'un frère synthétisé."""
     return _SIBLING_CODE_RE.sub("", text)
@@ -541,12 +557,26 @@ def _section_exclusions(code: str, ctx: ExplorationContext) -> str | None:
     if primary.is_empty() and siblings.is_empty():
         return None
 
+    # ⚠ COMMENTAIRE CROISÉ — la règle « ANS primaire, repli OFS » et les
+    # amorces sont réécrites dans `controle_fiches.completude`
+    # (`controle_exclusions`), qui recalcule l'attendu depuis les notes
+    # propres de chaque ancêtre : changer l'une doit faire casser l'autre.
+    # Une amorce PAR ANCÊTRE, du plus large au plus proche. Un même
+    # niveau peut compter plusieurs ancêtres (blocs imbriqués, catégorie
+    # puis sous-catégorie) : les regrouper sous l'amorce du premier
+    # attribuait à E83 les exclusions de E83.5 — défaut relevé par
+    # `controle-fiches` le 2026-12-06 (1 278 fiches de génération).
+    ordre = _ordre_ancetres(code, ctx)
     parts: list[str] = []
     for level in _LEVEL_ORDER:
         group = primary.filter(pl.col("source_level") == level)
-        block = _block_for_level(group, level)
-        if block:
-            parts.append(block)
+        parents = group["inherited_from_code"].unique(maintain_order=True).to_list()
+        parents.sort(key=lambda p: (ordre.get(p, len(ordre)), p or ""))
+        for parent in parents:
+            du_parent = group.filter(pl.col("inherited_from_code").eq_missing(parent))
+            block = _block_for_level(du_parent, level)
+            if block:
+                parts.append(block)
 
     if not siblings.is_empty():
         parent_category = code.split(".")[0]
@@ -941,6 +971,9 @@ def statut_mco_de(code: str, ctx: ExplorationContext) -> tuple[int | None, str] 
     d'information, c'est un code non codable en MCO. Sans kit du tout,
     None : la fiche ne porte pas de ligne de statut plutôt qu'une fausse.
     """
+    # ⚠ COMMENTAIRE CROISÉ — dérivation réécrite indépendamment dans
+    # `controle_fiches.completude._statut_attendu` (vocabulaire compris),
+    # à dessein : la changer ici doit faire casser le contrôle.
     from recode_icd.loaders.atih import STATUT_INCONNU
 
     if ctx.atih is not None:
@@ -1084,8 +1117,14 @@ def build_card(
     ctx: ExplorationContext,
     rng: random.Random,
     outils: PolitiqueFiches | None = None,
+    version: Version | None = None,
 ) -> str:
     """Construit la fiche markdown descriptive d'un code CIM-10.
+
+    `version` : tampon de la génération, posé en ATTRIBUTS de l'enveloppe
+    (`version="88e944a" kit="atih-2025"`) — le hash seul, jamais la date,
+    jamais en ligne de contenu (cf. `recode_icd.version`). None : fiche
+    sans tampon (tests unitaires ; `build_cards_library` tamponne toujours).
 
     Args:
         code : code CIM-10 (ex. "A18.1", "M01.08").
@@ -1129,7 +1168,8 @@ def build_card(
         _section_formulations(code, ctx, rng, outils or charge_politique(_eager(ctx.merged))),
     ]
     body = "\n\n".join(s for s in sections if s)
-    return f'<fiche_code code="{code}">\n\n{body}\n\n</fiche_code>\n'
+    tampon = version.attributs() if version is not None else ""
+    return f'<fiche_code code="{code}"{tampon}>\n\n{body}\n\n</fiche_code>\n'
 
 
 # ----------------------------------------------------------------------
@@ -1165,6 +1205,35 @@ class BuildSummary:
     #: Fiches hors index supprimées par le build (l'index fait foi —
     #: CONTRAT.md). 0 sur un build partiel, qui ne nettoie pas.
     n_residus_nettoyes: int = 0
+    #: Tampon de la génération (forme longue), cf. `recode_icd.version`.
+    version: str = ""
+
+
+def _version_de_build(
+    ctx: ExplorationContext, version: Version | None
+) -> tuple[Version, str | None]:
+    """Tampon du build et, si les intrants sont modifiés, l'avertissement.
+
+    Sans `version` explicite, dérivée du dépôt — échec bruyant hors git
+    (`VersionIntrouvableError`) plutôt qu'une bibliothèque sans tampon.
+    """
+    if version is None:
+        from recode_icd.loaders.atih import MILLESIME_DEFAUT
+
+        millesime = MILLESIME_DEFAUT
+        if ctx.atih is not None:
+            atih = _eager(ctx.atih)
+            if "millesime" in atih.columns and atih.height:
+                millesime = str(atih["millesime"][0])
+        version = version_du_depot(kit_atih(millesime))
+    if not version.sale:
+        return version, None
+    msg = (
+        f"Intrants du build modifiés et non committés — tampon {version.longue} : "
+        "bibliothèque NON livrable (committer, puis rebâtir)."
+    )
+    log.warning(msg)
+    return version, msg
 
 
 def _detect_sections(card: str) -> dict[str, bool]:
@@ -1235,8 +1304,13 @@ def build_cards_library(
     policy_path: Path | None = None,
     lexicons_dir: Path | None = None,
     profil: str = policy_module.PROFIL_DEFAUT,
+    version: Version | None = None,
 ) -> BuildSummary:
     """Génère la bibliothèque complète de fiches CIM-10.
+
+    `version` : tampon de la génération ; None → dérivé du dépôt
+    (`version_du_depot` : dernier commit des intrants, `+dirty` si
+    intrants modifiés). Hors dépôt git, passer une `Version` explicite.
 
     `profil` (D4) : `generation` (défaut) ne construit que les codes
     codables en MCO — statut du kit ATIH joint à `merged` ; `controle`
@@ -1299,6 +1373,9 @@ def build_cards_library(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     avertissements: list[str] = []
+    version, avertissement_version = _version_de_build(ctx, version)
+    if avertissement_version:
+        avertissements.append(avertissement_version)
     if ctx.recommendations is None or ctx.recommendation_codes is None:
         msg = (
             "Tables du guide MCO absentes (recommendations.parquet / "
@@ -1314,7 +1391,7 @@ def build_cards_library(
 
     for i, code in enumerate(codes, 1):
         try:
-            card = build_card(code, ctx, rng_pour_code(seed, code), outils)
+            card = build_card(code, ctx, rng_pour_code(seed, code), outils, version)
             chapter = code_to_chap[code]
             chap_dir = output_dir / chapter
             chap_dir.mkdir(parents=True, exist_ok=True)
@@ -1386,6 +1463,7 @@ def build_cards_library(
                 "source_existence": pl.String,
                 "classe_generation": pl.String,
             },
+            version,
         )
         _copie_contrat(output_dir)
         if limit is None and chapter_filter is None:
@@ -1416,6 +1494,7 @@ def build_cards_library(
         profil=profil,
         n_exclus_non_codables=n_exclus_non_codables,
         n_residus_nettoyes=n_residus,
+        version=version.longue,
     )
 
 
@@ -1718,6 +1797,7 @@ def build_category_card(
     ctx: ExplorationContext,
     rng: random.Random,
     outils: PolitiqueFiches | None = None,
+    version: Version | None = None,
 ) -> str:
     """Construit la fiche markdown agrégée d'une catégorie 3-car.
 
@@ -1752,7 +1832,8 @@ def build_category_card(
         ),
     ]
     body = "\n\n".join(s for s in sections if s)
-    return f'<fiche_category code="{category_code}">\n\n{body}\n\n</fiche_category>\n'
+    tampon = version.attributs() if version is not None else ""
+    return f'<fiche_category code="{category_code}"{tampon}>\n\n{body}\n\n</fiche_category>\n'
 
 
 # ----------------------------------------------------------------------
@@ -1805,7 +1886,9 @@ def _sections_notes_attachees(code: str, ctx: ExplorationContext) -> str | None:
     return "\n\n".join(blocs) if blocs else None
 
 
-def build_node_note_card(code: str, ctx: ExplorationContext) -> str | None:
+def build_node_note_card(
+    code: str, ctx: ExplorationContext, version: Version | None = None
+) -> str | None:
     """Fiche d'un BLOC ou d'un CHAPITRE porteur de notes rendues.
 
     Nouvelles fiches de la bibliothèque des catégories (chantier notes,
@@ -1827,7 +1910,8 @@ def build_node_note_card(code: str, ctx: ExplorationContext) -> str | None:
         sections_notes,
     ]
     body = "\n\n".join(s for s in sections if s)
-    return f'<fiche_node code="{code}">\n\n{body}\n\n</fiche_node>\n'
+    tampon = version.attributs() if version is not None else ""
+    return f'<fiche_node code="{code}"{tampon}>\n\n{body}\n\n</fiche_node>\n'
 
 
 def _detect_category_sections(card: str) -> dict[str, bool]:
@@ -1848,6 +1932,7 @@ def build_categories_library(
     progress: bool = True,
     policy_path: Path | None = None,
     lexicons_dir: Path | None = None,
+    version: Version | None = None,
 ) -> BuildSummary:
     """Génère la bibliothèque complète de fiches catégories 3-car.
 
@@ -1869,6 +1954,7 @@ def build_categories_library(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     outils = charge_politique(merged, policy_path, lexicons_dir)
+    version, avertissement_version = _version_de_build(ctx, version)
     index_rows: list[dict[str, object]] = []
     errors: list[tuple[str, str]] = []
     t0 = time.perf_counter()
@@ -1880,7 +1966,7 @@ def build_categories_library(
         chapter = row["chapter"]
         libelle = row["label"] or ""
         try:
-            card = build_category_card(code, ctx, rng_pour_code(seed, code), outils)
+            card = build_category_card(code, ctx, rng_pour_code(seed, code), outils, version)
             chap_dir = output_dir / chapter
             chap_dir.mkdir(parents=True, exist_ok=True)
             fname = f"{code}.md"
@@ -1945,7 +2031,7 @@ def build_categories_library(
             if chapter_filter is not None and chapter != chapter_filter:
                 continue
             try:
-                carte_noeud = build_node_note_card(code, ctx)
+                carte_noeud = build_node_note_card(code, ctx, version)
                 if carte_noeud is None:
                     continue
                 chap_dir = output_dir / chapter
@@ -1993,6 +2079,7 @@ def build_categories_library(
             index_rows,
             ordered_cols,
             {"type_mco": pl.Int64, "statut_mco": pl.String},
+            version,
         )
         _copie_contrat(output_dir)
         if limit is None and chapter_filter is None:
@@ -2007,5 +2094,7 @@ def build_categories_library(
         output_dir=output_dir,
         index_path=index_path,
         errors=tuple(errors),
+        avertissements=(avertissement_version,) if avertissement_version else (),
         n_residus_nettoyes=n_residus,
+        version=version.longue,
     )

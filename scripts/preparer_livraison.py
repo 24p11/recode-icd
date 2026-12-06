@@ -12,19 +12,33 @@ Contenu de l'archive :
 - `extensions_preambule.md` — généré du kit ;
 - `LIVRAISON.md` — une page générée : version, chiffres, contenu ;
 - `guide_usage_fiches.md` et `resolveur_mode_emploi.md` — copiés de
-  `docs/livraison/`.
+  `docs/livraison/` ;
+- `GENERATIONS.md` — le journal des générations, entrée de CETTE
+  livraison comprise ;
+- `controle_fiches_<version>.md` — le rapport qualité de la version.
 
-Nommage : `recode-icd_fiches_generation_<commit court>_<millésime kit>.tar.gz`
-dans `outputs/livraisons/` (non committé). Le script **exige un arbre
-git propre** : le nom de l'archive certifie un état exact du dépôt.
+Nommage : `recode-icd_fiches_generation_<hash de version>_<millésime kit>.tar.gz`
+dans `outputs/livraisons/` (non committé). Le hash est celui de la
+VERSION (dernier commit des intrants, `recode_icd.version`), le même que
+portent les fiches.
+
+Trois verrous (`recode_icd.livraison.verifie_livrable`) : arbre git
+propre, `--description` obligatoire (la seule ligne humaine du journal),
+rapport qualité VERT de la version courante — `--deroger "motif"` pour
+livrer malgré un rapport rouge, tracé au journal. Le script AJOUTE son
+entrée à `docs/livraison/GENERATIONS.md` (à committer ensuite) sans
+jamais réécrire les précédentes.
 
 Usage
 -----
-    uv run python scripts/preparer_livraison.py
+    uv run recode-icd cards tout          # build + contrôle + rapport
+    uv run python scripts/preparer_livraison.py \\
+        --description "intégration des synonymes vérifiés, registre étendu"
 """
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import subprocess
 import tarfile
@@ -43,16 +57,27 @@ from recode_icd.equivalences import (
     load_equivalences,
 )
 from recode_icd.livraison import (
+    LivraisonRefuseeError,
+    ajoute_au_journal,
+    chemin_rapport,
     construit_codes_csv,
     construit_descendants_codables,
     construit_formulations_csv,
+    redige_entree,
     redige_preambule_extensions,
+    sources_de_la_derniere_entree,
+    sources_majeures,
+    verifie_livrable,
 )
 from recode_icd.utils.loaders_dev import load_exploration_context
+from recode_icd.version import version_du_depot
 
 RACINE = Path(__file__).resolve().parents[1]
 BIBLIOTHEQUE = RACINE / "outputs" / "cards_library"
 SORTIE = RACINE / "outputs" / "livraisons"
+REPORTS = RACINE / "reports"
+JOURNAL = RACINE / "docs" / "livraison" / "GENERATIONS.md"
+MANIFESTE = RACINE / "referentials" / "curation" / "sources_brutes.yaml"
 
 
 def _git(*args: str) -> str:
@@ -68,7 +93,30 @@ def _millesime_kit() -> str:
     return kits[-1].name.removeprefix("CIM_").replace("_", "-").lower()  # atih-2025
 
 
+def _arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Assemble le paquet de livraison des fiches.")
+    parser.add_argument(
+        "--description",
+        help="Ce que cette génération apporte, en quelques mots (OBLIGATOIRE — journal).",
+    )
+    parser.add_argument(
+        "--deroger",
+        metavar="MOTIF",
+        help="Livrer malgré un rapport qualité rouge ; le motif est tracé au journal.",
+    )
+    return parser.parse_args()
+
+
+def _note_de_nouveautes() -> str | None:
+    """La note de nouveautés la plus récente, si aucune entrée ne la cite déjà."""
+    notes = sorted((RACINE / "docs" / "livraison").glob("nouveautes_fiches_*.md"))
+    if not notes or notes[-1].name in JOURNAL.read_text(encoding="utf-8"):
+        return None
+    return notes[-1].name
+
+
 def main() -> None:
+    args = _arguments()
     if _git("status", "--porcelain"):
         raise SystemExit(
             "Arbre git non propre : committer ou remiser avant de livrer "
@@ -79,9 +127,26 @@ def main() -> None:
             "Index canonique absent (index.csv) : lancer `recode-icd cards build` d'abord."
         )
 
-    sha = _git("rev-parse", "--short", "HEAD")
     millesime = _millesime_kit()
-    index = pl.read_csv(BIBLIOTHEQUE / "index.csv")
+    version = version_du_depot(millesime, RACINE)
+    try:
+        synthese = verifie_livrable(
+            version=version,
+            description=args.description,
+            reports_dir=REPORTS,
+            deroger=args.deroger,
+        )
+    except LivraisonRefuseeError as refus:
+        raise SystemExit(f"LIVRAISON REFUSÉE — {refus}") from refus
+    sha = version.hash
+    aujourdhui = dt.date.today().isoformat()
+    index = pl.read_csv(BIBLIOTHEQUE / "index.csv", infer_schema_length=0)
+    versions_index = set(index["version"].to_list()) if "version" in index.columns else set()
+    if versions_index != {version.longue}:
+        raise SystemExit(
+            f"LIVRAISON REFUSÉE — index {sorted(versions_index)} ≠ version courante "
+            f"{version.longue} : bibliothèque périmée, rebâtir (`recode-icd cards tout`)."
+        )
     atih = pl.read_parquet(RACINE / "referentials/processed/atih_codes.parquet")
     ctx = load_exploration_context()
     outils = charge_politique(_eager(ctx.merged))
@@ -104,8 +169,9 @@ def main() -> None:
     livraison_md = f"""\
 # Livraison — bibliothèque de fiches CIM-10, profil `generation`
 
-**Version** : commit `{sha}` · kit ATIH **{millesime}** · générée le
-{dt.date.today().isoformat()} · dépôt `recode-icd`.
+**Version** : `{version.longue}` (hash `{sha}`, celui que portent les
+fiches) · kit ATIH **{millesime}** · livrée le {aujourdhui} · dépôt
+`recode-icd`. {args.description.strip()}
 
 ## Contenu
 
@@ -119,7 +185,9 @@ def main() -> None:
 | `descendants_codables.csv` | {descendants_csv.height} couples (nœud du kit, descendant codable avec fiche) pour la boucle de correction/affinage — même logique que le résolveur |
 {f"| `equivalences.csv` | {equivalences_csv.height} équivalences entre mots relues (dictionnaire de recherche, règle de pliage au CONTRAT) |" if equivalences_csv is not None else ""}
 | `extensions_preambule.md` | les extensions PMSI expliquées, généré du kit |
-| `guide_usage_fiches.md` | structure des fiches, usage de l'index, les quatre « à ne pas faire » |
+| `guide_usage_fiches.md` | structure des fiches, usage de l'index, version des fiches, les « à ne pas faire » |
+| `GENERATIONS.md` | journal des générations livrées — cette livraison en tête |
+| `controle_fiches_{version.longue}.md` | rapport qualité de cette version : provenance des formulations, écarts fiches ↔ données |
 | `resolveur_mode_emploi.md` | `recode-icd resoudre` : toute écriture d'un code → fiche ou raison motivée |
 
 ## Garanties de cette version
@@ -149,6 +217,26 @@ Retours et codes non résolus : joindre le journal du résolveur
 (`--journal`) à vos remontées.
 """
 
+    # Journal des générations : l'entrée s'ajoute AVANT l'archive, qui
+    # l'embarque. Les entrées passées ne sont jamais réécrites.
+    manifeste = yaml.safe_load(MANIFESTE.read_text(encoding="utf-8")) if MANIFESTE.is_file() else {}
+    entree = redige_entree(
+        version=version,
+        date_livraison=aujourdhui,
+        description=args.description,
+        synthese=synthese,
+        sources=sources_majeures(manifeste or {}),
+        sources_precedentes=sources_de_la_derniere_entree(JOURNAL.read_text(encoding="utf-8")),
+        nouveautes=_note_de_nouveautes(),
+        deroger=args.deroger,
+    )
+    if ajoute_au_journal(JOURNAL, entree, version):
+        print(
+            f"journal : entrée {version.longue} ajoutée à {JOURNAL.relative_to(RACINE)} (à committer)"
+        )
+    else:
+        print(f"journal : la version {version.longue} a déjà son entrée — journal inchangé")
+
     SORTIE.mkdir(parents=True, exist_ok=True)
     nom = f"recode-icd_fiches_generation_{sha}_{millesime}"
     chemin = SORTIE / f"{nom}.tar.gz"
@@ -175,6 +263,9 @@ Retours et codes non résolus : joindre le journal du résolveur
             print(f"formulations hors kit écartées (codes inconnus du kit) : {n_hors_kit}")
         tar.add(docs / "guide_usage_fiches.md", arcname=f"{nom}/guide_usage_fiches.md")
         tar.add(docs / "resolveur_mode_emploi.md", arcname=f"{nom}/resolveur_mode_emploi.md")
+        tar.add(JOURNAL, arcname=f"{nom}/GENERATIONS.md")
+        rapport_md = chemin_rapport(REPORTS, version, ".md")
+        tar.add(rapport_md, arcname=f"{nom}/{rapport_md.name}")
         # L'archive se construit depuis L'INDEX, jamais depuis le
         # répertoire (CONTRAT.md : l'index fait foi). Le build nettoie
         # désormais ses résidus, mais la règle reste : 1 709 fiches
@@ -189,7 +280,9 @@ Retours et codes non résolus : joindre le journal du résolveur
             tar.add(fiche, arcname=f"{nom}/cards_library/{filepath}")
 
     taille = chemin.stat().st_size / 1_048_576
-    print(f"{chemin} ({taille:.1f} Mo) — {n_total} fiches, commit {sha}, kit {millesime}")
+    print(
+        f"{chemin} ({taille:.1f} Mo) — {n_total} fiches, version {version.longue}, kit {millesime}"
+    )
 
 
 if __name__ == "__main__":

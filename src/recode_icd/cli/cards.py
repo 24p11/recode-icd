@@ -103,6 +103,7 @@ def build_library_cmd(
     typer.echo("=" * 60)
     typer.echo(f"Bibliothèque générée sous : {summary.output_dir}")
     typer.echo(f"Profil                   : {summary.profil}")
+    typer.echo(f"Version                  : {summary.version}")
     if summary.n_exclus_non_codables:
         typer.echo(f"Codes non codables exclus: {summary.n_exclus_non_codables}")
     typer.echo(f"Codes total              : {summary.n_codes_total}")
@@ -194,6 +195,7 @@ def build_categories_cmd(
     typer.echo("")
     typer.echo("=" * 60)
     typer.echo(f"Bibliothèque catégories sous : {summary.output_dir}")
+    typer.echo(f"Version                     : {summary.version}")
     typer.echo(f"Catégories total            : {summary.n_codes_total}")
     typer.echo(f"Fiches écrites              : {summary.n_written}")
     typer.echo(f"Erreurs                     : {summary.n_errors}")
@@ -201,7 +203,40 @@ def build_categories_cmd(
     typer.echo(f"Index                       : {summary.index_path}")
     if summary.n_residus_nettoyes:
         typer.echo(f"Résidus hors index nettoyés : {summary.n_residus_nettoyes} (l'index fait foi)")
+    for avertissement in summary.avertissements:
+        typer.echo(f"⚠ {avertissement}")
     if summary.errors:
         typer.echo("\nPremières erreurs :")
         for code, err in summary.errors[:10]:
             typer.echo(f"  {code} : {err}")
+
+
+@cards_app.command("tout")
+def build_tout_cmd(
+    reports_dir: Annotated[
+        Path, typer.Option("--reports-dir", file_okay=False, help="Dossier des rapports.")
+    ] = Path("reports"),
+) -> None:
+    """Rebâtit les trois bibliothèques puis les contrôle — le circuit complet.
+
+    `generation`, `controle`, catégories (builds COMPLETS, dossiers par
+    défaut), puis `controle-fiches` et son rapport versionné. Chapeau de
+    confort : le vrai verrou est à la livraison, qui refuse d'archiver
+    sans rapport vert de la version courante.
+    """
+    from recode_icd.cli.controle import affiche_resultat, lance_controle
+
+    for profil in sorted(policy_module.load_policy().profils, key=lambda p: p != "generation"):
+        summary = build_cards_library(output_dir=dossier_par_profil(profil), profil=profil)
+        typer.echo(
+            f"{profil:<12}: {summary.n_written} fiches, {summary.n_errors} erreurs, "
+            f"version {summary.version}, {summary.elapsed_seconds:.0f}s"
+        )
+        for avertissement in summary.avertissements:
+            typer.echo(f"⚠ {avertissement}")
+    categories = build_categories_library()
+    typer.echo(
+        f"{'categories':<12}: {categories.n_written} fiches, {categories.n_errors} erreurs, "
+        f"version {categories.version}, {categories.elapsed_seconds:.0f}s"
+    )
+    affiche_resultat(lance_controle(Path.cwd(), reports_dir))

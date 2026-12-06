@@ -11,6 +11,7 @@ byte-à-byte sur les 7 fiches témoins (cf workflow chantier).
 from __future__ import annotations
 
 import random
+import re
 
 import pytest
 
@@ -22,6 +23,7 @@ from recode_icd.cards import (
     build_cards_library,
 )
 from recode_icd.utils.loaders_dev import ExplorationContext, load_exploration_context
+from recode_icd.version import Version
 
 pytestmark = pytest.mark.unit
 
@@ -44,7 +46,12 @@ def test_build_card_smoke_a18_1(ctx: ExplorationContext) -> None:
     """build_card produit un markdown non vide pour A18.1."""
     rng = random.Random(DEFAULT_SEED)
     card = build_card("A18.1", ctx, rng)
-    assert card.startswith('<fiche_code code="A18.1">')
+    # Règle d'évolution d'interface (guide d'usage) : l'enveloppe peut
+    # gagner des attributs — on la lit PAR ATTRIBUT, jamais par chaîne
+    # exacte.
+    enveloppe = re.match(r'<fiche_code((?:\s+[\w-]+="[^"]*")*)>\n', card)
+    assert enveloppe is not None
+    assert dict(re.findall(r'([\w-]+)="([^"]*)"', enveloppe.group(1)))["code"] == "A18.1"
     assert card.endswith("</fiche_code>\n")
     assert len(card) > 500
 
@@ -176,6 +183,7 @@ def test_build_cards_library_index_csv_schema(ctx: ExplorationContext, tmp_path)
         "chapter",
         "fichier",
         "format_version",
+        "version",
         "libelle",
         "has_perimetre",
         "has_localisations",
@@ -423,3 +431,37 @@ def test_le_profil_generation_admet_les_troncs_par_exception(
     )
     index_sans = pl.read_csv(sans.index_path)
     assert index_sans.filter(pl.col("code") == "W00").is_empty()
+
+
+# ----------------------------------------------------------------------
+# Tampon de version (chantier contrôle des fiches, 2026-12-06)
+# ----------------------------------------------------------------------
+
+_TAMPON = Version("2026-12-04", "88e944a", "atih-2025")
+
+
+def test_tampon_en_attributs_d_enveloppe_hash_seul(ctx: ExplorationContext) -> None:
+    """`version` = le hash SEUL : jamais de date, jamais en ligne de contenu."""
+    card = build_card("A18.1", ctx, random.Random(DEFAULT_SEED), version=_TAMPON)
+    premiere, _, reste = card.partition("\n")
+    assert premiere == '<fiche_code code="A18.1" version="88e944a" kit="atih-2025">'
+    assert not re.search(r"\d{4}-\d{2}-\d{2}", premiere)
+    assert "88e944a" not in reste and "2026-12-04" not in card
+    sans = build_card("A18.1", ctx, random.Random(DEFAULT_SEED))
+    assert reste == sans.partition("\n")[2]  # le tampon ne change RIEN d'autre
+
+
+def test_exclusions_une_amorce_par_ancetre(ctx: ExplorationContext) -> None:
+    """E83.50 hérite de E83 ET de E83.5 : deux amorces, chacune ses lignes.
+
+    Défaut relevé par `controle-fiches` le 2026-12-06 : les deux ancêtres
+    de niveau « catégorie » étaient fondus sous l'amorce du premier.
+    """
+    card = build_card("E83.50", ctx, random.Random(DEFAULT_SEED))
+    e83 = "Affections relevant d'autres codes (hérité de la catégorie E83) :"
+    e835 = "Affections relevant d'autres codes (hérité de la catégorie E83.5) :"
+    assert e83 in card and e835 in card and card.index(e83) < card.index(e835)
+    sous_e83 = card[card.index(e83) : card.index(e835)]
+    sous_e835 = card[card.index(e835) :]
+    assert "maladies de la glande parathyroïde" in sous_e83
+    assert "chondrocalcinose" not in sous_e83 and "chondrocalcinose" in sous_e835

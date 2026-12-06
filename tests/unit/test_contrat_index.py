@@ -28,8 +28,11 @@ from recode_icd.cards import (
     build_cards_library,
 )
 from recode_icd.utils.loaders_dev import ExplorationContext, load_exploration_context
+from recode_icd.version import Version
 
 pytestmark = pytest.mark.unit
+
+_TAMPON = Version("2026-12-04", "88e944a", "atih-2025")
 
 
 @pytest.fixture(scope="module")
@@ -119,3 +122,35 @@ def test_resolveur_lit_le_canonique_et_le_deprecie(tmp_path: Path) -> None:
     legacy.write_text("code,filepath\nA00.0,I/A00.0.md\n", encoding="utf-8")
     ctx = couverture.charge_contexte(index_path=legacy)
     assert ctx.fiches["A00.0"] == "I/A00.0.md"
+
+
+def test_double_build_identique_avec_tampon(ctx: ExplorationContext, tmp_path: Path) -> None:
+    """Le tampon dérive du COMMIT seul : deux builds, mêmes octets.
+
+    Colonne `version` de l'index = forme longue (lue par des humains) ;
+    attribut des fiches = hash seul. `_index.csv` déprécié : inchangé.
+    """
+    octets = []
+    for nom in ("a", "b"):
+        dossier = tmp_path / nom
+        summary = build_cards_library(
+            ctx=ctx, output_dir=dossier, limit=5, progress=False, version=_TAMPON
+        )
+        assert summary.version == _TAMPON.longue
+        octets.append(
+            {
+                str(f.relative_to(dossier)): f.read_bytes()
+                for f in sorted(dossier.rglob("*"))
+                if f.is_file()
+            }
+        )
+    assert octets[0] == octets[1]
+
+    index = pl.read_csv(tmp_path / "a" / "index.csv", infer_schema_length=0)
+    assert index.columns[-1] == "version"  # ajoutée en dernier : rien ne bouge avant
+    assert index["version"].unique().to_list() == [_TAMPON.longue]
+    assert "version" not in pl.read_csv(tmp_path / "a" / "_index.csv").columns
+    for fichier in index["fichier"].to_list():
+        premiere = (tmp_path / "a" / fichier).read_text(encoding="utf-8").partition("\n")[0]
+        assert f'version="{_TAMPON.courte}" kit="{_TAMPON.kit}"' in premiere
+        assert _TAMPON.date not in premiere

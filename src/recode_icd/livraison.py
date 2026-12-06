@@ -27,9 +27,15 @@ l'archive — jamais modifiés à la main :
 
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
+from typing import Any
+
 import polars as pl
 
 from recode_icd.cards import PolitiqueFiches, vivier_formulations
+from recode_icd.version import Version
 
 #: Les lignes du CSV maître qui sont des formulations : type synonyme,
 #: familles de la section Formulations (synonymes vérifiés, Index,
@@ -236,3 +242,149 @@ def construit_descendants_codables(
 def _entier_nœud(valeur: object) -> int:
     assert isinstance(valeur, int)
     return valeur
+
+
+# ======================================================================
+# Verrou de livraison et journal des générations (2026-12-06)
+# ======================================================================
+# Le contrôle des fiches n'est pas un outil qu'on pense à lancer : c'est
+# l'étage obligé entre le build et la livraison. `verifie_livrable`
+# REFUSE d'archiver sans description humaine, sur des intrants modifiés,
+# ou sans rapport qualité VERT de la version courante (dérogation
+# explicite possible, tracée au journal). `ajoute_au_journal` inscrit la
+# livraison dans `docs/livraison/GENERATIONS.md` sans jamais réécrire
+# une entrée passée.
+
+#: Sous cette ligne, les entrées — la plus récente en premier.
+MARQUE_JOURNAL = "<!-- ENTREES — la plus récente en premier ; le script insère sous cette ligne -->"
+_RE_SOURCES = re.compile(r"^<!-- sources: (\{.*\}) -->$", re.MULTILINE)
+
+
+class LivraisonRefuseeError(RuntimeError):
+    """La livraison ne peut pas partir — le message dit pourquoi."""
+
+
+def chemin_rapport(reports_dir: Path, version: Version, suffixe: str = ".json") -> Path:
+    return reports_dir / f"controle_fiches_{version.longue}{suffixe}"
+
+
+def verifie_livrable(
+    *,
+    version: Version,
+    description: str | None,
+    reports_dir: Path,
+    deroger: str | None = None,
+) -> dict[str, Any]:
+    """La synthèse du rapport qualité, ou `LivraisonRefuseeError`.
+
+    Trois refus sans dérogation possible : pas de description (elle est
+    HUMAINE, c'est la seule chose de l'entrée de journal qu'on ne dérive
+    pas), intrants modifiés (le tampon ne certifierait rien), rapport de
+    la version courante absent (rien n'a été contrôlé). Un rapport ROUGE
+    se déroge — explicitement, avec un motif, tracé au journal.
+    """
+    if not (description or "").strip():
+        raise LivraisonRefuseeError(
+            'Description obligatoire : --description "ce que cette génération apporte".'
+        )
+    if version.sale:
+        raise LivraisonRefuseeError(
+            f"Intrants du build modifiés ({version.longue}) : committer, rebâtir, contrôler."
+        )
+    chemin = chemin_rapport(reports_dir, version)
+    if not chemin.is_file():
+        raise LivraisonRefuseeError(
+            f"Rapport qualité absent pour la version {version.longue} ({chemin.name}) : "
+            "lancer `recode-icd controle-fiches` (ou `recode-icd cards tout`)."
+        )
+    synthese: dict[str, Any] = json.loads(chemin.read_text(encoding="utf-8"))
+    if not synthese.get("vert") and not (deroger or "").strip():
+        violes = [nom for nom, ok in synthese.get("invariants", {}).items() if not ok]
+        raise LivraisonRefuseeError(
+            f"Rapport qualité ROUGE pour {version.longue} — {synthese.get('ecarts_non_arbitres')} "
+            f"écart(s) non arbitré(s), invariants violés : {violes}. Corriger, arbitrer "
+            '(controle_fiches_arbitrages.yaml, sur verdict), ou --deroger "motif".'
+        )
+    return synthese
+
+
+def sources_majeures(manifeste: dict[str, Any]) -> dict[str, str]:
+    """`nom de fichier → SHA court` des sources brutes du manifeste."""
+    return {
+        Path(str(s["chemin"])).name: str(s["sha256"])[:12] for s in manifeste.get("sources") or []
+    }
+
+
+def sources_de_la_derniere_entree(journal: str) -> dict[str, str] | None:
+    """Sources enregistrées par l'entrée la plus récente (None si aucune)."""
+    m = _RE_SOURCES.search(journal)
+    return json.loads(m.group(1)) if m else None
+
+
+def redige_entree(
+    *,
+    version: Version,
+    date_livraison: str,
+    description: str,
+    synthese: dict[str, Any],
+    sources: dict[str, str],
+    sources_precedentes: dict[str, str] | None,
+    nouveautes: str | None,
+    deroger: str | None = None,
+) -> str:
+    """L'entrée de journal d'une livraison — tout est dérivé sauf `description`."""
+    generation = synthese.get("bibliotheques", {}).get("generation", {})
+    lignes_sources = []
+    for nom, sha in sorted(sources.items()):
+        if sources_precedentes is None:
+            etat = ""
+        elif nom not in sources_precedentes:
+            etat = " — **nouvelle**"
+        elif sources_precedentes[nom] != sha:
+            etat = f" — **mise à jour** (était `{sources_precedentes[nom]}`)"
+        else:
+            etat = " — inchangée"
+        lignes_sources.append(f"`{nom}` (SHA `{sha}`){etat}")
+    rapport = f"reports/controle_fiches_{version.longue}.md"
+    blocs = [
+        f"## {version.longue} — livrée le {date_livraison}",
+        f"**{description.strip()}**",
+        "\n".join(
+            [
+                f"- Version : `{version.longue}` · kit `{version.kit}` · "
+                f"archive `recode-icd_fiches_generation_{version.hash}_{version.kit}.tar.gz`",
+                "- Sources : " + (" ; ".join(lignes_sources) or "aucune au manifeste"),
+                f"- Chiffres : {generation.get('fiches', '?')} fiches · "
+                f"{generation.get('formulations', '?')} formulations · "
+                f"{generation.get('fiches_avec_verifie_rendu', '?')} fiches servies par les "
+                "synonymes vérifiés",
+                f"- Rapport qualité : [{rapport}](../../{rapport}) — "
+                + ("vert" if synthese.get("vert") else "**ROUGE**"),
+                "- Note de nouveautés : "
+                + (f"[{nouveautes}]({nouveautes})" if nouveautes else "aucune"),
+                *([f"- **Dérogation** : {deroger.strip()}"] if deroger and deroger.strip() else []),
+            ]
+        ),
+        f"<!-- sources: {json.dumps(sources, sort_keys=True, ensure_ascii=False)} -->",
+    ]
+    return "\n\n".join(blocs) + "\n"
+
+
+def ajoute_au_journal(journal: Path, entree: str, version: Version) -> bool:
+    """Insère `entree` en tête des entrées ; ne réécrit JAMAIS le passé.
+
+    Retourne False (sans rien écrire) si la version a déjà son entrée —
+    relivrer la même génération ne duplique ni ne modifie le journal.
+    """
+    contenu = journal.read_text(encoding="utf-8")
+    if contenu.count(MARQUE_JOURNAL) != 1:
+        raise LivraisonRefuseeError(f"{journal.name} : marque d'insertion absente ou dupliquée.")
+    if f"\n## {version.longue} — " in contenu:
+        return False
+    avant, apres = contenu.split(MARQUE_JOURNAL)
+    passe = apres.lstrip("\n")  # les entrées existantes : recopiées à l'octet
+    journal.write_text(
+        f"{avant}{MARQUE_JOURNAL}\n\n{entree}" + (f"\n{passe}" if passe else ""),
+        encoding="utf-8",
+    )
+    return True

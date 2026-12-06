@@ -72,6 +72,12 @@ def consignes_pour(
         Une liste de dicts (colonnes de l'association + `texte`, `type`,
         `millesime`, `situation` de la consigne), triée par `cle_de_tri`.
     """
+    # ⚠ COMMENTAIRE CROISÉ — ces règles de filtrage (rendu_fiche, rôle
+    # `contexte`, centralité) sont RÉÉCRITES indépendamment dans
+    # `controle_fiches.completude._consignes_attendues`, à dessein : le
+    # contrôle des fiches rendues ne doit pas partager les défauts du
+    # rendu. Les changer ici DOIT faire casser le contrôle ; on met alors
+    # à jour les deux, explicitement.
     assoc = rec_codes.filter(pl.col("code") == code)
     # Règle 0 — une consigne `rendu_fiche=non` n'atteint aucune fiche.
     # La colonne peut manquer sur des Parquet antérieurs à l'arbitrage

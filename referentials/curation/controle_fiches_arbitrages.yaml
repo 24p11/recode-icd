@@ -1,0 +1,26 @@
+# Registre des écarts ARBITRÉS du contrôle des fiches rendues
+# (`recode-icd controle-fiches`, volet B et provenance).
+#
+# Un écart du contrôle est soit un défaut du rendu — il se corrige —,
+# soit un arbitrage. UNE ENTRÉE N'ENTRE ICI QUE SUR VERDICT de RF :
+# `decide_par` et `date` sont obligatoires (patron `relu_par` des
+# curés), le chargement refuse bruyamment une entrée sans verdict.
+# Ne jamais ajouter une entrée pour faire passer un rapport au vert.
+#
+# Deux formes :
+#
+#   - identite: "consignes|generation|I10|manquante|HTA-01"
+#     raison: pourquoi l'écart est accepté
+#     decide_par: RF
+#     date: 2026-12-06
+#
+#   - motif: "exclusions|controle|M*|en_trop|*"   # glob sur l'identité
+#     n_attendu: 12        # OBLIGATOIRE : la classe n'arbitre rien tant
+#     raison: …            # que le compte ne tombe pas juste — un écart
+#     decide_par: RF       # nouveau dans la classe la désarbitre.
+#     date: 2026-12-06
+#
+# L'identité d'un écart se lit dans `reports/controle_fiches_ecarts.csv`
+# (colonne `identite`). Fichier d'emballage, PAS un intrant du build :
+# un arbitrage ne change pas les fiches, donc pas la version.
+arbitrages: []
