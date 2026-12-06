@@ -50,6 +50,35 @@ colonnes (`chapter`, `libelle`, `has_*`, `type_mco`,
 sont informatives et peuvent évoluer sans incrément — s'y coupler,
 c'est accepter de suivre les évolutions du dépôt.
 
+## Version d'une génération (2026-12-06) — informative
+
+Chaque génération porte une version DÉRIVÉE du dépôt, jamais comptée :
+`<date du commit>.<hash court>` (ex. `2026-12-04.88e944a`), plus le
+millésime du kit ATIH. Le commit visé est le dernier qui a touché les
+*intrants* du build (code, référentiels, données, présent contrat) —
+un commit qui n'emballe que des index ou des rapports ne change pas la
+version.
+
+- **Dans chaque fiche** : le hash SEUL, en attributs de la balise
+  d'enveloppe — `<fiche_code code="I64" version="88e944a"
+  kit="atih-2025">` (idem `<fiche_category>`, `<fiche_node>`). Jamais
+  en ligne de contenu, et jamais la date : les fiches partent dans des
+  prompts de génération de séjours datés.
+- **Dans `index.csv`** : colonne `version`, forme longue, constante sur
+  toutes les lignes, ajoutée en DERNIÈRE position (aucune colonne
+  existante ne bouge). `_index.csv` (déprécié) ne la porte pas.
+- Suffixe `+dirty` : intrants modifiés et non committés au moment du
+  build — une telle bibliothèque n'est jamais livrée.
+
+L'attribut et la colonne sont **informatifs** : le noyau garanti ne
+change pas, `format_version` reste **1**.
+
+**Règle d'évolution de l'enveloppe.** La balise d'enveloppe peut gagner
+des attributs sans préavis ni incrément de `format_version` : la lire
+**par attribut** (`code="…"`), jamais par chaîne exacte ni par position.
+Un consommateur qui teste `startswith('<fiche_code code="I64">')` est
+rompu par cette version.
+
 ## Sémantique `tronc_composition` (bibliothèque `generation`)
 
 `classe_generation` vaut `emissible` ou `tronc_composition`. Un tronc
@@ -157,6 +186,11 @@ valent leur coût en tokens. Une fiche reste TOUJOURS présente pour un
 code de l'index, même peu informative.
 
 ## Historique (confirmé contre le git log)
+
+- 2026-12-06 : version dérivée des intrants, attributs `version` / `kit`
+  sur l'enveloppe, colonne `version` à l'index, journal
+  `GENERATIONS.md`, rapport qualité `controle_fiches_<version>.md`
+  embarqué — `format_version` inchangée ;
 
 - `_index.csv` existe depuis le 2026-06-07 (`2edf6c5`) ;
 - la décision D4 (profils, `4a35d67` du 2026-09-05, mergée le

@@ -65,6 +65,7 @@ Une ligne par fiche. Le **noyau garanti** par le contrat
 | `type_mco`, `statut_mco` | statut d'autorisation au kit ATIH |
 | `classe_generation` | `emissible` ou `tronc_composition` (chapitre XX) |
 | `nb_chars` | taille de la fiche |
+| `version` | version de la génération, forme longue (`2026-12-04.88e944a`) — cf. « Version des fiches » |
 
 Usage type (polars) :
 
@@ -72,6 +73,50 @@ Usage type (polars) :
 import polars as pl
 idx = pl.read_csv("cards_library/index.csv")
 emissibles = idx.filter(pl.col("classe_generation") == "emissible")
+```
+
+## Version des fiches
+
+Chaque fiche porte le tampon de sa génération, en attributs de sa
+balise d'enveloppe :
+
+```
+<fiche_code code="I64" version="88e944a" kit="atih-2025">
+```
+
+- `version` est un **hash court** (7 caractères hexadécimaux) : celui
+  du commit du dépôt `recode-icd` dont les données et le code ont
+  produit la fiche. `kit` est le millésime du kit ATIH.
+- La **forme longue**, datée — `2026-12-04.88e944a` — se lit dans
+  `index.csv` (colonne `version`), dans `LIVRAISON.md` et dans
+  `GENERATIONS.md`, le journal des générations livrées (une entrée par
+  livraison : ce qu'elle apporte, ses sources, ses chiffres, son rapport
+  qualité). La date n'est volontairement PAS dans la fiche : vos prompts
+  génèrent des séjours datés, et une date dans le contexte est le seul
+  élément du tampon qui pourrait se retrouver dans un CRH.
+- **Retrouver l'origine d'une fiche** : le hash donne le commit
+  (`git show 88e944a`), l'archive
+  (`recode-icd_fiches_generation_88e944a_atih-2025.tar.gz`), l'entrée
+  de `GENERATIONS.md` et le rapport qualité
+  (`controle_fiches_2026-12-04.88e944a.md`, joint au paquet).
+- Deux fiches de hash différents viennent de deux générations
+  différentes : ne mélangez pas des fiches de plusieurs paquets.
+
+**Règle de lecture de l'enveloppe.** La balise `<fiche_code>` peut
+gagner des attributs d'une livraison à l'autre : lisez-la **par
+attribut** (`code="…"`), jamais par chaîne exacte — un
+`startswith('<fiche_code code="I64">')` casse dès qu'un attribut
+s'ajoute.
+
+**Sonde de fuite (bancs de génération).** Contrôle trivial recommandé
+après chaque campagne : rechercher le hash de version dans les CRH
+générés. Attendu : **zéro occurrence**. Le risque de fuite du tampon
+devient ainsi un risque mesuré. Précédent rassurant : la balise
+`<fiche_code>` et son attribut `code` existent depuis l'origine, sans
+fuite signalée sur 100 000 CRH.
+
+```python
+fuites = [crh for crh in crh_generes if "88e944a" in crh]   # attendu : []
 ```
 
 ## Ce qu'il ne faut pas faire

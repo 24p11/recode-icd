@@ -1268,6 +1268,110 @@ uv run recode-icd resoudre O0490 M000 W0009 W0005 --journal outputs/usage/resolu
 uv run recode-icd resoudre A18.1 --json
 ```
 
+## Contrôle des fiches rendues et version des générations (chantier du 2026-12-06)
+
+> Les tests vérifient la logique de construction ; `recode-icd
+> controle-fiches` contrôle les ARTEFACTS eux-mêmes, en masse, après
+> chaque rebuild. Ce n'est pas un outil qu'on pense à lancer : c'est
+> l'étage obligé entre le build et la livraison.
+
+**Circuit** : `cards build` ×3 → `controle-fiches` → rapport versionné
+(`reports/controle_fiches_<version>.md` + `.json`) →
+`scripts/preparer_livraison.py`, qui REFUSE d'archiver sans rapport
+VERT de la version courante et sans `--description`. `recode-icd cards
+tout` enchaîne les trois builds et le contrôle (chapeau de confort ; le
+vrai verrou est au point de sortie).
+
+### L'outil (`src/recode_icd/controle_fiches/`)
+
+Les fiches se lisent **par l'index, jamais par le disque**, avec un
+parseur propre (`lecture.py`) qui n'emprunte rien à `cards.py`.
+
+- **Volet A — provenance** (`provenance.py`) : chaque formulation
+  rendue est rapprochée de sa ligne du CSV maître, l'étage porté par
+  l'attribution — `1-exacte`, `2-index-normalisee` (rejeu de R3),
+  `3-accents` (rejeu de la restitution), `3-tolerante`. Invariants :
+  **zéro formulation d'origine inconnue**, zéro formulation dont la
+  seule origine est une ligne que R1 ou le registre devaient écarter.
+  Export `reports/controle_fiches_formulations.csv` (famille, vague,
+  étage) ; une cause par fiche à synonymes vérifiés au CSV sans rendu
+  (`controle_fiches_sans_rendu.csv`).
+- **Volet B — complétude** (`completude.py`) : consignes du guide
+  (deux sens), ligne de statut MCO, exclusions héritées (deux sens),
+  index véridique (`has_*`, `nb_chars`, fichier présent).
+- **Tampon** : chaque fiche porte la version des intrants courants —
+  une bibliothèque périmée est un écart, fiche par fiche (remplace le
+  « rebuild si doute »).
+- **Arbitrages** : `referentials/curation/
+  controle_fiches_arbitrages.yaml`. Un écart est un défaut du rendu
+  (on corrige) ou un arbitrage — **une entrée n'y entre que sur verdict
+  de RF** (`decide_par`, `date` obligatoires). Une classe (`motif`)
+  exige `n_attendu` et n'arbitre rien tant que le compte ne tombe pas
+  juste.
+
+### La version d'une génération (`src/recode_icd/version.py`)
+
+`<date du commit>.<hash court>` + millésime du kit
+(`2026-12-04.88e944a`, `atih-2025`) — **dérivée, jamais comptée**, sans
+horodatage de build (le double build reste identique à l'octet).
+
+- **Le commit visé est le dernier qui a touché les INTRANTS du build**,
+  pas `HEAD`. Liste à UN endroit, `version.ENTREES_BUILD` : `src/`,
+  `referentials/`, `data/`, `docs/livraison/CONTRAT.md`,
+  `pyproject.toml`, `uv.lock` (moins `EXCLUES_DES_ENTREES` : le
+  registre d'arbitrages). **Raison — paradoxe d'auto-référence** :
+  `index.csv` est committé AVEC le build ; il ne peut pas contenir le
+  hash du commit qui le contient. La version identifie les intrants,
+  pas le commit d'emballage.
+- `+dirty` se juge sur les mêmes chemins — sinon le premier build, qui
+  modifie l'index suivi, salirait le tampon du second.
+- **Dans la fiche : le hash SEUL**, en attributs d'enveloppe
+  (`<fiche_code code="I64" version="88e944a" kit="atih-2025">`) —
+  jamais la date (prompts de génération de séjours datés), jamais en
+  ligne de contenu. Forme longue : colonne `version` de `index.csv`
+  (dernière position), LIVRAISON.md, rapports, `GENERATIONS.md`.
+  `format_version` reste 1.
+- **Journal** `docs/livraison/GENERATIONS.md` : une entrée par
+  LIVRAISON, ajoutée par le script, jamais réécrite ; seule la
+  description est humaine.
+
+### Pitfalls
+
+1. **Le contrôle ne partage pas le code du rendu — duplication
+   DÉLIBÉRÉE.** Les règles de filtrage des consignes, la dérivation du
+   statut et la règle « ANS primaire » des exclusions sont RÉÉCRITES
+   dans `completude.py` ; les modules contrôlés portent le commentaire
+   croisé. Si le rendu change ses règles, le contrôle doit casser : on
+   met alors à jour les deux, explicitement. Ne jamais « factoriser »
+   en appelant `consignes_pour` depuis le contrôle (leçon des défauts
+   symétriques).
+2. **L'attendu des exclusions vient des notes PROPRES à l'ancêtre**
+   (`merged_codes`), pas des lignes propagées du CSV de la feuille —
+   sinon le contrôle compare la propagation à elle-même.
+3. **Les étages 2 et 3 du volet A attribuent, ils ne vérifient pas.**
+   Ils rejouent `normalize_index` et la restitution des accents : le
+   normalisateur garde ses propres témoins.
+4. **Un build change la version dès qu'un intrant est committé** — y
+   compris un YAML de curation. Les index committés et les
+   bibliothèques locales sont alors périmés jusqu'au rebuild ; le
+   contrôle le dit (`tampon/divergente`), la livraison le refuse.
+5. **Ne jamais ajouter un chemin d'emballage à `ENTREES_BUILD`**
+   (`outputs/`, `reports/`, `GENERATIONS.md`) : la version ne se
+   stabiliserait plus.
+6. **Une amorce par ancêtre dans « À ne pas décrire ».** Un même niveau
+   peut compter plusieurs ancêtres (blocs imbriqués, catégorie puis
+   sous-catégorie). Le premier contrôle (2026-12-06) a relevé 1 278
+   fiches où les exclusions de `E83.5` étaient rendues sous l'amorce de
+   `E83` ; corrigé dans `cards._section_exclusions`.
+
+### Commandes
+
+```bash
+uv run recode-icd cards tout          # 3 builds + contrôle + rapport (~11 min)
+uv run recode-icd controle-fiches     # contrôle seul (~1 min), code retour 1 si rouge
+uv run python scripts/preparer_livraison.py --description "…" [--deroger "motif"]
+```
+
 ## Mapping sources internes ↔ libellés CSV
 
 Le modèle Python utilise des enums UPPERCASE pour les sources. Le CSV
