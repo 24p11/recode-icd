@@ -22,6 +22,7 @@ import logging
 import random
 import re
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -446,8 +447,29 @@ def _perimeter_heritage_block(sub: pl.DataFrame, level: str, ctx: ExplorationCon
     return "\n\n".join(blocs) if blocs else None
 
 
-def _perimeter_code_level_block(sub: pl.DataFrame) -> str | None:
-    """Bloc niveau code de "Périmètre clinique"."""
+def _cles_de_lignes(texte: str) -> set[str]:
+    """Clés tolérantes des LIGNES d'un texte (puces et retraits ignorés)."""
+    cles = {normalize_for_match(ligne.strip().lstrip("-•").strip()) for ligne in texte.splitlines()}
+    return {c for c in cles if c}
+
+
+def _perimeter_code_level_block(sub: pl.DataFrame, deja_rendu: Sequence[str] = ()) -> str | None:
+    """Bloc niveau code de "Périmètre clinique".
+
+    OFS d'abord (synonymes + inclusions). Repli quand OFS n'apporte rien
+    à ce niveau : les synonymes ANS, puis les INCLUSIONS ANS de niveau
+    code, **par bloc entier** — un bloc est écarté si toutes ses lignes
+    sont déjà rendues sur la fiche (synonymes ANS, blocs hérités,
+    section Localisations — `deja_rendu` —, bloc précédent), rendu
+    entier sinon, jamais amputé (verdict RF du 2026-12-06). La dédup
+    tolérante compare des textes entiers : elle n'absorbe pas un bloc
+    contre ses atomes (D68.6 : trois synonymes = les trois lignes du
+    bloc) ; au chapitre XIII ces inclusions sont les localisations.
+
+    ⚠ COMMENTAIRE CROISÉ — règle RÉÉCRITE indépendamment par
+    `controle_fiches.completude.controle_perimetre_niveau_code`. Si
+    elle change ici, le contrôle doit casser : mettre à jour les deux.
+    """
     primary = sub.filter(
         ((pl.col("type") == "synonyme") | (pl.col("type") == "inclusion"))
         & (pl.col("source") == "CIM-10")
@@ -462,6 +484,18 @@ def _perimeter_code_level_block(sub: pl.DataFrame) -> str | None:
             & (pl.col("source_level") == "code")
         )
         texts = fallback["texte"].drop_nulls().to_list()
+        rendues = {c for t in (*texts, *deja_rendu) for c in _cles_de_lignes(t)}
+        blocs_ans = sub.filter(
+            (pl.col("type") == "inclusion")
+            & (pl.col("source") == "ANS")
+            & (pl.col("source_level") == "code")
+        )
+        for bloc in blocs_ans["texte"].drop_nulls().to_list():
+            cles = _cles_de_lignes(bloc)
+            if cles <= rendues:
+                continue  # tout est déjà sur la fiche : bloc écarté, entier
+            texts.append(bloc.rstrip())
+            rendues |= cles
 
     if not texts:
         return None
@@ -489,7 +523,9 @@ def _section_perimeter(code: str, ctx: ExplorationContext) -> str | None:
         block = _perimeter_heritage_block(sub, level, ctx)
         if block:
             parts.append(block)
-    code_block = _perimeter_code_level_block(sub)
+    # Ce que la fiche rend déjà ailleurs : blocs hérités ci-dessus et
+    # section Localisations (codes type D du chapitre XIII).
+    code_block = _perimeter_code_level_block(sub, [*parts, _section_localisations(code, ctx) or ""])
     if code_block:
         parts.append(code_block)
 

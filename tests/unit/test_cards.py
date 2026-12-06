@@ -13,6 +13,7 @@ from __future__ import annotations
 import random
 import re
 
+import polars as pl
 import pytest
 
 from recode_icd import policy as policy_module
@@ -481,3 +482,68 @@ def test_perimetre_une_amorce_par_ancetre(ctx: ExplorationContext) -> None:
     sous_e110 = card[card.index(e110) : card.index("## ", card.index(e110))]
     assert "type II" in sous_e11 and "Coma" not in sous_e11
     assert "Coma" in sous_e110 and "type II" not in sous_e110
+
+
+# ----------------------------------------------------------------------
+# Repli ANS au niveau du code — absorption ligne à ligne (2026-12-06)
+# ----------------------------------------------------------------------
+
+
+def _niveau_code(lignes: list[tuple[str, str, str]]) -> pl.DataFrame:
+    return pl.DataFrame(
+        {
+            "type": [t for t, _, _ in lignes],
+            "source": [s for _, s, _ in lignes],
+            "texte": [x for _, _, x in lignes],
+            "source_level": ["code"] * len(lignes),
+        }
+    )
+
+
+def test_repli_ans_bloc_entier_ou_rien() -> None:
+    """Écarté si toutes ses lignes sont déjà rendues, rendu ENTIER sinon."""
+    from recode_icd.cards import _perimeter_code_level_block
+
+    sub = _niveau_code(
+        [
+            ("synonyme", "ANS", "Syndrome des antiphospholipides"),
+            # tout est dit par le synonyme : écarté (cas D68.6)
+            ("inclusion", "ANS", "Syndrome des antiphospholipides\n"),
+            # une ligne nouvelle : rendu entier, la ligne redite comprise
+            (
+                "inclusion",
+                "ANS",
+                "Présence d'anticoagulant lupique\nSyndrome des antiphospholipides",
+            ),
+            # dit par la section Localisations (chapitre XIII) : écarté
+            ("inclusion", "ANS", "péroné\ntibia"),
+        ]
+    )
+    bloc = _perimeter_code_level_block(sub, ["## Localisations anatomiques\n- péroné\n- tibia"])
+    assert bloc == (
+        "Au niveau du code :\n"
+        "- Présence d'anticoagulant lupique\nSyndrome des antiphospholipides\n"
+        "- Syndrome des antiphospholipides"
+    )
+
+
+def test_repli_ans_ofs_prime() -> None:
+    """Dès qu'OFS apporte une ligne au niveau du code, ANS ne s'ajoute pas."""
+    from recode_icd.cards import _perimeter_code_level_block
+
+    sub = _niveau_code(
+        [("synonyme", "CIM-10", "épuisement"), ("inclusion", "ANS", "Asthénie\nLéthargie")]
+    )
+    assert _perimeter_code_level_block(sub) == "Au niveau du code :\n- épuisement"
+
+
+def test_repli_ans_temoins_reels(ctx: ExplorationContext) -> None:
+    """F10.00 retrouve l'inclusion de F10.0 ; D68.6 et le chapitre XIII ne bougent pas."""
+    f10 = build_card("F10.00", ctx, random.Random(DEFAULT_SEED))
+    assert "Intoxication pathologique" in f10 and "« Mauvais voyages » (drogues)" in f10
+    d686 = build_card("D68.6", ctx, random.Random(DEFAULT_SEED))
+    assert d686.count("Syndrome des antiphospholipides") == 1
+    m0026 = build_card("M00.26", ctx, random.Random(DEFAULT_SEED))
+    assert "## Localisations anatomiques" in m0026 and m0026.count("- péroné") == 1
+    perimetre = m0026.partition("## Périmètre clinique du code")[2].split("\n## ")[0]
+    assert "péroné" not in perimetre

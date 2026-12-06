@@ -152,6 +152,7 @@ def execute(
         ecarts += completude.controle_statut(bib, atih)
         ecarts += completude.controle_exclusions(bib, merged)
         ecarts += completude.controle_perimetre(bib, merged)
+        ecarts += completude.controle_perimetre_niveau_code(bib, flat)
         if rec_codes is not None and recs is not None:
             ecarts += completude.controle_consignes(bib, rec_codes, recs)
         else:

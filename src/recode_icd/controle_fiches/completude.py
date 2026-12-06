@@ -29,6 +29,8 @@ modules contrôlés portent le commentaire croisé.
 from __future__ import annotations
 
 import re
+from collections import Counter
+from collections.abc import Iterable
 from typing import Any
 
 import polars as pl
@@ -351,6 +353,108 @@ def controle_perimetre(bib: Bibliotheque, merged: pl.DataFrame) -> list[Ecart]:
         rendus = blocs_perimetre(corps) if corps else {}
         attendues = {a: _toutes(propres.get(a, {})) for a in ancetres[code]}
         ecarts += _compare_blocs("perimetre", bib, code, rendus, attendues)
+    return ecarts
+
+
+def _cle_de_ligne(ligne: str) -> str:
+    return normalize_for_match(ligne.strip().lstrip("-•").strip()) or ""
+
+
+def _lignes(textes: Iterable[str]) -> list[str]:
+    return [ligne for t in textes for ligne in t.splitlines() if _cle_de_ligne(ligne)]
+
+
+def controle_perimetre_niveau_code(bib: Bibliotheque, flat: pl.DataFrame) -> list[Ecart]:
+    """Bloc « Au niveau du code » en REPLI ANS — règle d'absorption réécrite.
+
+    ⚠ COMMENTAIRE CROISÉ — duplication DÉLIBÉRÉE de la règle de
+    `cards._perimeter_code_level_block` (verdict RF du 2026-12-06) :
+    quand OFS n'apporte rien au niveau du code, le bloc rend les
+    synonymes ANS puis chaque inclusion ANS de niveau code **par bloc
+    entier** — écarté si toutes ses lignes sont déjà rendues sur la
+    fiche (synonymes ANS, blocs hérités, section Localisations, bloc
+    précédent), rendu entier sinon, jamais amputé. Si le rendu change
+    sa règle, ce contrôle doit casser : mettre à jour les deux.
+
+    Périmètre du contrôle : les fiches où la règle s'exerce (aucune
+    ligne OFS de niveau code, au moins une inclusion ANS de niveau
+    code). Le « déjà rendu » se lit SUR LA FICHE ; l'attendu du bloc se
+    compare au rendu ligne à ligne, en multiensemble — un bloc rendu
+    alors qu'il devait être écarté double ses lignes, un bloc amputé en
+    perd.
+    """
+    niveau_code = flat.filter(
+        (pl.col("source_level") == "code")
+        & pl.col("type").is_in(["synonyme", "inclusion"])
+        & pl.col("source").is_in(["CIM-10", "ANS"])
+        & pl.col("texte").is_not_null()
+        & pl.col("code").is_in(list(bib.fiches))
+    )
+    ofs: set[str] = set()
+    synonymes: dict[str, list[str]] = {}
+    blocs: dict[str, list[str]] = {}
+    for code, typ, source, texte in niveau_code.select(
+        "code", "type", "source", "texte"
+    ).iter_rows():
+        if source == "CIM-10":
+            ofs.add(code)
+        elif typ == "synonyme":
+            synonymes.setdefault(code, []).append(texte)
+        else:
+            blocs.setdefault(code, []).append(texte)
+    ecarts: list[Ecart] = []
+    for code, blocs_ans in blocs.items():
+        if code in ofs:
+            continue  # OFS prime : la règle de repli ne s'exerce pas
+        fiche = bib.fiches[code]
+        rendus = blocs_perimetre(fiche.section(TITRES_FEUILLE["has_perimetre"]) or "")
+        ailleurs = [ligne for amorce, lignes in rendus.items() if amorce for ligne in lignes]
+        ailleurs += (fiche.section(TITRES_FEUILLE["has_localisations"]) or "").splitlines()
+        syn = synonymes.get(code, [])
+        deja = {_cle_de_ligne(ligne) for ligne in _lignes([*syn, *ailleurs])}
+        gardes: list[str] = []
+        for bloc in blocs_ans:
+            cles = {_cle_de_ligne(ligne) for ligne in _lignes([bloc])}
+            if cles <= deja:
+                continue
+            gardes.append(bloc)
+            deja |= cles
+        textes: list[str] = []
+        vus: set[str] = set()
+        for texte in [*syn, *gardes]:  # dédup tolérante, textes entiers
+            cle = normalize_for_match(texte) or ""
+            if cle not in vus:
+                vus.add(cle)
+                textes.append(texte)
+        attendu = Counter(_cle_de_ligne(ligne) for ligne in _lignes(textes))
+        exemples = {_cle_de_ligne(ligne): ligne.strip() for ligne in _lignes(textes)}
+        lignes_rendues = _lignes(rendus.get("", []))
+        rendu = Counter(_cle_de_ligne(ligne) for ligne in lignes_rendues)
+        exemples_rendus = {_cle_de_ligne(ligne): ligne.strip() for ligne in lignes_rendues}
+        for cle in sorted(attendu.keys() | rendu.keys()):
+            if rendu[cle] < attendu[cle]:
+                ecarts.append(
+                    _ecart(
+                        "perimetre",
+                        bib,
+                        code,
+                        "manquante",
+                        f"code:{exemples[cle][:80]}",
+                        "ligne d'une inclusion ANS de niveau code attendue, absente du bloc",
+                    )
+                )
+            elif rendu[cle] > attendu[cle]:
+                ecarts.append(
+                    _ecart(
+                        "perimetre",
+                        bib,
+                        code,
+                        "en_trop",
+                        f"code:{exemples_rendus[cle][:80]}",
+                        "ligne rendue au niveau du code au-delà de l'attendu "
+                        "(bloc qui devait être écarté, ou ligne étrangère)",
+                    )
+                )
     return ecarts
 
 

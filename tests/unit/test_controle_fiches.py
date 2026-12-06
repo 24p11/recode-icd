@@ -90,6 +90,18 @@ Inclusions héritées de la catégorie E83.5 :
 - Hypercalcémie hypocalciurique familiale"""
 
 
+#: R50.9 : repli ANS au niveau du code. Le synonyme « fatigue chronique »
+#: absorbe l'inclusion atomique homonyme ; le bloc « Asthénie / fatigue
+#: chronique », partiellement nouveau, est rendu ENTIER.
+_PERIMETRE_R509 = """\
+## Périmètre clinique du code
+
+Au niveau du code :
+- Asthénie
+fatigue chronique
+- fatigue chronique"""
+
+
 def _fiche(
     code: str,
     *,
@@ -132,7 +144,7 @@ _SAINES: dict[str, tuple[str, str]] = {
     # R1 : chapitre XXI, sources externes exclues — l'Index reste admis
     "Z00.0": ("XXI", _fiche("Z00.0", formulations=("bilan de santé",))),
     # R1 : chapitre XVIII, génération LLM interdite
-    "R50.9": ("XVIII", _fiche("R50.9")),
+    "R50.9": ("XVIII", _fiche("R50.9", perimetre=_PERIMETRE_R509)),
 }
 
 
@@ -189,7 +201,9 @@ def outils(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> cards.PolitiqueFi
 def _donnees() -> dict[str, Any]:
     flat = pl.DataFrame(
         {
-            "code": ["I10", "I10", "I10", "I10", "I10", "Z00.0", "Z00.0", "R50.9"],
+            "code": ["I10", "I10", "I10", "I10", "I10", "Z00.0", "Z00.0", "R50.9"] + ["R50.9"] * 3,
+            "type": ["synonyme"] * 9 + ["inclusion"] * 2,
+            "source_level": ["code"] * 11,
             "source": [
                 "SYN2026 thesam",
                 "SYN2026 aac",
@@ -199,6 +213,9 @@ def _donnees() -> dict[str, Any]:
                 "CIM-10 index",
                 "SYN2026 aac",
                 "SYN2026 mistral",
+                "ANS",
+                "ANS",
+                "ANS",
             ],
             "texte": [
                 "HTA",
@@ -209,6 +226,9 @@ def _donnees() -> dict[str, Any]:
                 "Bilan de santé, général",
                 "check-up",
                 "fatigue",
+                "fatigue chronique",
+                "Fatigue chronique",
+                "Asthénie\nfatigue chronique",
             ],
         }
     )
@@ -317,7 +337,7 @@ def _avec(code: str, **modifs: Any) -> dict[str, tuple[str, str]]:
         },
         "E83.50": {"perimetre": _PERIMETRE_E835, "exclusions": _EXCLUSIONS_E835},
         "Z00.0": {"formulations": ("bilan de santé",)},
-        "R50.9": {},
+        "R50.9": {"perimetre": _PERIMETRE_R509},
     }
     fiches = dict(_SAINES)
     fiches[code] = (_SAINES[code][0], _fiche(code, **{**base[code], **modifs}))
@@ -772,7 +792,15 @@ def _controle_categorie(
     donnees["flat"] = pl.concat(
         [
             donnees["flat"],
-            pl.DataFrame({"code": ["E83.50"], "source": ["ANS"], "texte": ["x"]}),
+            pl.DataFrame(
+                {
+                    "code": ["E83.50"],
+                    "type": ["synonyme"],
+                    "source_level": ["code"],
+                    "source": ["ANS"],
+                    "texte": ["x"],
+                }
+            ),
         ]
     )
     return controle_fiches.execute(
@@ -828,3 +856,61 @@ def test_fiche_categorie_note_de_noeud_interne_manquante_detectee(
     assert _identites(resultat, "exclusions") == [
         "exclusions|categories|E83|manquante|E83.5:chondrocalcinose (M11.1-M11.2)"
     ]
+
+
+# ----------------------------------------------------------------------
+# Repli ANS au niveau du code — absorption ligne à ligne (2026-12-06)
+# ----------------------------------------------------------------------
+
+
+def test_bloc_ans_ampute_detecte(tmp_path: Path, outils: cards.PolitiqueFiches) -> None:
+    """« Jamais amputé » : un bloc gardé doit être rendu ENTIER."""
+    ampute = _PERIMETRE_R509.replace("- Asthénie\nfatigue chronique\n", "- fatigue chronique\n")
+    resultat = _controle(tmp_path, outils, _avec("R50.9", perimetre=ampute))
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|generation|R50.9|manquante|code:Asthénie"
+    ]
+
+
+def test_bloc_ans_absent_detecte(tmp_path: Path, outils: cards.PolitiqueFiches) -> None:
+    """Le défaut d'avant le 2026-12-06 : l'inclusion ANS de niveau code muette."""
+    sans = _PERIMETRE_R509.replace("- Asthénie\nfatigue chronique\n", "")
+    resultat = _controle(tmp_path, outils, _avec("R50.9", perimetre=sans))
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|generation|R50.9|manquante|code:Asthénie",
+        "perimetre|generation|R50.9|manquante|code:fatigue chronique",
+    ]
+
+
+def test_bloc_ans_qui_devait_etre_ecarte_detecte(
+    tmp_path: Path, outils: cards.PolitiqueFiches
+) -> None:
+    """L'inclusion atomique déjà dite par le synonyme ne se rend pas une 2e fois."""
+    double = _PERIMETRE_R509 + "\n- Fatigue chronique"
+    resultat = _controle(tmp_path, outils, _avec("R50.9", perimetre=double))
+    assert _identites(resultat, "perimetre") == [
+        "perimetre|generation|R50.9|en_trop|code:- Fatigue chronique"
+    ]
+
+
+def test_repli_ans_hors_controle_quand_ofs_prime(
+    tmp_path: Path, outils: cards.PolitiqueFiches
+) -> None:
+    """Une ligne OFS de niveau code : la règle de repli ne s'exerce pas."""
+    flat = pl.concat(
+        [
+            _donnees()["flat"],
+            pl.DataFrame(
+                {
+                    "code": ["R50.9"],
+                    "type": ["synonyme"],
+                    "source_level": ["code"],
+                    "source": ["CIM-10"],
+                    "texte": ["épuisement"],
+                }
+            ),
+        ]
+    )
+    ofs = "## Périmètre clinique du code\n\nAu niveau du code :\n- épuisement"
+    resultat = _controle(tmp_path, outils, _avec("R50.9", perimetre=ofs), flat=flat)
+    assert _identites(resultat, "perimetre") == []

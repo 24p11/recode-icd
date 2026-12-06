@@ -17,8 +17,8 @@ import sys
 
 import polars as pl
 
-from recode_icd.cards import _dedup_tolerant_preserve_order, _eager
 from recode_icd._normalize import normalize_for_match
+from recode_icd.cards import _dedup_tolerant_preserve_order, _eager
 from recode_icd.utils.loaders_dev import load_exploration_context
 
 ctx = load_exploration_context()
