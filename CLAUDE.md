@@ -859,6 +859,19 @@ Décisions verrouillées (`tests/unit/test_contrat_index.py`) :
   `outputs/`. Consommateurs connus : fictomed (CHU Brest), Stream
   (AP-HP) — liste tenue dans CONTRAT.md, avec la sémantique
   `tronc_composition`.
+- **L'archive embarque deux bibliothèques, deux rôles** (2026-12-08) :
+  `cards_library/` (les codes à générer) et
+  `cards_library_categories/` (consultation et contexte). Chacune part
+  **depuis son index** par `livraison.embarque_bibliotheque` (index
+  canonique + copie dépréciée + CONTRAT + fiches de l'index ; refus si
+  index absent, périmé ou fiche manquante). **Garde-fou d'usage** : les
+  fiches de catégories ne sont PAS des codes émissibles — écrit au
+  CONTRAT, au guide d'usage et dans LIVRAISON.md
+  (`livraison.GARDE_FOU_CATEGORIES`, présence testée aux trois
+  endroits). C'est le pendant du piège des troncs du chapitre XX : une
+  fiche dans l'archive n'est pas, de ce seul fait, un code à émettre.
+  Toute bibliothèque ajoutée à l'archive arrive avec son rôle écrit
+  aux trois endroits.
 
 ### Résolution par REMPLACEMENT, pas par fusion
 
