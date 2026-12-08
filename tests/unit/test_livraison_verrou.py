@@ -8,15 +8,19 @@ sans description humaine. Le journal ne se réécrit jamais.
 from __future__ import annotations
 
 import json
+import tarfile
 from pathlib import Path
 
 import pytest
 
 from recode_icd.livraison import (
+    BIBLIOTHEQUES_LIVREES,
+    GARDE_FOU_CATEGORIES,
     MARQUE_JOURNAL,
     LivraisonRefuseeError,
     ajoute_au_journal,
     chemin_rapport,
+    embarque_bibliotheque,
     redige_entree,
     sources_de_la_derniere_entree,
     sources_majeures,
@@ -217,3 +221,121 @@ def test_le_journal_du_depot_porte_la_marque_et_les_quatre_livraisons() -> None:
         "2026-09-12.5c73a22",
     ):
         assert f"\n## {version} — " in contenu
+
+
+# ----------------------------------------------------------------------
+# Périmètre de l'archive : deux bibliothèques, chacune depuis son index
+# ----------------------------------------------------------------------
+
+_RACINE = Path(__file__).resolve().parents[2]
+_NOYAU = {"code", "fichier", "statut_mco", "format_version"}
+
+
+def _bibliotheque(
+    racine: Path, fiches: dict[str, str], *, version: str = VERSION.longue, balise: str
+) -> Path:
+    """Une bibliothèque synthétique : fiches, index canonique et déprécié, contrat."""
+    racine.mkdir(parents=True)
+    lignes = ["code,fichier,statut_mco,format_version,version"]
+    for code, fichier in fiches.items():
+        (racine / fichier).parent.mkdir(exist_ok=True)
+        (racine / fichier).write_text(f'<{balise} code="{code}">\n</{balise}>\n', encoding="utf-8")
+        lignes.append(f"{code},{fichier},codable,1,{version}")
+    (racine / "index.csv").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    (racine / "_index.csv").write_text("code,filepath\n", encoding="utf-8")
+    (racine / "CONTRAT.md").write_text("# CONTRAT\n", encoding="utf-8")
+    return racine
+
+
+def _archive(tmp_path: Path, bibliotheques: dict[str, Path]) -> tarfile.TarFile:
+    chemin = tmp_path / "paquet.tar.gz"
+    with tarfile.open(chemin, "w:gz") as tar:
+        for dossier, racine in bibliotheques.items():
+            embarque_bibliotheque(tar, racine, f"paquet/{dossier}", VERSION)
+    return tarfile.open(chemin, "r:gz")
+
+
+def test_l_archive_contient_les_deux_bibliotheques_avec_leur_index(tmp_path: Path) -> None:
+    generation = _bibliotheque(
+        tmp_path / "gen", {"I64": "IX/I64.md", "A00.0": "I/A00.0.md"}, balise="fiche_code"
+    )
+    categories = _bibliotheque(
+        tmp_path / "cat", {"I63": "IX/I63.md", "F10-F19": "V/F10-F19.md"}, balise="fiche_category"
+    )
+    # Un résidu hors index : l'index fait foi, il ne part pas.
+    (categories / "IX" / "I99.md").write_text("résidu", encoding="utf-8")
+
+    with _archive(
+        tmp_path, dict(zip(BIBLIOTHEQUES_LIVREES, (generation, categories), strict=True))
+    ) as tar:
+        noms = set(tar.getnames())
+        for dossier, attendues in (
+            ("cards_library", {"IX/I64.md", "I/A00.0.md"}),
+            ("cards_library_categories", {"IX/I63.md", "V/F10-F19.md"}),
+        ):
+            prefixe = f"paquet/{dossier}/"
+            contenu = {n.removeprefix(prefixe) for n in noms if n.startswith(prefixe)}
+            assert contenu == attendues | {"index.csv", "_index.csv", "CONTRAT.md"}
+            # L'index embarqué est conforme : noyau garanti, et il
+            # énumère exactement les fiches embarquées.
+            membre = tar.extractfile(f"{prefixe}index.csv")
+            assert membre is not None
+            entete, *lignes = membre.read().decode("utf-8").splitlines()
+            assert set(entete.split(",")) >= _NOYAU
+            assert {ligne.split(",")[1] for ligne in lignes} == attendues
+
+
+def test_embarquement_refuse_une_bibliotheque_perimee(tmp_path: Path) -> None:
+    perimee = _bibliotheque(
+        tmp_path / "cat",
+        {"I63": "IX/I63.md"},
+        version="2026-12-06.0000000",
+        balise="fiche_category",
+    )
+    with pytest.raises(LivraisonRefuseeError, match="périmée"):
+        _archive(tmp_path, {"cards_library_categories": perimee})
+
+
+def test_embarquement_refuse_une_fiche_a_l_index_absente_du_disque(tmp_path: Path) -> None:
+    trouee = _bibliotheque(tmp_path / "cat", {"I63": "IX/I63.md"}, balise="fiche_category")
+    (trouee / "IX" / "I63.md").unlink()
+    with pytest.raises(LivraisonRefuseeError, match="absente"):
+        _archive(tmp_path, {"cards_library_categories": trouee})
+
+
+def test_embarquement_refuse_sans_index_canonique(tmp_path: Path) -> None:
+    sans_index = _bibliotheque(tmp_path / "cat", {"I63": "IX/I63.md"}, balise="fiche_category")
+    (sans_index / "index.csv").unlink()
+    with pytest.raises(LivraisonRefuseeError, match="Index canonique absent"):
+        _archive(tmp_path, {"cards_library_categories": sans_index})
+
+
+def _a_plat(texte: str) -> str:
+    """Le texte sans mise en forme : blocs cités, gras, retours à la ligne."""
+    return " ".join(texte.replace(">", " ").replace("*", "").split())
+
+
+@pytest.mark.parametrize(
+    "document",
+    [
+        "docs/livraison/guide_usage_fiches.md",
+        "docs/livraison/CONTRAT.md",
+        "scripts/preparer_livraison.py",  # LIVRAISON.md y est rédigée
+    ],
+)
+def test_le_garde_fou_des_categories_est_ecrit_partout(document: str) -> None:
+    """Catégories ≠ codes émissibles : dit par le guide, le CONTRAT et LIVRAISON.md."""
+    texte = (_RACINE / document).read_text(encoding="utf-8")
+    if document.endswith(".py"):
+        assert "{GARDE_FOU_CATEGORIES}" in texte
+        assert "cards_library_categories" in texte
+    else:
+        assert _a_plat(GARDE_FOU_CATEGORIES) in _a_plat(texte)
+
+
+def test_le_rapport_embarque_couvre_les_deux_bibliotheques() -> None:
+    """Le dernier rapport qualité du dépôt contrôle `generation` ET `categories`."""
+    rapports = sorted((_RACINE / "reports").glob("controle_fiches_20*.json"))
+    assert rapports, "aucun rapport qualité versionné au dépôt"
+    synthese = json.loads(rapports[-1].read_text(encoding="utf-8"))
+    assert {"generation", "categories"} <= set(synthese["bibliotheques"])

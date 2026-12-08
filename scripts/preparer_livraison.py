@@ -3,7 +3,11 @@
 Contenu de l'archive :
 
 - `cards_library/` — la bibliothèque du profil `generation` complète,
-  index et CONTRAT.md compris ;
+  index et CONTRAT.md compris : les codes ÉMISSIBLES ;
+- `cards_library_categories/` — la bibliothèque des catégories, blocs
+  et chapitres, index et CONTRAT.md compris : consultation et contexte,
+  JAMAIS une liste de codes à tirer (garde-fou dans LIVRAISON.md, le
+  guide d'usage et le CONTRAT) ;
 - `codes.csv` — les 42 897 codes du kit ATIH, deux écritures, codable,
   statut (phase A chantier codeur) ;
 - `descendants_codables.csv` — la liste de la boucle de correction
@@ -57,12 +61,14 @@ from recode_icd.equivalences import (
     load_equivalences,
 )
 from recode_icd.livraison import (
+    GARDE_FOU_CATEGORIES,
     LivraisonRefuseeError,
     ajoute_au_journal,
     chemin_rapport,
     construit_codes_csv,
     construit_descendants_codables,
     construit_formulations_csv,
+    embarque_bibliotheque,
     redige_entree,
     redige_preambule_extensions,
     sources_de_la_derniere_entree,
@@ -74,6 +80,7 @@ from recode_icd.version import version_du_depot
 
 RACINE = Path(__file__).resolve().parents[1]
 BIBLIOTHEQUE = RACINE / "outputs" / "cards_library"
+CATEGORIES = RACINE / "outputs" / "cards_library_categories"
 SORTIE = RACINE / "outputs" / "livraisons"
 REPORTS = RACINE / "reports"
 JOURNAL = RACINE / "docs" / "livraison" / "GENERATIONS.md"
@@ -122,10 +129,12 @@ def main() -> None:
             "Arbre git non propre : committer ou remiser avant de livrer "
             "(le nom de l'archive certifie un état exact du dépôt)."
         )
-    if not (BIBLIOTHEQUE / "index.csv").exists():
-        raise SystemExit(
-            "Index canonique absent (index.csv) : lancer `recode-icd cards build` d'abord."
-        )
+    for bibliotheque in (BIBLIOTHEQUE, CATEGORIES):
+        if not (bibliotheque / "index.csv").exists():
+            raise SystemExit(
+                f"Index canonique absent ({bibliotheque.name}/index.csv) : "
+                "lancer `recode-icd cards tout` d'abord."
+            )
 
     millesime = _millesime_kit()
     version = version_du_depot(millesime, RACINE)
@@ -141,12 +150,18 @@ def main() -> None:
     sha = version.hash
     aujourdhui = dt.date.today().isoformat()
     index = pl.read_csv(BIBLIOTHEQUE / "index.csv", infer_schema_length=0)
-    versions_index = set(index["version"].to_list()) if "version" in index.columns else set()
-    if versions_index != {version.longue}:
-        raise SystemExit(
-            f"LIVRAISON REFUSÉE — index {sorted(versions_index)} ≠ version courante "
-            f"{version.longue} : bibliothèque périmée, rebâtir (`recode-icd cards tout`)."
-        )
+    index_categories = pl.read_csv(CATEGORIES / "index.csv", infer_schema_length=0)
+    # Périmée = refus AVANT d'écrire au journal (l'embarquement le
+    # revérifie, mais trop tard pour le journal).
+    for nom_bib, idx in (("cards_library", index), ("cards_library_categories", index_categories)):
+        versions_index = set(idx["version"].to_list()) if "version" in idx.columns else set()
+        if versions_index != {version.longue}:
+            raise SystemExit(
+                f"LIVRAISON REFUSÉE — {nom_bib} : index {sorted(versions_index)} ≠ version "
+                f"courante {version.longue} : bibliothèque périmée, rebâtir "
+                "(`recode-icd cards tout`)."
+            )
+    n_categories = index_categories.height
     atih = pl.read_parquet(RACINE / "referentials/processed/atih_codes.parquet")
     ctx = load_exploration_context()
     outils = charge_politique(_eager(ctx.merged))
@@ -167,7 +182,7 @@ def main() -> None:
     n_ecartees = len(registre.get("ecartees") or [])
 
     livraison_md = f"""\
-# Livraison — bibliothèque de fiches CIM-10, profil `generation`
+# Livraison — bibliothèques de fiches CIM-10 (profil `generation` + catégories)
 
 **Version** : `{version.longue}` (hash `{sha}`, celui que portent les
 fiches) · kit ATIH **{millesime}** · livrée le {aujourdhui} · dépôt
@@ -179,7 +194,8 @@ fiches) · kit ATIH **{millesime}** · livrée le {aujourdhui} · dépôt
 |---|---|
 | `cards_library/` | {n_total} fiches Markdown, une par code codable en MCO ({n_total - n_troncs} émissibles + {n_troncs} troncs de composition du chapitre XX), rangées par chapitre |
 | `cards_library/index.csv` | index canonique (noyau garanti : `code`, `fichier`, `statut_mco`, `format_version`) — **commencer ici** ; `_index.csv` déprécié, dernier cycle |
-| `cards_library/CONTRAT.md` | le contrat de l'index : noyau garanti, sémantique `tronc_composition`, canal officiel |
+| `cards_library/CONTRAT.md` | le contrat de l'index : noyau garanti, sémantique `tronc_composition`, périmètre de l'archive, canal officiel |
+| `cards_library_categories/` | {n_categories} fiches de catégories, de blocs et de chapitres, avec leur `index.csv` — **consultation et contexte de la classification, PAS des codes émissibles** (cf. ci-dessous) |
 | `codes.csv` | TOUS les codes du kit ATIH ({codes_csv.height}) : `code_atih` (sans point, extension collée — la clé des consommateurs), forme pointée, libellé, `codable_mco`, `statut_mco` — la seule source de la liste des codes |
 | `formulations.csv` | {formulations_csv.height} formulations rendues (après R1/R3/registre archaïque, SANS plafond R2) pour la recherche par mots-clés |
 | `descendants_codables.csv` | {descendants_csv.height} couples (nœud du kit, descendant codable avec fiche) pour la boucle de correction/affinage — même logique que le résolveur |
@@ -187,8 +203,24 @@ fiches) · kit ATIH **{millesime}** · livrée le {aujourdhui} · dépôt
 | `extensions_preambule.md` | les extensions PMSI expliquées, généré du kit |
 | `guide_usage_fiches.md` | structure des fiches, usage de l'index, version des fiches, les « à ne pas faire » |
 | `GENERATIONS.md` | journal des générations livrées — cette livraison en tête |
-| `controle_fiches_{version.longue}.md` | rapport qualité de cette version : provenance des formulations, écarts fiches ↔ données |
+| `controle_fiches_{version.longue}.md` | rapport qualité de cette version, **les deux bibliothèques comprises** (`generation`, `categories`) : provenance des formulations, écarts fiches ↔ données |
 | `resolveur_mode_emploi.md` | `recode-icd resoudre` : toute écriture d'un code → fiche ou raison motivée |
+
+## Deux bibliothèques, deux rôles
+
+- **`cards_library/`** — les codes à générer : `index.csv`, filtre
+  `classe_generation == "emissible"`.
+- **`cards_library_categories/`** — le contexte de la classification :
+  ce que recouvre une catégorie, un bloc, un chapitre.
+
+> **{GARDE_FOU_CATEGORIES}**
+
+Une catégorie (`I63`), un bloc (`F10-F19`) ou un chapitre n'est pas un
+code de RUM : la plupart sont des pères interdits au kit ATIH
+(`statut_mco=pere_interdit`) ; une catégorie codable telle quelle (`I64`)
+a sa fiche de code dans `cards_library/`. Leur index ne porte pas de colonne
+`classe_generation`. Un échantillonnage fait sur cet index produirait
+des séjours codés sur des codes qui ne se codent pas.
 
 ## Garanties de cette version
 
@@ -266,22 +298,21 @@ Retours et codes non résolus : joindre le journal du résolveur
         tar.add(JOURNAL, arcname=f"{nom}/GENERATIONS.md")
         rapport_md = chemin_rapport(REPORTS, version, ".md")
         tar.add(rapport_md, arcname=f"{nom}/{rapport_md.name}")
-        # L'archive se construit depuis L'INDEX, jamais depuis le
-        # répertoire (CONTRAT.md : l'index fait foi). Le build nettoie
-        # désormais ses résidus, mais la règle reste : 1 709 fiches
-        # périmées mesurées le 2026-09-12 avant le contrat.
-        tar.add(BIBLIOTHEQUE / "index.csv", arcname=f"{nom}/cards_library/index.csv")
-        tar.add(BIBLIOTHEQUE / "_index.csv", arcname=f"{nom}/cards_library/_index.csv")
-        tar.add(BIBLIOTHEQUE / "CONTRAT.md", arcname=f"{nom}/cards_library/CONTRAT.md")
-        for filepath in sorted(index["fichier"].to_list()):
-            fiche = BIBLIOTHEQUE / filepath
-            if not fiche.exists():
-                raise SystemExit(f"Fiche à l'index mais absente du disque : {filepath}")
-            tar.add(fiche, arcname=f"{nom}/cards_library/{filepath}")
+        # Chaque bibliothèque se construit depuis SON INDEX, jamais
+        # depuis le répertoire (CONTRAT.md : l'index fait foi). Le build
+        # nettoie désormais ses résidus, mais la règle reste : 1 709
+        # fiches périmées mesurées le 2026-09-12 avant le contrat.
+        try:
+            embarque_bibliotheque(tar, BIBLIOTHEQUE, f"{nom}/cards_library", version)
+            embarque_bibliotheque(tar, CATEGORIES, f"{nom}/cards_library_categories", version)
+        except LivraisonRefuseeError as refus:
+            chemin.unlink(missing_ok=True)
+            raise SystemExit(f"LIVRAISON REFUSÉE — {refus}") from refus
 
     taille = chemin.stat().st_size / 1_048_576
     print(
-        f"{chemin} ({taille:.1f} Mo) — {n_total} fiches, version {version.longue}, kit {millesime}"
+        f"{chemin} ({taille:.1f} Mo) — {n_total} fiches + {n_categories} fiches de "
+        f"catégories, version {version.longue}, kit {millesime}"
     )
 
 

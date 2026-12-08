@@ -90,6 +90,36 @@ composition. **Pour tirer un code à générer, filtrer
 (`W0009`), passer par `recode-icd resoudre`, jamais par une jointure
 manuelle.
 
+## Périmètre de l'archive : deux bibliothèques, deux rôles (2026-12-08)
+
+Le paquet de livraison embarque deux bibliothèques, chacune autoportée
+(son `index.csv`, son `_index.csv` tant que la transition court, son
+`CONTRAT.md`) :
+
+| Dossier | Contenu | Rôle |
+|---|---|---|
+| `cards_library/` | une fiche par code codable en MCO, plus les troncs de composition du chapitre XX | **les codes à générer** — `index.csv`, filtre `classe_generation == "emissible"` |
+| `cards_library_categories/` | une fiche par catégorie à trois caractères, plus des fiches de bloc et de chapitre | **consultation et contexte de la classification** |
+
+**Les fiches de `cards_library_categories/` ne sont PAS des codes
+émissibles : consultation et contexte de la classification ; ne jamais
+tirer un code de cet index pour la génération — la liste des émissibles
+est `cards_library/index.csv`, classe `emissible`.**
+
+Une catégorie, un bloc ou un chapitre n'est pas un code de RUM : la
+plupart sont des pères interdits au kit ATIH
+(`statut_mco=pere_interdit`), et une catégorie codable telle quelle
+(`I64`) a de toute façon sa fiche de code dans `cards_library/`. L'index des catégories respecte le noyau
+garanti (`code`, `fichier`, `statut_mco`, `format_version`) mais **ne
+porte pas** `classe_generation` : l'absence de cette colonne est le
+signe qu'on ne tire rien de cet index. C'est le pendant du piège des
+troncs du chapitre XX (ci-dessus) : une fiche présente dans l'archive
+n'est pas, de ce seul fait, un code à émettre.
+
+Les deux bibliothèques sortent du même build et portent la même
+version ; le rapport qualité embarqué les contrôle toutes les deux
+(`generation`, `categories`).
+
 ## Canal officiel des consommateurs externes
 
 Le canal officiel est le **paquet de livraison versionné**
@@ -187,6 +217,9 @@ code de l'index, même peu informative.
 
 ## Historique (confirmé contre le git log)
 
+- 2026-12-08 : l'archive embarque `cards_library_categories/` aux côtés
+  de `cards_library/` (consultation et contexte, jamais des codes à
+  tirer) — `format_version` inchangée ;
 - 2026-12-06 : version dérivée des intrants, attributs `version` / `kit`
   sur l'enveloppe, colonne `version` à l'index, journal
   `GENERATIONS.md`, rapport qualité `controle_fiches_<version>.md`

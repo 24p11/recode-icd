@@ -1,4 +1,4 @@
-# Guide d'usage — bibliothèque de fiches CIM-10 (profil `generation`)
+# Guide d'usage — bibliothèques de fiches CIM-10 (profil `generation` + catégories)
 
 > Public : data scientists consommant les fiches pour construire des
 > prompts de génération de textes médicaux annotés. Ce guide décrit ce
@@ -15,6 +15,28 @@ complémentaires validées disent du code, avec la provenance tracée.
 **Couverture : tout code autorisé en MCO a sa fiche** (invariant I1) ;
 **aucun code non codable n'est présenté comme émissible** (invariant
 I2, une exception déclarée : les troncs du chapitre XX, marqués).
+
+## Deux bibliothèques dans l'archive : ne pas les confondre
+
+| Dossier | Ce qu'il contient | À quoi il sert |
+|---|---|---|
+| `cards_library/` | les fiches des codes codables en MCO (ce guide les décrit) | **tirer et décrire les codes à générer** |
+| `cards_library_categories/` | une fiche par catégorie à trois caractères (`I63`), plus des fiches de bloc (`F10-F19`) et de chapitre | **consulter le contexte de la classification** : ce que recouvre une catégorie, ses subdivisions, les notes de bloc et de chapitre |
+
+> **Les fiches de `cards_library_categories/` ne sont PAS des codes
+> émissibles : consultation et contexte de la classification ; ne
+> jamais tirer un code de cet index pour la génération — la liste des
+> émissibles est `cards_library/index.csv`, classe `emissible`.**
+
+Une catégorie n'est pas un code de RUM : `I63` est un père interdit,
+c'est `I63.0`…`I63.9` qui se codent ; et une catégorie codable telle
+quelle (`I64`) a sa fiche de code dans `cards_library/`. L'index des catégories ne porte
+d'ailleurs pas la colonne `classe_generation`. Usages légitimes :
+enrichir un prompt du contexte de la catégorie d'un code déjà tiré dans
+`cards_library/`, afficher l'arborescence dans un outil de consultation,
+vérifier le périmètre d'un bloc. Les fiches s'y lisent par leur
+`index.csv` (même contrat) ; leur enveloppe est `<fiche_category>` ou
+`<fiche_node>`, tamponnée de la même version.
 
 ## Structure d'une fiche
 
@@ -124,14 +146,18 @@ fuites = [crh for crh in crh_generes if "88e944a" in crh]   # attendu : []
 1. **Ne pas tirer un tronc de composition comme un code émissible** :
    filtrer sur `classe_generation == "emissible"` pour l'échantillonnage,
    ou composer un code complet (tronc + lieu + activité).
-2. **Ne pas joindre « à la main » sur le code** pour retrouver une
+2. **Ne pas tirer un code de `cards_library_categories/`** : ses fiches
+   sont du contexte, pas des codes à émettre — l'échantillonnage se
+   fait sur `cards_library/index.csv`, classe `emissible`, et nulle
+   part ailleurs.
+3. **Ne pas joindre « à la main » sur le code** pour retrouver une
    fiche : passer par le résolveur (`recode-icd resoudre`), qui accepte
    toutes les écritures (compacte `O0490`, pointée `O04.90`) et motive
    chaque absence.
-3. **Ne pas traiter les Formulations comme une définition** du code ni
+4. **Ne pas traiter les Formulations comme une définition** du code ni
    comme une liste exhaustive : c'est un échantillon curé de langage
    vivant, plafonné et filtré.
-4. **Ne pas éditer les fiches** : elles sont régénérées de façon
+5. **Ne pas éditer les fiches** : elles sont régénérées de façon
    déterministe à chaque build ; toute correction passe par les données
    ou la curation amont.
 

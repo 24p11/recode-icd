@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import json
 import re
+import tarfile
 from pathlib import Path
 from typing import Any
 
@@ -306,6 +307,66 @@ def verifie_livrable(
             '(controle_fiches_arbitrages.yaml, sur verdict), ou --deroger "motif".'
         )
     return synthese
+
+
+#: Les bibliothèques embarquées dans l'archive : nom du dossier dans le
+#: paquet → rôle. Deux rôles, jamais confondus (CONTRAT.md, « Périmètre
+#: de l'archive »).
+BIBLIOTHEQUES_LIVREES: dict[str, str] = {
+    "cards_library": "emissibles",
+    "cards_library_categories": "consultation",
+}
+
+#: Le garde-fou d'usage de la bibliothèque des catégories — une seule
+#: rédaction, reprise par LIVRAISON.md ; le guide d'usage et le CONTRAT
+#: la portent aussi (testé). Sans lui, le prochain consommateur tire une
+#: catégorie comme un code : l'erreur symétrique du chapitre XX.
+GARDE_FOU_CATEGORIES = (
+    "Les fiches de `cards_library_categories/` ne sont PAS des codes émissibles : "
+    "consultation et contexte de la classification ; ne jamais tirer un code de cet "
+    "index pour la génération — la liste des émissibles est `cards_library/index.csv`, "
+    "classe `emissible`."
+)
+
+
+def embarque_bibliotheque(
+    tar: tarfile.TarFile, bibliotheque: Path, prefixe: str, version: Version
+) -> int:
+    """Ajoute une bibliothèque à l'archive, DEPUIS SON INDEX ; rend le compte.
+
+    `prefixe` est le chemin du dossier dans l'archive. L'index fait foi
+    (CONTRAT.md) : seules les fiches qu'il énumère sont embarquées, un
+    `.md` hors index reste sur le disque. Refus bruyants : index
+    canonique absent, index d'une autre version que la version courante
+    (bibliothèque périmée), fiche à l'index absente du disque.
+    """
+    chemin_index = bibliotheque / "index.csv"
+    if not chemin_index.is_file():
+        raise LivraisonRefuseeError(
+            f"Index canonique absent ({chemin_index}) : lancer `recode-icd cards tout`."
+        )
+    index = pl.read_csv(chemin_index, infer_schema_length=0)
+    versions = set(index["version"].to_list()) if "version" in index.columns else set()
+    if versions != {version.longue}:
+        raise LivraisonRefuseeError(
+            f"{bibliotheque.name} : index {sorted(versions)} ≠ version courante "
+            f"{version.longue} — bibliothèque périmée, rebâtir (`recode-icd cards tout`)."
+        )
+    fiches = sorted(index["fichier"].to_list())
+    absentes = [f for f in fiches if not (bibliotheque / f).is_file()]
+    if absentes:
+        raise LivraisonRefuseeError(
+            f"{bibliotheque.name} : {len(absentes)} fiche(s) à l'index absente(s) du disque "
+            f"(ex. {absentes[0]})."
+        )
+    # Double écriture de l'index tant que la transition court ; le
+    # CONTRAT accompagne chaque bibliothèque (autoportance, D4).
+    for nom in ("index.csv", "_index.csv", "CONTRAT.md"):
+        if (bibliotheque / nom).is_file():
+            tar.add(bibliotheque / nom, arcname=f"{prefixe}/{nom}")
+    for fiche in fiches:
+        tar.add(bibliotheque / fiche, arcname=f"{prefixe}/{fiche}")
+    return len(fiches)
 
 
 def sources_majeures(manifeste: dict[str, Any]) -> dict[str, str]:
