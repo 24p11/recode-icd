@@ -26,6 +26,18 @@ de la livraison ; seule la description en gras est écrite par un humain
 
 <!-- ENTREES — la plus récente en premier ; le script insère sous cette ligne -->
 
+## 2026-12-08.7984ba9 — livrée le 2026-12-08
+
+**Bibliothèque des catégories embarquée dans l'archive (consultation et contexte de la classification, jamais des codes à tirer) ; contenu des fiches inchangé depuis 0715ee4**
+
+- Version : `2026-12-08.7984ba9` · kit `atih-2025` · archive `recode-icd_fiches_generation_7984ba9_atih-2025.tar.gz`
+- Sources : `synonymes_cim10_102026.csv` (SHA `53c10d92779d`) — inchangée
+- Chiffres : 15282 fiches · 43968 formulations · 5426 fiches servies par les synonymes vérifiés
+- Rapport qualité : [reports/controle_fiches_2026-12-08.7984ba9.md](../../reports/controle_fiches_2026-12-08.7984ba9.md) — vert
+- Note de nouveautés : aucune
+
+<!-- sources: {"synonymes_cim10_102026.csv": "53c10d92779d"} -->
+
 ## 2026-12-06.0715ee4 — livrée le 2026-12-06
 
 **Formulations recomposées par priorité aux synonymes vérifiés sur données hospitalières ; versionnage des fiches (tampon par génération) ; corrections d'héritage (attribution des ancêtres, inclusions ANS de niveau code)**
